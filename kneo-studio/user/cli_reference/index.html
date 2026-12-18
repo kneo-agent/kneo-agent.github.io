@@ -1,0 +1,3023 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kneo Agent Studio — development and migration UI for the Kneo Agent Platform">
+      
+      
+      
+        <link rel="canonical" href="https://kneo-agent.github.io/kneo-studio/user/cli_reference/">
+      
+      
+        <link rel="prev" href="../cli/">
+      
+      
+        <link rel="next" href="../environment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>CLI reference - Kneo Agent Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cli-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-header__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis"><a href="https://kneo-agent.github.io/kneo-studio/" style="color:inherit;text-decoration:none">Kneo Agent Studio</a></span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CLI reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kneo Agent Studio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../pub/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Pub
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-nav__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    Kneo Agent Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gap_cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing and clearing gap cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing an n8n workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing a Dify app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing and hardening a spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test_runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio serve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio principal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-approve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal approve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-disable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal disable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-enable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal enable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-attach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project attach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-owner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio quota">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-quota-set-taint-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota set-taint-cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio draft">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft register
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-upgrade-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft upgrade-review
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio store">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-store-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cut-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cut-over
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-rewrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys rewrite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-seal-legacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys seal-legacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys complete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cancel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-reauthorize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys reauthorize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio env">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rotate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env retire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rebind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rebind
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-bootstrap-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio bootstrap-token
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Studio for a team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases, support and upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verifying what you installed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pub/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pub
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pub
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_operation_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Operation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/n8n/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    n8n
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/dify/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dify
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dify
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio serve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio principal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-approve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal approve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-disable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal disable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-enable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal enable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-attach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project attach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-owner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio quota">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-quota-set-taint-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota set-taint-cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio draft">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft register
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-upgrade-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft upgrade-review
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio store">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-store-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cut-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cut-over
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-rewrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys rewrite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-seal-legacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys seal-legacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys complete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cancel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-reauthorize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys reauthorize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio env">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rotate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env retire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rebind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rebind
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kneo-studio-bootstrap-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio bootstrap-token
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cli-reference">CLI reference<a class="headerlink" href="#cli-reference" title="Permanent link">&para;</a></h1>
+<p><em>Generated from the <code>kneo-studio</code> argument parser by <code>scripts/gen_cli_reference.py</code>;
+do not edit it by hand. A test fails when it falls behind the parser.
+<a href="../cli/">The CLI guide</a> says when to use each command.</em></p>
+<p>Every command is <code>kneo-studio &lt;family&gt; &lt;command&gt; [options]</code>. <code>kneo-studio</code> alone serves
+Studio, as <code>kneo-studio serve</code> does. <code>kneo-studio --version</code> prints the running release.</p>
+<h2 id="kneo-studio-serve"><code>kneo-studio serve</code><a class="headerlink" href="#kneo-studio-serve" title="Permanent link">&para;</a></h2>
+<p>Serve the BFF and the built SPA (the default).</p>
+<h2 id="kneo-studio-principal"><code>kneo-studio principal</code><a class="headerlink" href="#kneo-studio-principal" title="Permanent link">&para;</a></h2>
+<p>Admission decisions for identities that have signed in.</p>
+<h3 id="kneo-studio-principal-list"><code>kneo-studio principal list</code><a class="headerlink" href="#kneo-studio-principal-list" title="Permanent link">&para;</a></h3>
+<p>Show principals and their states.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--state</code> <code>STATE</code></td>
+<td>one of <code>pending</code>, <code>active</code>, <code>disabled</code></td>
+<td>only principals in this state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-principal-approve"><code>kneo-studio principal approve</code><a class="headerlink" href="#kneo-studio-principal-approve" title="Permanent link">&para;</a></h3>
+<p>Admit a pending principal.</p>
+<p>Admit a pending principal, named by the ID or the SUBJECT that <code>principal list --state pending</code> prints. Under OIDC the subject is the provider's opaque <code>sub</code>; the list shows the name the provider asserted beside it, so check that name with the person before approving, and approve by --id.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--id</code> <code>PRINCIPAL_ID</code></td>
+<td></td>
+<td>the principal's ID</td>
+</tr>
+<tr>
+<td><code>--subject</code> <code>SUBJECT</code></td>
+<td></td>
+<td>the identity's subject</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>with --subject, required only when it exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row. Never treated as identity</td>
+</tr>
+</tbody>
+</table>
+<p>Give exactly one of <code>--id</code>, <code>--subject</code>.</p>
+<h3 id="kneo-studio-principal-disable"><code>kneo-studio principal disable</code><a class="headerlink" href="#kneo-studio-principal-disable" title="Permanent link">&para;</a></h3>
+<p>Revoke a principal: end its sessions and refuse it a login.</p>
+<p>Disable a principal and end every session it holds, in one transaction. Refused while the principal is the only active owner of a project or carries a project's storage charge — name who inherits and the whole thing lands atomically.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--subject</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>the identity's subject</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--transfer-to</code> <code>SUBJECT</code></td>
+<td></td>
+<td>inherit both ownership and the storage charge (the usual case)</td>
+</tr>
+<tr>
+<td><code>--owner-to</code> <code>SUBJECT</code></td>
+<td></td>
+<td>inherit ownership of projects this principal solely owns</td>
+</tr>
+<tr>
+<td><code>--quota-to</code> <code>SUBJECT</code></td>
+<td></td>
+<td>inherit the storage charge for projects charged to this principal</td>
+</tr>
+<tr>
+<td><code>--to-issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>the issuer of the --transfer-to/--owner-to/--quota-to subject, when that subject exists under more than one issuer. One value serves every target; if two targets need different issuers, move one first with <code>project reassign-owner</code> or <code>project reassign-quota</code></td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-principal-enable"><code>kneo-studio principal enable</code><a class="headerlink" href="#kneo-studio-principal-enable" title="Permanent link">&para;</a></h3>
+<p>Restore a disabled principal's ability to sign in.</p>
+<p>Undo a disable. Restores the principal's state and nothing else: sessions ended by the disable stay ended, and ownership or storage charges it moved stay moved — use <code>project reassign-owner</code> and <code>project reassign-quota</code> for those, which is what they are for. Refused for the deployment's two sentinels.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--subject</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>the identity's subject</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kneo-studio-project"><code>kneo-studio project</code><a class="headerlink" href="#kneo-studio-project" title="Permanent link">&para;</a></h2>
+<p>Audited break-glass over a project's ownership and storage charge.</p>
+<h3 id="kneo-studio-project-attach"><code>kneo-studio project attach</code><a class="headerlink" href="#kneo-studio-project-attach" title="Permanent link">&para;</a></h3>
+<p>Record an existing directory tree as a project (operator-only).</p>
+<p>The privileged half of project plurality. An ordinary principal may create a <em>managed</em> project, where the server allocates the path beneath KNEO_STUDIO_WORKSPACE_BASE and the client never sends one. Attaching takes a path the operator names, so an arbitrary existing tree may contain anything — which is why this is a host command against an allowlist and never an API route. Set KNEO_STUDIO_ATTACHABLE_ROOTS to the comma-separated absolute directories whose subtrees may be attached; with none set the command is disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code> <code>PATH</code></td>
+<td>required</td>
+<td>the existing directory to attach</td>
+</tr>
+<tr>
+<td><code>--owner</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>who owns it, and carries its storage charge</td>
+</tr>
+<tr>
+<td><code>--name</code> <code>NAME</code></td>
+<td></td>
+<td>a display name for the project (default: the directory name)</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-project-reassign-owner"><code>kneo-studio project reassign-owner</code><a class="headerlink" href="#kneo-studio-project-reassign-owner" title="Permanent link">&para;</a></h3>
+<p>Make someone an owner of a project.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--to</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>who inherits</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-project-reassign-quota"><code>kneo-studio project reassign-quota</code><a class="headerlink" href="#kneo-studio-project-reassign-quota" title="Permanent link">&para;</a></h3>
+<p>Move a project's storage charge without acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--to</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>who inherits</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kneo-studio-quota"><code>kneo-studio quota</code><a class="headerlink" href="#kneo-studio-quota" title="Permanent link">&para;</a></h2>
+<p>Audited capacity settings a project owner has to ask for.</p>
+<h3 id="kneo-studio-quota-set-taint-cap"><code>kneo-studio quota set-taint-cap</code><a class="headerlink" href="#kneo-studio-quota-set-taint-cap" title="Permanent link">&para;</a></h3>
+<p>Raise or lower a project's taint caps.</p>
+<p>Any one flag alone, or several together. Each bound is refused below what the project already holds, with that number in the message. The two live caps exclude superseded associations, so a repair is free; --retained-max counts every association ever recorded, so it can be lowered no further than the rows already retained: those are the laundering control and are never evicted.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--project-cap</code> <code>N</code></td>
+<td></td>
+<td>live associations the whole project may hold</td>
+</tr>
+<tr>
+<td><code>--per-principal</code> <code>N</code></td>
+<td></td>
+<td>live associations any one principal may hold within the project</td>
+</tr>
+<tr>
+<td><code>--retained-max</code> <code>N</code></td>
+<td></td>
+<td>associations ever recorded, superseded included. Its own flag rather than a multiple of --project-cap: a bound that moved as a side effect of changing a different bound is the kind of coupling an operator discovers by surprise</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kneo-studio-draft"><code>kneo-studio draft</code><a class="headerlink" href="#kneo-studio-draft" title="Permanent link">&para;</a></h2>
+<p>The host fallback for registering a pre-existing file.</p>
+<h3 id="kneo-studio-draft-register"><code>kneo-studio draft register</code><a class="headerlink" href="#kneo-studio-draft-register" title="Permanent link">&para;</a></h3>
+<p>Register an existing file under the project root.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--path</code> <code>REF</code></td>
+<td>required</td>
+<td>the file's path relative to the project root</td>
+</tr>
+<tr>
+<td><code>--kind</code> <code>KIND</code></td>
+<td>default <code>spec</code></td>
+<td>what the file is, as the manifest records it (default spec)</td>
+</tr>
+<tr>
+<td><code>--capabilities</code> <code>CAPABILITIES</code></td>
+<td>default <code>read</code></td>
+<td>what the entry grants (default read, matching the owner route)</td>
+</tr>
+<tr>
+<td><code>--exposure-digest</code> <code>DIGEST</code></td>
+<td></td>
+<td>the aggregate you are accepting. Omit it to be shown the current one and told what registering would add; the command makes no change on that run</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-draft-upgrade-review"><code>kneo-studio draft upgrade-review</code><a class="headerlink" href="#kneo-studio-draft-upgrade-review" title="Permanent link">&para;</a></h3>
+<p>List the drafts and frozen copies to review after an upgrade that reclaimed analyses.</p>
+<p>Read-only. Lists every registered draft and every live frozen copy generated from an analysis an upgrade reclaimed: the 0.10.0 upgrade's (migration 31), the 0.11.0 upgrade's (migration 33) and the 0.12.0 upgrade's (migration 35). They are chosen by provenance, not by detection, so review every one. The scanner's verdict is shown as a hint only. It also names, as possible locations, the paths such a draft was registered at before its registration was dropped; it does not open them or say whether a file is still there. It cannot see a copy made outside Studio's registry: a file copied elsewhere, an export already shared, or a backup. Rotate any credential the source held, at its provider, whether or not you find it here. Delete the listed draft's file from the project tree by hand (Studio has no route that deletes a draft file, and dropping its registration leaves the file in place), delete the artifacts frozen from it, and inspect, sanitize or remove each copy before sharing resumes; re-import from a clean source. Writes nothing: it reads a store the upgrade has already migrated, and refuses an absent or older one rather than create or migrate it. With SQLite, stop Studio first and keep it stopped until this returns. A store with Studio's log or journal beside it is refused.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td></td>
+<td>one project id (default: every project in the store)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kneo-studio-store"><code>kneo-studio store</code><a class="headerlink" href="#kneo-studio-store" title="Permanent link">&para;</a></h2>
+<p>Maintenance on a stopped store.</p>
+<h3 id="kneo-studio-store-recover"><code>kneo-studio store recover</code><a class="headerlink" href="#kneo-studio-store-recover" title="Permanent link">&para;</a></h3>
+<p>Let SQLite recover a store left with a -wal, -journal or -shm, then report what to do next.</p>
+<p>A SQLite store left with a -journal, or a -wal or -shm without the other (Studio was killed, or the machine stopped), is refused by every other command, with its files unchanged. A -wal with its -shm is refused only where a command would set up or migrate the store; a current store with both is admitted, and that command's close folds the log in, so take the backup first. With every Studio process stopped and a backup of the database taken together with those files, this lets SQLite fold the log in or roll the journal back, removes any sidecar it leaves inert, and reports the recovered store's class and next step. It runs no Studio migration.</p>
+<h2 id="kneo-studio-keys"><code>kneo-studio keys</code><a class="headerlink" href="#kneo-studio-keys" title="Permanent link">&para;</a></h2>
+<p>Analysis-key identity and rotation — the route to retiring a key.</p>
+<h3 id="kneo-studio-keys-status"><code>kneo-studio keys status</code><a class="headerlink" href="#kneo-studio-keys-status" title="Permanent link">&para;</a></h3>
+<p>The policy's phase, epoch and active id, the ids live payload columns name, and the ids this keyring holds; it compares no fingerprints.</p>
+<h3 id="kneo-studio-keys-init"><code>kneo-studio keys init</code><a class="headerlink" href="#kneo-studio-keys-init" title="Permanent link">&para;</a></h3>
+<p>Confirm the store's active identity (T1).</p>
+<p>T1 runs automatically before every command, startup included, whenever its preconditions hold, and a store it cannot initialize is refused before this command runs. So this is an idempotent confirmation and changes nothing. Establishing T1's precondition inspects the shape and embedded key id of live rows whose key column is null and authenticates the envelope-shaped ones -- a bounded inspection the contract authorizes expressly (round 44 ruling). It seals, rewrites, classifies and quarantines nothing, and binding today's configuration manufactures no historical provenance: a later failure to open an old row stays ambiguous between corrupt ciphertext and wrong material.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--key-id</code> <code>KEY_ID</code></td>
+<td></td>
+<td>the id to make active (default: the id this keyring is using)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-prepare"><code>kneo-studio keys prepare</code><a class="headerlink" href="#kneo-studio-keys-prepare" title="Permanent link">&para;</a></h3>
+<p>Open a rotation session toward a new key.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--target</code> <code>TARGET</code></td>
+<td>required</td>
+<td>the id to rotate to</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-cut-over"><code>kneo-studio keys cut-over</code><a class="headerlink" href="#kneo-studio-keys-cut-over" title="Permanent link">&para;</a></h3>
+<p>Move the write identity to the target.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-rewrite"><code>kneo-studio keys rewrite</code><a class="headerlink" href="#kneo-studio-keys-rewrite" title="Permanent link">&para;</a></h3>
+<p>Move stored payloads onto the target, in batches.</p>
+<p>Run it repeatedly until it reports nothing left to move. Each row is its own compare-and-set, so interrupting this is safe: re-running picks up exactly what remains. A row it cannot open is reported AMBIGUOUS and left untouched — rotation never quarantines, because a failure to open cannot tell corrupt ciphertext from wrong old material. Ambiguous rows block <code>complete</code>, so deal with them before finishing.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--batch</code> <code>BATCH</code></td>
+<td>default <code>100</code></td>
+<td>rows per transaction (default 100)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-seal-legacy"><code>kneo-studio keys seal-legacy</code><a class="headerlink" href="#kneo-studio-keys-seal-legacy" title="Permanent link">&para;</a></h3>
+<p>Seal payloads written before encryption, or repair a half-write.</p>
+<p>For a store carrying rows from before analysis payloads were sealed, and for the row a crash between sealing and recording the column can leave behind. Needs a stable policy: finish or cancel a rotation first.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--batch</code> <code>BATCH</code></td>
+<td>default <code>100</code></td>
+<td>rows per transaction (default 100)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-complete"><code>kneo-studio keys complete</code><a class="headerlink" href="#kneo-studio-keys-complete" title="Permanent link">&para;</a></h3>
+<p>Prove the source is unreferenced and retire it.</p>
+<p>Refuses unless every live payload names the target. Quarantined rows are counted and excluded: they carry no live key dependency, so a store that has ever quarantined an analysis can still retire a key.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-cancel"><code>kneo-studio keys cancel</code><a class="headerlink" href="#kneo-studio-keys-cancel" title="Permanent link">&para;</a></h3>
+<p>Cancel this session, leaving whatever is already rewritten.</p>
+<p>Names the session explicitly. Cancelling after cut-over leaves the target active and source-sealed rows behind; <code>resume</code> is the route back, and the source is not retired until <code>complete</code> succeeds.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-resume"><code>kneo-studio keys resume</code><a class="headerlink" href="#kneo-studio-keys-resume" title="Permanent link">&para;</a></h3>
+<p>Reopen a rewriting session over a cancelled rotation's residue.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--source</code> <code>SOURCE</code></td>
+<td>required</td>
+<td>the residual source id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-keys-reauthorize"><code>kneo-studio keys reauthorize</code><a class="headerlink" href="#kneo-studio-keys-reauthorize" title="Permanent link">&para;</a></h3>
+<p>Bring a retired id back, with different material.</p>
+<p>Refused if the material is what the id was retired with. The id stays non-active: a prepare is still required before it can be written to.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--key-id</code> <code>KEY_ID</code></td>
+<td>required</td>
+<td>the retired id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kneo-studio-env"><code>kneo-studio env</code><a class="headerlink" href="#kneo-studio-env" title="Permanent link">&para;</a></h2>
+<p>Audited alias lifecycle — what a project's specs are governed against.</p>
+<h3 id="kneo-studio-env-add"><code>kneo-studio env add</code><a class="headerlink" href="#kneo-studio-env-add" title="Permanent link">&para;</a></h3>
+<p>Give a project a new alias at generation 1.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+<tr>
+<td><code>--alias</code> <code>ALIAS</code></td>
+<td>required</td>
+<td>the new alias name</td>
+</tr>
+<tr>
+<td><code>--profile</code> <code>PROFILE</code></td>
+<td>required</td>
+<td>the kneo_client profile name this generation resolves through</td>
+</tr>
+<tr>
+<td><code>--platform-environment</code> <code>NAME</code></td>
+<td>default <code>dev</code></td>
+<td>the kneo_serv environment this binding targets (default dev)</td>
+</tr>
+<tr>
+<td><code>--transport</code> <code>TRANSPORT</code></td>
+<td>one of <code>remote</code>, <code>shared_filesystem</code>; default <code>remote</code></td>
+<td>how Studio reaches the platform. <code>shared_filesystem</code> needs --serv-root and grants specs filesystem reach, so it is never inferred (default remote)</td>
+</tr>
+<tr>
+<td><code>--serv-root</code> <code>PATH</code></td>
+<td></td>
+<td>required for --transport shared_filesystem</td>
+</tr>
+<tr>
+<td><code>--secret-ref-namespace</code> <code>NS</code></td>
+<td></td>
+<td>permit secret references to environment variables whose names start with NS, a prefix ending in '<em>' (STUDIO_PROD</em> permits STUDIO_PROD_OPENAI_KEY). The platform resolves each on its own host; Studio never expands one</td>
+</tr>
+<tr>
+<td><code>--platform-egress</code> <code>PLATFORM_EGRESS</code></td>
+<td>one of <code>unenforced</code>, <code>enforced</code>; default <code>unenforced</code></td>
+<td>attest that the platform host's outbound traffic is controlled. Needed for any Network value (a custom MCP url or model base_url), together with --allow-host. Pins the profile's current endpoint</td>
+</tr>
+<tr>
+<td><code>--allow-host</code> <code>HOST</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a host Network values may name; repeat for more (needs enforced egress)</td>
+</tr>
+<tr>
+<td><code>--max-inline-spec-bytes</code> <code>N</code></td>
+<td></td>
+<td>the largest request carrying the effective spec that this generation sends, in bytes as sent (default 262144)</td>
+</tr>
+<tr>
+<td><code>--registry</code> <code>NAME=VALUE</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a $registry entry a spec may name at an Execute site (a command, args or an implementation; never an MCP env). VALUE starting with '[' is read as a JSON list of args. Repeat for more. Every holder of the platform's runs:read can read a test run's values, so never put a secret in one</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-env-rotate"><code>kneo-studio env rotate</code><a class="headerlink" href="#kneo-studio-env-rotate" title="Permanent link">&para;</a></h3>
+<p>Add the next generation of an existing alias; it goes live at once.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+<tr>
+<td><code>--alias</code> <code>ALIAS</code></td>
+<td>required</td>
+<td>the alias to rotate</td>
+</tr>
+<tr>
+<td><code>--profile</code> <code>PROFILE</code></td>
+<td>required</td>
+<td>the kneo_client profile name this generation resolves through</td>
+</tr>
+<tr>
+<td><code>--platform-environment</code> <code>NAME</code></td>
+<td>default <code>dev</code></td>
+<td>the kneo_serv environment this binding targets (default dev)</td>
+</tr>
+<tr>
+<td><code>--transport</code> <code>TRANSPORT</code></td>
+<td>one of <code>remote</code>, <code>shared_filesystem</code>; default <code>remote</code></td>
+<td>how Studio reaches the platform. <code>shared_filesystem</code> needs --serv-root and grants specs filesystem reach, so it is never inferred (default remote)</td>
+</tr>
+<tr>
+<td><code>--serv-root</code> <code>PATH</code></td>
+<td></td>
+<td>required for --transport shared_filesystem</td>
+</tr>
+<tr>
+<td><code>--secret-ref-namespace</code> <code>NS</code></td>
+<td></td>
+<td>permit secret references to environment variables whose names start with NS, a prefix ending in '<em>' (STUDIO_PROD</em> permits STUDIO_PROD_OPENAI_KEY). The platform resolves each on its own host; Studio never expands one</td>
+</tr>
+<tr>
+<td><code>--platform-egress</code> <code>PLATFORM_EGRESS</code></td>
+<td>one of <code>unenforced</code>, <code>enforced</code>; default <code>unenforced</code></td>
+<td>attest that the platform host's outbound traffic is controlled. Needed for any Network value (a custom MCP url or model base_url), together with --allow-host. Pins the profile's current endpoint</td>
+</tr>
+<tr>
+<td><code>--allow-host</code> <code>HOST</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a host Network values may name; repeat for more (needs enforced egress)</td>
+</tr>
+<tr>
+<td><code>--max-inline-spec-bytes</code> <code>N</code></td>
+<td></td>
+<td>the largest request carrying the effective spec that this generation sends, in bytes as sent (default 262144)</td>
+</tr>
+<tr>
+<td><code>--registry</code> <code>NAME=VALUE</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a $registry entry a spec may name at an Execute site (a command, args or an implementation; never an MCP env). VALUE starting with '[' is read as a JSON list of args. Repeat for more. Every holder of the platform's runs:read can read a test run's values, so never put a secret in one</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-env-retire"><code>kneo-studio env retire</code><a class="headerlink" href="#kneo-studio-env-retire" title="Permanent link">&para;</a></h3>
+<p>Stop a generation resolving for new work; it still resolves by number.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+<tr>
+<td><code>--alias</code> <code>ALIAS</code></td>
+<td>required</td>
+<td>the alias</td>
+</tr>
+<tr>
+<td><code>--generation</code> <code>GENERATION</code></td>
+<td>required</td>
+<td>which generation. Required and never inferred: this is surgery on the snapshot a project's artifacts were governed against</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-env-rebind"><code>kneo-studio env rebind</code><a class="headerlink" href="#kneo-studio-env-rebind" title="Permanent link">&para;</a></h3>
+<p>Apply the configured template to an unbound project.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kneo-studio-bootstrap-token"><code>kneo-studio bootstrap-token</code><a class="headerlink" href="#kneo-studio-bootstrap-token" title="Permanent link">&para;</a></h2>
+<p>Mint a one-time claim that makes the next login the owner.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--ttl</code> <code>MINUTES</code></td>
+<td>default <code>15</code></td>
+<td>how long the claim stays redeemable (default 15)</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.expand", "content.code.copy", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4629 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kneo Agent Studio — development and migration UI for the Kneo Agent Platform">
+      
+      
+      
+        <link rel="canonical" href="https://kneo-agent.github.io/kneo-studio/pub/kneo_agent_studio_reference/">
+      
+      
+        <link rel="prev" href="../kneo_agent_studio_user_guide/">
+      
+      
+        <link rel="next" href="../kneo_agent_studio_operation_guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Kneo Agent Studio Reference - Kneo Agent Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kneo-agent-studio-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-header__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis"><a href="https://kneo-agent.github.io/kneo-studio/" style="color:inherit;text-decoration:none">Kneo Agent Studio</a></span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kneo Agent Studio Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kneo Agent Studio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Pub
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-nav__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    Kneo Agent Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/gap_cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing and clearing gap cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/import_n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing an n8n workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/import_dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing a Dify app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing and hardening a spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/test_runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Studio for a team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases, support and upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verifying what you installed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pub
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pub
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kneo_agent_studio_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The CLI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The CLI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-every-host-command-shares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What every host command shares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-may-exist-principal-and-bootstrap-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who may exist: principal and bootstrap-token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projects-and-their-limits-project-quota-and-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects and their limits: project, quota and draft
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-platform-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The platform: env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-store-and-its-key-store-and-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The store and its key: store and keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CLI reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio serve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio principal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-approve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal approve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-disable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal disable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-enable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal enable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-attach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project attach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-owner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio quota">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-quota-set-taint-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota set-taint-cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio draft">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft register
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-upgrade-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft upgrade-review
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio store">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-store-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cut-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cut-over
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-rewrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys rewrite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-seal-legacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys seal-legacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys complete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cancel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-reauthorize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys reauthorize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio env">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rotate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env retire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rebind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rebind
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-bootstrap-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio bootstrap-token
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#serving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signing-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behind-a-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behind a proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projects-and-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects and storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-analysis-keyring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The analysis keyring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-bad-value-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a bad value does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#studio-will-not-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Studio will not start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signing-in_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refused-before-it-reaches-studios-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refused before it reaches Studio's routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-drafts-and-creating-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing drafts and creating artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#governing-exporting-and-handing-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governing, exporting and handing off
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reaching-the-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaching the platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clearing-gap-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clearing gap cards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-a-projects-storage-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving a project's storage charge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anything-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anything else
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kneo_agent_studio_operation_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Operation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/n8n/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    n8n
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/dify/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dify
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dify
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The CLI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The CLI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-every-host-command-shares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What every host command shares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-may-exist-principal-and-bootstrap-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who may exist: principal and bootstrap-token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projects-and-their-limits-project-quota-and-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects and their limits: project, quota and draft
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-platform-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The platform: env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-store-and-its-key-store-and-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The store and its key: store and keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CLI reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio serve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio principal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-approve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal approve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-disable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal disable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-principal-enable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio principal enable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-attach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project attach
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-owner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-project-reassign-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio project reassign-quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio quota">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-quota-set-taint-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio quota set-taint-cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio draft">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft register
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-draft-upgrade-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio draft upgrade-review
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio store">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-store-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio store recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys prepare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cut-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cut-over
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-rewrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys rewrite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-seal-legacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys seal-legacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys complete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys cancel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-keys-reauthorize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio keys reauthorize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kneo-studio env">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rotate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-retire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env retire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-env-rebind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio env rebind
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kneo-studio-bootstrap-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kneo-studio bootstrap-token
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#serving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signing-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#behind-a-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behind a proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#projects-and-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects and storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-analysis-keyring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The analysis keyring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-bad-value-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a bad value does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#studio-will-not-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Studio will not start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signing-in_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refused-before-it-reaches-studios-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refused before it reaches Studio's routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-drafts-and-creating-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing drafts and creating artifacts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#governing-exporting-and-handing-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governing, exporting and handing off
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reaching-the-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaching the platform
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clearing-gap-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clearing gap cards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-a-projects-storage-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving a project's storage charge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anything-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anything else
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kneo-agent-studio-reference">Kneo Agent Studio Reference<a class="headerlink" href="#kneo-agent-studio-reference" title="Permanent link">&para;</a></h1>
+<p>The command line, every command and flag, every environment variable, and every error code a user meets.</p>
+<p><em>Generated from the pages under <a href="../../user/"><code>docs/user/</code></a> by <code>scripts/gen_combined_docs.py</code>; those pages are the canonical versions, and this one is regenerated from them.</em></p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#the-cli">The CLI</a></li>
+<li><a href="#cli-reference">CLI reference</a></li>
+<li><a href="#environment-variables">Environment variables</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<h2 id="the-cli">The CLI<a class="headerlink" href="#the-cli" title="Permanent link">&para;</a></h2>
+<p><em>Source: <a href="../../user/cli/"><code>docs/user/cli.md</code></a></em></p>
+<p><code>kneo-studio</code> does two things: it <strong>serves</strong> Studio, and it runs <strong>host commands</strong>, the
+operator's tools for what no one should be able to do through the web UI or the API. This
+page says when to reach for each command. The <a href="#cli-reference">CLI reference</a>, generated
+from the parser, lists every flag.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kneo-studio<span class="w">                 </span><span class="c1"># serve Studio (the same as `kneo-studio serve`)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kneo-studio<span class="w"> </span>--version<span class="w">       </span><span class="c1"># print the running release</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>kneo-studio<span class="w"> </span>&lt;family&gt;<span class="w"> </span>&lt;command&gt;<span class="w"> </span>--help
+</code></pre></div>
+<h3 id="what-every-host-command-shares">What every host command shares<a class="headerlink" href="#what-every-host-command-shares" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>It runs on the machine, never through the API.</strong> Host commands are for the person
+  who runs the deployment, and need access to its environment: the same
+  <code>KNEO_STUDIO_*</code> settings and state directory as the server.</li>
+<li><strong>It is audited.</strong> Each change is recorded under the operator principal, not a Studio
+  user, because a host command has no session. <code>--as</code> adds a label for the human
+  running it, recorded on the audit row and never treated as identity.</li>
+<li><strong>It opens the store the way a start does.</strong> A host command run by a newer release
+  upgrades the store, as a start would. Two do not: <code>kneo-studio store recover</code> runs no
+  migration, and <code>kneo-studio draft upgrade-review</code> refuses a store not yet upgraded.
+  So back up and stop the estate before running a newer release's command against it
+  (see <a href="../../user/hosting/#upgrading-studio-stop-the-estate-first">upgrading</a>).</li>
+<li><strong>Some steps are two runs on purpose.</strong> A command whose change you must accept,
+  such as registering a file, prints what it would do and exits non-zero the first
+  time; you re-run it quoting what you were shown.</li>
+</ul>
+<h3 id="who-may-exist-principal-and-bootstrap-token">Who may exist: <code>principal</code> and <code>bootstrap-token</code><a class="headerlink" href="#who-may-exist-principal-and-bootstrap-token" title="Permanent link">&para;</a></h3>
+<p>Under <code>static</code> and <code>oidc</code>, a person who signs in for the first time is <strong>pending</strong> until
+an operator admits them.</p>
+<ul>
+<li><code>principal list --state pending</code> shows who is waiting; <code>principal approve --id ID</code>
+  admits one. Under OIDC, check the name the provider asserted with the person before
+  approving, and approve by <code>--id</code>
+  (<a href="../../user/hosting/#signing-in-is-two-steps-and-the-first-one-fails">signing in is two steps</a>).</li>
+<li><code>bootstrap-token</code> mints a one-time claim that makes the next login the owner, the
+  first time a shared instance is set up (<a href="../../user/hosting/#becoming-the-owner">becoming the owner</a>).</li>
+<li><code>principal disable</code> ends someone's sessions and refuses them a login, naming who
+  inherits what they own or are charged for; <code>principal enable</code> undoes the refusal and
+  nothing else (<a href="../../user/hosting/#removing-somebody">removing somebody</a>).</li>
+</ul>
+<h3 id="projects-and-their-limits-project-quota-and-draft">Projects and their limits: <code>project</code>, <code>quota</code> and <code>draft</code><a class="headerlink" href="#projects-and-their-limits-project-quota-and-draft" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>project attach</code> records an existing directory as a project, only beneath a root you
+  listed in <code>KNEO_STUDIO_ATTACHABLE_ROOTS</code>
+  (<a href="../../user/hosting/#attaching-a-directory-that-already-exists">attaching</a>).</li>
+<li><code>project reassign-owner</code> and <code>project reassign-quota</code> are break-glass: they move a
+  project's ownership or storage charge when the person who holds it cannot
+  (<a href="../../user/hosting/#when-the-owner-is-already-gone">when the owner is already gone</a>).</li>
+<li><code>quota set-taint-cap</code> raises or lowers a project's analysis caps when its owner asks
+  (<a href="../../user/hosting/#when-an-owner-asks-you-to-raise-a-taint-cap">raising a taint cap</a>).</li>
+<li><code>draft register</code> registers a file under a project root when no owner can do it
+  (<a href="../../user/hosting/#registering-a-file-when-nobody-can">registering a file</a>).</li>
+<li><code>draft upgrade-review</code> lists, after an upgrade that reclaimed analyses, the drafts and
+  frozen artifacts generated from them, and where such a draft used to be. It reads a
+  stopped store and writes nothing (<a href="../../user/hosting/#to-0120-from-0110">the 0.12.0 upgrade</a>).</li>
+</ul>
+<h3 id="the-platform-env">The platform: <code>env</code><a class="headerlink" href="#the-platform-env" title="Permanent link">&para;</a></h3>
+<p>A project is governed against an <strong>alias</strong>, a named binding to a Kneo Agent Platform
+environment, and each change makes a new <strong>generation</strong> of it.</p>
+<ul>
+<li><code>env add</code> gives a project a new alias; <code>env rotate</code> adds the next generation, which goes
+  live at once; <code>env retire</code> stops a generation resolving for new work.</li>
+<li><code>env rebind</code> applies the configured template (<code>KNEO_STUDIO_DEFAULT_PROFILE</code>) to a
+  project that is unbound.</li>
+</ul>
+<p>The <a href="../../user/quickstart/#connect-it-to-a-platform">quickstart</a> walks a first binding and a
+rotation, and <a href="../../user/hosting/#connect-it-to-a-platform">hosting</a> the shared case.</p>
+<h3 id="the-store-and-its-key-store-and-keys">The store and its key: <code>store</code> and <code>keys</code><a class="headerlink" href="#the-store-and-its-key-store-and-keys" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>store recover</code> lets SQLite recover a store a killed Studio left with a <code>-wal</code>,
+  <code>-journal</code> or <code>-shm</code> file beside it, then reports what to do next. Run it with every
+  Studio process stopped (<a href="../../user/releases/#recovering-after-an-upgrade">recovering</a>).</li>
+<li><code>keys</code> walks the analysis key's rotation, step by step: <code>status</code>, then <code>prepare</code>,
+  <code>cut-over</code>, <code>rewrite</code> and <code>complete</code>, with <code>cancel</code>, <code>resume</code>, <code>seal-legacy</code> and
+  <code>reauthorize</code> for the cases a rotation can meet
+  (<a href="../../user/hosting/#rotating-the-analysis-key">rotating the analysis key</a>).</li>
+</ul>
+<h2 id="cli-reference">CLI reference<a class="headerlink" href="#cli-reference" title="Permanent link">&para;</a></h2>
+<p><em>Source: <a href="../../user/cli_reference/"><code>docs/user/cli_reference.md</code></a></em></p>
+<p><em>Generated from the <code>kneo-studio</code> argument parser by <code>scripts/gen_cli_reference.py</code>;
+do not edit it by hand. A test fails when it falls behind the parser.
+<a href="#the-cli">The CLI guide</a> says when to use each command.</em></p>
+<p>Every command is <code>kneo-studio &lt;family&gt; &lt;command&gt; [options]</code>. <code>kneo-studio</code> alone serves
+Studio, as <code>kneo-studio serve</code> does. <code>kneo-studio --version</code> prints the running release.</p>
+<h3 id="kneo-studio-serve"><code>kneo-studio serve</code><a class="headerlink" href="#kneo-studio-serve" title="Permanent link">&para;</a></h3>
+<p>Serve the BFF and the built SPA (the default).</p>
+<h3 id="kneo-studio-principal"><code>kneo-studio principal</code><a class="headerlink" href="#kneo-studio-principal" title="Permanent link">&para;</a></h3>
+<p>Admission decisions for identities that have signed in.</p>
+<h4 id="kneo-studio-principal-list"><code>kneo-studio principal list</code><a class="headerlink" href="#kneo-studio-principal-list" title="Permanent link">&para;</a></h4>
+<p>Show principals and their states.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--state</code> <code>STATE</code></td>
+<td>one of <code>pending</code>, <code>active</code>, <code>disabled</code></td>
+<td>only principals in this state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-principal-approve"><code>kneo-studio principal approve</code><a class="headerlink" href="#kneo-studio-principal-approve" title="Permanent link">&para;</a></h4>
+<p>Admit a pending principal.</p>
+<p>Admit a pending principal, named by the ID or the SUBJECT that <code>principal list --state pending</code> prints. Under OIDC the subject is the provider's opaque <code>sub</code>; the list shows the name the provider asserted beside it, so check that name with the person before approving, and approve by --id.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--id</code> <code>PRINCIPAL_ID</code></td>
+<td></td>
+<td>the principal's ID</td>
+</tr>
+<tr>
+<td><code>--subject</code> <code>SUBJECT</code></td>
+<td></td>
+<td>the identity's subject</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>with --subject, required only when it exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row. Never treated as identity</td>
+</tr>
+</tbody>
+</table>
+<p>Give exactly one of <code>--id</code>, <code>--subject</code>.</p>
+<h4 id="kneo-studio-principal-disable"><code>kneo-studio principal disable</code><a class="headerlink" href="#kneo-studio-principal-disable" title="Permanent link">&para;</a></h4>
+<p>Revoke a principal: end its sessions and refuse it a login.</p>
+<p>Disable a principal and end every session it holds, in one transaction. Refused while the principal is the only active owner of a project or carries a project's storage charge — name who inherits and the whole thing lands atomically.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--subject</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>the identity's subject</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--transfer-to</code> <code>SUBJECT</code></td>
+<td></td>
+<td>inherit both ownership and the storage charge (the usual case)</td>
+</tr>
+<tr>
+<td><code>--owner-to</code> <code>SUBJECT</code></td>
+<td></td>
+<td>inherit ownership of projects this principal solely owns</td>
+</tr>
+<tr>
+<td><code>--quota-to</code> <code>SUBJECT</code></td>
+<td></td>
+<td>inherit the storage charge for projects charged to this principal</td>
+</tr>
+<tr>
+<td><code>--to-issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>the issuer of the --transfer-to/--owner-to/--quota-to subject, when that subject exists under more than one issuer. One value serves every target; if two targets need different issuers, move one first with <code>project reassign-owner</code> or <code>project reassign-quota</code></td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-principal-enable"><code>kneo-studio principal enable</code><a class="headerlink" href="#kneo-studio-principal-enable" title="Permanent link">&para;</a></h4>
+<p>Restore a disabled principal's ability to sign in.</p>
+<p>Undo a disable. Restores the principal's state and nothing else: sessions ended by the disable stay ended, and ownership or storage charges it moved stay moved — use <code>project reassign-owner</code> and <code>project reassign-quota</code> for those, which is what they are for. Refused for the deployment's two sentinels.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--subject</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>the identity's subject</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-project"><code>kneo-studio project</code><a class="headerlink" href="#kneo-studio-project" title="Permanent link">&para;</a></h3>
+<p>Audited break-glass over a project's ownership and storage charge.</p>
+<h4 id="kneo-studio-project-attach"><code>kneo-studio project attach</code><a class="headerlink" href="#kneo-studio-project-attach" title="Permanent link">&para;</a></h4>
+<p>Record an existing directory tree as a project (operator-only).</p>
+<p>The privileged half of project plurality. An ordinary principal may create a <em>managed</em> project, where the server allocates the path beneath KNEO_STUDIO_WORKSPACE_BASE and the client never sends one. Attaching takes a path the operator names, so an arbitrary existing tree may contain anything — which is why this is a host command against an allowlist and never an API route. Set KNEO_STUDIO_ATTACHABLE_ROOTS to the comma-separated absolute directories whose subtrees may be attached; with none set the command is disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code> <code>PATH</code></td>
+<td>required</td>
+<td>the existing directory to attach</td>
+</tr>
+<tr>
+<td><code>--owner</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>who owns it, and carries its storage charge</td>
+</tr>
+<tr>
+<td><code>--name</code> <code>NAME</code></td>
+<td></td>
+<td>a display name for the project (default: the directory name)</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-project-reassign-owner"><code>kneo-studio project reassign-owner</code><a class="headerlink" href="#kneo-studio-project-reassign-owner" title="Permanent link">&para;</a></h4>
+<p>Make someone an owner of a project.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--to</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>who inherits</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-project-reassign-quota"><code>kneo-studio project reassign-quota</code><a class="headerlink" href="#kneo-studio-project-reassign-quota" title="Permanent link">&para;</a></h4>
+<p>Move a project's storage charge without acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--to</code> <code>SUBJECT</code></td>
+<td>required</td>
+<td>who inherits</td>
+</tr>
+<tr>
+<td><code>--issuer</code> <code>ISSUER</code></td>
+<td></td>
+<td>required only when one subject exists under more than one issuer</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-quota"><code>kneo-studio quota</code><a class="headerlink" href="#kneo-studio-quota" title="Permanent link">&para;</a></h3>
+<p>Audited capacity settings a project owner has to ask for.</p>
+<h4 id="kneo-studio-quota-set-taint-cap"><code>kneo-studio quota set-taint-cap</code><a class="headerlink" href="#kneo-studio-quota-set-taint-cap" title="Permanent link">&para;</a></h4>
+<p>Raise or lower a project's taint caps.</p>
+<p>Any one flag alone, or several together. Each bound is refused below what the project already holds, with that number in the message. The two live caps exclude superseded associations, so a repair is free; --retained-max counts every association ever recorded, so it can be lowered no further than the rows already retained: those are the laundering control and are never evicted.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--project-cap</code> <code>N</code></td>
+<td></td>
+<td>live associations the whole project may hold</td>
+</tr>
+<tr>
+<td><code>--per-principal</code> <code>N</code></td>
+<td></td>
+<td>live associations any one principal may hold within the project</td>
+</tr>
+<tr>
+<td><code>--retained-max</code> <code>N</code></td>
+<td></td>
+<td>associations ever recorded, superseded included. Its own flag rather than a multiple of --project-cap: a bound that moved as a side effect of changing a different bound is the kind of coupling an operator discovers by surprise</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-draft"><code>kneo-studio draft</code><a class="headerlink" href="#kneo-studio-draft" title="Permanent link">&para;</a></h3>
+<p>The host fallback for registering a pre-existing file.</p>
+<h4 id="kneo-studio-draft-register"><code>kneo-studio draft register</code><a class="headerlink" href="#kneo-studio-draft-register" title="Permanent link">&para;</a></h4>
+<p>Register an existing file under the project root.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--path</code> <code>REF</code></td>
+<td>required</td>
+<td>the file's path relative to the project root</td>
+</tr>
+<tr>
+<td><code>--kind</code> <code>KIND</code></td>
+<td>default <code>spec</code></td>
+<td>what the file is, as the manifest records it (default spec)</td>
+</tr>
+<tr>
+<td><code>--capabilities</code> <code>CAPABILITIES</code></td>
+<td>default <code>read</code></td>
+<td>what the entry grants (default read, matching the owner route)</td>
+</tr>
+<tr>
+<td><code>--exposure-digest</code> <code>DIGEST</code></td>
+<td></td>
+<td>the aggregate you are accepting. Omit it to be shown the current one and told what registering would add; the command makes no change on that run</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-draft-upgrade-review"><code>kneo-studio draft upgrade-review</code><a class="headerlink" href="#kneo-studio-draft-upgrade-review" title="Permanent link">&para;</a></h4>
+<p>List the drafts and frozen copies to review after an upgrade that reclaimed analyses.</p>
+<p>Read-only. Lists every registered draft and every live frozen copy generated from an analysis an upgrade reclaimed: the 0.10.0 upgrade's (migration 31), the 0.11.0 upgrade's (migration 33) and the 0.12.0 upgrade's (migration 35). They are chosen by provenance, not by detection, so review every one. The scanner's verdict is shown as a hint only. It also names, as possible locations, the paths such a draft was registered at before its registration was dropped; it does not open them or say whether a file is still there. It cannot see a copy made outside Studio's registry: a file copied elsewhere, an export already shared, or a backup. Rotate any credential the source held, at its provider, whether or not you find it here. Delete the listed draft's file from the project tree by hand (Studio has no route that deletes a draft file, and dropping its registration leaves the file in place), delete the artifacts frozen from it, and inspect, sanitize or remove each copy before sharing resumes; re-import from a clean source. Writes nothing: it reads a store the upgrade has already migrated, and refuses an absent or older one rather than create or migrate it. With SQLite, stop Studio first and keep it stopped until this returns. A store with Studio's log or journal beside it is refused.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td></td>
+<td>one project id (default: every project in the store)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-store"><code>kneo-studio store</code><a class="headerlink" href="#kneo-studio-store" title="Permanent link">&para;</a></h3>
+<p>Maintenance on a stopped store.</p>
+<h4 id="kneo-studio-store-recover"><code>kneo-studio store recover</code><a class="headerlink" href="#kneo-studio-store-recover" title="Permanent link">&para;</a></h4>
+<p>Let SQLite recover a store left with a -wal, -journal or -shm, then report what to do next.</p>
+<p>A SQLite store left with a -journal, or a -wal or -shm without the other (Studio was killed, or the machine stopped), is refused by every other command, with its files unchanged. A -wal with its -shm is refused only where a command would set up or migrate the store; a current store with both is admitted, and that command's close folds the log in, so take the backup first. With every Studio process stopped and a backup of the database taken together with those files, this lets SQLite fold the log in or roll the journal back, removes any sidecar it leaves inert, and reports the recovered store's class and next step. It runs no Studio migration.</p>
+<h3 id="kneo-studio-keys"><code>kneo-studio keys</code><a class="headerlink" href="#kneo-studio-keys" title="Permanent link">&para;</a></h3>
+<p>Analysis-key identity and rotation — the route to retiring a key.</p>
+<h4 id="kneo-studio-keys-status"><code>kneo-studio keys status</code><a class="headerlink" href="#kneo-studio-keys-status" title="Permanent link">&para;</a></h4>
+<p>The policy's phase, epoch and active id, the ids live payload columns name, and the ids this keyring holds; it compares no fingerprints.</p>
+<h4 id="kneo-studio-keys-init"><code>kneo-studio keys init</code><a class="headerlink" href="#kneo-studio-keys-init" title="Permanent link">&para;</a></h4>
+<p>Confirm the store's active identity (T1).</p>
+<p>T1 runs automatically before every command, startup included, whenever its preconditions hold, and a store it cannot initialize is refused before this command runs. So this is an idempotent confirmation and changes nothing. Establishing T1's precondition inspects the shape and embedded key id of live rows whose key column is null and authenticates the envelope-shaped ones -- a bounded inspection the contract authorizes expressly (round 44 ruling). It seals, rewrites, classifies and quarantines nothing, and binding today's configuration manufactures no historical provenance: a later failure to open an old row stays ambiguous between corrupt ciphertext and wrong material.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--key-id</code> <code>KEY_ID</code></td>
+<td></td>
+<td>the id to make active (default: the id this keyring is using)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-prepare"><code>kneo-studio keys prepare</code><a class="headerlink" href="#kneo-studio-keys-prepare" title="Permanent link">&para;</a></h4>
+<p>Open a rotation session toward a new key.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--target</code> <code>TARGET</code></td>
+<td>required</td>
+<td>the id to rotate to</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-cut-over"><code>kneo-studio keys cut-over</code><a class="headerlink" href="#kneo-studio-keys-cut-over" title="Permanent link">&para;</a></h4>
+<p>Move the write identity to the target.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-rewrite"><code>kneo-studio keys rewrite</code><a class="headerlink" href="#kneo-studio-keys-rewrite" title="Permanent link">&para;</a></h4>
+<p>Move stored payloads onto the target, in batches.</p>
+<p>Run it repeatedly until it reports nothing left to move. Each row is its own compare-and-set, so interrupting this is safe: re-running picks up exactly what remains. A row it cannot open is reported AMBIGUOUS and left untouched — rotation never quarantines, because a failure to open cannot tell corrupt ciphertext from wrong old material. Ambiguous rows block <code>complete</code>, so deal with them before finishing.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--batch</code> <code>BATCH</code></td>
+<td>default <code>100</code></td>
+<td>rows per transaction (default 100)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-seal-legacy"><code>kneo-studio keys seal-legacy</code><a class="headerlink" href="#kneo-studio-keys-seal-legacy" title="Permanent link">&para;</a></h4>
+<p>Seal payloads written before encryption, or repair a half-write.</p>
+<p>For a store carrying rows from before analysis payloads were sealed, and for the row a crash between sealing and recording the column can leave behind. Needs a stable policy: finish or cancel a rotation first.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--batch</code> <code>BATCH</code></td>
+<td>default <code>100</code></td>
+<td>rows per transaction (default 100)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-complete"><code>kneo-studio keys complete</code><a class="headerlink" href="#kneo-studio-keys-complete" title="Permanent link">&para;</a></h4>
+<p>Prove the source is unreferenced and retire it.</p>
+<p>Refuses unless every live payload names the target. Quarantined rows are counted and excluded: they carry no live key dependency, so a store that has ever quarantined an analysis can still retire a key.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-cancel"><code>kneo-studio keys cancel</code><a class="headerlink" href="#kneo-studio-keys-cancel" title="Permanent link">&para;</a></h4>
+<p>Cancel this session, leaving whatever is already rewritten.</p>
+<p>Names the session explicitly. Cancelling after cut-over leaves the target active and source-sealed rows behind; <code>resume</code> is the route back, and the source is not retired until <code>complete</code> succeeds.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--session</code> <code>SESSION</code></td>
+<td>required</td>
+<td>the session id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-resume"><code>kneo-studio keys resume</code><a class="headerlink" href="#kneo-studio-keys-resume" title="Permanent link">&para;</a></h4>
+<p>Reopen a rewriting session over a cancelled rotation's residue.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--source</code> <code>SOURCE</code></td>
+<td>required</td>
+<td>the residual source id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-keys-reauthorize"><code>kneo-studio keys reauthorize</code><a class="headerlink" href="#kneo-studio-keys-reauthorize" title="Permanent link">&para;</a></h4>
+<p>Bring a retired id back, with different material.</p>
+<p>Refused if the material is what the id was retired with. The id stays non-active: a prepare is still required before it can be written to.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--key-id</code> <code>KEY_ID</code></td>
+<td>required</td>
+<td>the retired id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-env"><code>kneo-studio env</code><a class="headerlink" href="#kneo-studio-env" title="Permanent link">&para;</a></h3>
+<p>Audited alias lifecycle — what a project's specs are governed against.</p>
+<h4 id="kneo-studio-env-add"><code>kneo-studio env add</code><a class="headerlink" href="#kneo-studio-env-add" title="Permanent link">&para;</a></h4>
+<p>Give a project a new alias at generation 1.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+<tr>
+<td><code>--alias</code> <code>ALIAS</code></td>
+<td>required</td>
+<td>the new alias name</td>
+</tr>
+<tr>
+<td><code>--profile</code> <code>PROFILE</code></td>
+<td>required</td>
+<td>the kneo_client profile name this generation resolves through</td>
+</tr>
+<tr>
+<td><code>--platform-environment</code> <code>NAME</code></td>
+<td>default <code>dev</code></td>
+<td>the kneo_serv environment this binding targets (default dev)</td>
+</tr>
+<tr>
+<td><code>--transport</code> <code>TRANSPORT</code></td>
+<td>one of <code>remote</code>, <code>shared_filesystem</code>; default <code>remote</code></td>
+<td>how Studio reaches the platform. <code>shared_filesystem</code> needs --serv-root and grants specs filesystem reach, so it is never inferred (default remote)</td>
+</tr>
+<tr>
+<td><code>--serv-root</code> <code>PATH</code></td>
+<td></td>
+<td>required for --transport shared_filesystem</td>
+</tr>
+<tr>
+<td><code>--secret-ref-namespace</code> <code>NS</code></td>
+<td></td>
+<td>permit secret references to environment variables whose names start with NS, a prefix ending in '<em>' (STUDIO_PROD</em> permits STUDIO_PROD_OPENAI_KEY). The platform resolves each on its own host; Studio never expands one</td>
+</tr>
+<tr>
+<td><code>--platform-egress</code> <code>PLATFORM_EGRESS</code></td>
+<td>one of <code>unenforced</code>, <code>enforced</code>; default <code>unenforced</code></td>
+<td>attest that the platform host's outbound traffic is controlled. Needed for any Network value (a custom MCP url or model base_url), together with --allow-host. Pins the profile's current endpoint</td>
+</tr>
+<tr>
+<td><code>--allow-host</code> <code>HOST</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a host Network values may name; repeat for more (needs enforced egress)</td>
+</tr>
+<tr>
+<td><code>--max-inline-spec-bytes</code> <code>N</code></td>
+<td></td>
+<td>the largest request carrying the effective spec that this generation sends, in bytes as sent (default 262144)</td>
+</tr>
+<tr>
+<td><code>--registry</code> <code>NAME=VALUE</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a $registry entry a spec may name at an Execute site (a command, args or an implementation; never an MCP env). VALUE starting with '[' is read as a JSON list of args. Repeat for more. Every holder of the platform's runs:read can read a test run's values, so never put a secret in one</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-env-rotate"><code>kneo-studio env rotate</code><a class="headerlink" href="#kneo-studio-env-rotate" title="Permanent link">&para;</a></h4>
+<p>Add the next generation of an existing alias; it goes live at once.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+<tr>
+<td><code>--alias</code> <code>ALIAS</code></td>
+<td>required</td>
+<td>the alias to rotate</td>
+</tr>
+<tr>
+<td><code>--profile</code> <code>PROFILE</code></td>
+<td>required</td>
+<td>the kneo_client profile name this generation resolves through</td>
+</tr>
+<tr>
+<td><code>--platform-environment</code> <code>NAME</code></td>
+<td>default <code>dev</code></td>
+<td>the kneo_serv environment this binding targets (default dev)</td>
+</tr>
+<tr>
+<td><code>--transport</code> <code>TRANSPORT</code></td>
+<td>one of <code>remote</code>, <code>shared_filesystem</code>; default <code>remote</code></td>
+<td>how Studio reaches the platform. <code>shared_filesystem</code> needs --serv-root and grants specs filesystem reach, so it is never inferred (default remote)</td>
+</tr>
+<tr>
+<td><code>--serv-root</code> <code>PATH</code></td>
+<td></td>
+<td>required for --transport shared_filesystem</td>
+</tr>
+<tr>
+<td><code>--secret-ref-namespace</code> <code>NS</code></td>
+<td></td>
+<td>permit secret references to environment variables whose names start with NS, a prefix ending in '<em>' (STUDIO_PROD</em> permits STUDIO_PROD_OPENAI_KEY). The platform resolves each on its own host; Studio never expands one</td>
+</tr>
+<tr>
+<td><code>--platform-egress</code> <code>PLATFORM_EGRESS</code></td>
+<td>one of <code>unenforced</code>, <code>enforced</code>; default <code>unenforced</code></td>
+<td>attest that the platform host's outbound traffic is controlled. Needed for any Network value (a custom MCP url or model base_url), together with --allow-host. Pins the profile's current endpoint</td>
+</tr>
+<tr>
+<td><code>--allow-host</code> <code>HOST</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a host Network values may name; repeat for more (needs enforced egress)</td>
+</tr>
+<tr>
+<td><code>--max-inline-spec-bytes</code> <code>N</code></td>
+<td></td>
+<td>the largest request carrying the effective spec that this generation sends, in bytes as sent (default 262144)</td>
+</tr>
+<tr>
+<td><code>--registry</code> <code>NAME=VALUE</code></td>
+<td>default <code>[]</code>; may repeat</td>
+<td>a $registry entry a spec may name at an Execute site (a command, args or an implementation; never an MCP env). VALUE starting with '[' is read as a JSON list of args. Repeat for more. Every holder of the platform's runs:read can read a test run's values, so never put a secret in one</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-env-retire"><code>kneo-studio env retire</code><a class="headerlink" href="#kneo-studio-env-retire" title="Permanent link">&para;</a></h4>
+<p>Stop a generation resolving for new work; it still resolves by number.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+<tr>
+<td><code>--alias</code> <code>ALIAS</code></td>
+<td>required</td>
+<td>the alias</td>
+</tr>
+<tr>
+<td><code>--generation</code> <code>GENERATION</code></td>
+<td>required</td>
+<td>which generation. Required and never inferred: this is surgery on the snapshot a project's artifacts were governed against</td>
+</tr>
+</tbody>
+</table>
+<h4 id="kneo-studio-env-rebind"><code>kneo-studio env rebind</code><a class="headerlink" href="#kneo-studio-env-rebind" title="Permanent link">&para;</a></h4>
+<p>Apply the configured template to an unbound project.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--project</code> <code>PROJECT</code></td>
+<td>required</td>
+<td>the project id</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kneo-studio-bootstrap-token"><code>kneo-studio bootstrap-token</code><a class="headerlink" href="#kneo-studio-bootstrap-token" title="Permanent link">&para;</a></h3>
+<p>Mint a one-time claim that makes the next login the owner.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Notes</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--ttl</code> <code>MINUTES</code></td>
+<td>default <code>15</code></td>
+<td>how long the claim stays redeemable (default 15)</td>
+</tr>
+<tr>
+<td><code>--as</code> <code>ASSERTED_LABEL</code></td>
+<td></td>
+<td>a label for the human running this, recorded on the audit row</td>
+</tr>
+</tbody>
+</table>
+<h2 id="environment-variables">Environment variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h2>
+<p><em>Source: <a href="../../user/environment/"><code>docs/user/environment.md</code></a></em></p>
+<p>Every setting Kneo Agent Studio reads from its environment, grouped by what it is for.
+Each row links to the section that explains it in full. A laptop needs none of them; a
+shared instance needs a login mode, a storage cap and usually a proxy setting.</p>
+<p>Studio's own state lives under <code>XDG_STATE_HOME</code> (<code>~/.local/state</code> when unset), in
+<code>kneo-studio/</code>: see <a href="../../user/quickstart/#where-studio-keeps-things">where Studio keeps things</a>.</p>
+<h3 id="serving">Serving<a class="headerlink" href="#serving" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KNEO_STUDIO_HOST</code></td>
+<td><code>127.0.0.1</code></td>
+<td>The address to bind. A non-loopback address needs a login mode other than <code>none</code>, and makes the instance shared (<a href="../../user/quickstart/#run-it">quickstart</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_PORT</code></td>
+<td><code>8091</code></td>
+<td>The port to bind</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_RELOAD</code></td>
+<td>unset</td>
+<td><code>1</code> restarts the server on source changes. For development only (<a href="../../user/quickstart/#behind-a-reverse-proxy">quickstart</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_MAX_REQUEST_BYTES</code></td>
+<td>4 MiB</td>
+<td>The largest request body accepted; larger is refused <code>413 request_too_large</code> before it is read (<a href="../../user/quickstart/#request-size">request size</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="signing-in">Signing in<a class="headerlink" href="#signing-in" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KNEO_STUDIO_AUTH_MODE</code></td>
+<td><code>none</code></td>
+<td><code>none</code> (the local owner, loopback only), <code>static</code> (a users file) or <code>oidc</code> (an identity provider) (<a href="../../user/hosting/#choose-a-login-mode">choose a login mode</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_USERS_FILE</code></td>
+<td>unset</td>
+<td>The users file <code>static</code> reads; owner-only (<code>chmod 600</code>) (<a href="../../user/hosting/#static-a-users-file"><code>static</code></a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_OIDC_PROVIDER_FILE</code></td>
+<td>unset</td>
+<td>The provider file <code>oidc</code> reads; owner-only (<a href="../../user/hosting/#oidc-a-provider-file"><code>oidc</code></a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_LOGIN_VERIFY_CONCURRENCY</code></td>
+<td><code>2</code></td>
+<td>Password and token checks run at once (<a href="../../user/quickstart/#login-attempts">login attempts</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_LOGIN_FAILURE_LIMIT</code></td>
+<td><code>10</code></td>
+<td>Failed attempts per account and address in a minute before <code>429 too_many_failed_attempts</code></td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_LOGIN_START_LIMIT</code></td>
+<td><code>20</code></td>
+<td>OIDC logins started per address in a minute before <code>429 too_many_login_starts</code></td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_MAX_OIDC_ATTEMPTS</code></td>
+<td><code>1000</code></td>
+<td>OIDC logins in flight at once before <code>503 too_many_login_attempts</code></td>
+</tr>
+</tbody>
+</table>
+<p>The login bounds fall back to their defaults on an unreadable value rather than stopping
+Studio. What each bound, the request bound and the trusted-proxy rule protect against is
+defined in the auth design.</p>
+<h3 id="behind-a-proxy">Behind a proxy<a class="headerlink" href="#behind-a-proxy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KNEO_STUDIO_ALLOWED_HOSTS</code></td>
+<td>unset</td>
+<td>Host names to accept in addition to the loopback ones (<code>127.0.0.1</code>, <code>::1</code>, <code>localhost</code>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_CORS_ORIGINS</code></td>
+<td>unset</td>
+<td>Origins allowed to call <code>/api</code> from a browser; none by default</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_TRUSTED_PROXIES</code></td>
+<td>unset</td>
+<td>The addresses (IPs or CIDR blocks) your proxy connects from; without it, a forwarded client address is not trusted (<a href="../../user/hosting/#behind-a-reverse-proxy">behind a reverse proxy</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="projects-and-storage">Projects and storage<a class="headerlink" href="#projects-and-storage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KNEO_STUDIO_PROJECT_ROOT</code></td>
+<td>the directory Studio starts in</td>
+<td>The default project's root, on its first start (<a href="../../user/quickstart/#run-it">quickstart</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_WORKSPACE_BASE</code></td>
+<td>unset</td>
+<td>Where managed projects are created; unset, nobody can create one, and set, the instance is shared (<a href="../../user/hosting/#creating-a-project">creating a project</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_ATTACHABLE_ROOTS</code></td>
+<td>unset</td>
+<td>Comma-separated directories whose subtrees <code>kneo-studio project attach</code> may attach; unset, attaching is disabled (<a href="../../user/hosting/#attaching-a-directory-that-already-exists">attaching</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_PROJECT_LIMIT</code></td>
+<td><code>100</code></td>
+<td>Live projects one principal may have</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_DEPLOYMENT_CAP</code></td>
+<td>5 GiB on a laptop</td>
+<td>Total bytes Studio may hold; <strong>required on a shared instance</strong>, which refuses to start without it (<a href="../../user/quickstart/#storage">storage</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_PRINCIPAL_CAP</code></td>
+<td>1 GiB</td>
+<td>Bytes one principal may be charged for</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_DB_URL</code></td>
+<td>the SQLite store under <code>XDG_STATE_HOME</code></td>
+<td>Another store: a SQLite path or a PostgreSQL URL (<a href="../../user/hosting/#postgresql">PostgreSQL</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-platform">The platform<a class="headerlink" href="#the-platform" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KNEO_STUDIO_DEFAULT_PROFILE</code></td>
+<td>unset</td>
+<td>The Kneo Agent Client profile the default project is bound to on its first start; unset, it starts unbound (<a href="../../user/quickstart/#connect-it-to-a-platform">connect it to a platform</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_DEFAULT_PLATFORM_ENVIRONMENT</code></td>
+<td><code>dev</code></td>
+<td>The platform environment that binding names</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_RECOVERY_INTERVAL_SECONDS</code></td>
+<td><code>60</code></td>
+<td>How often test-run recovery runs, after its pass at startup (<a href="../../user/hosting/#test-run-recovery">test-run recovery</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_RECOVERY_LEASE_SECONDS</code></td>
+<td><code>300</code></td>
+<td>How long one recovery worker's claim on a run lasts. Another may take the run over only once the claim has expired <strong>and</strong> the run has gone 15 minutes without an update, at the next pass (<a href="../../user/hosting/#test-run-recovery">test-run recovery</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-analysis-keyring">The analysis keyring<a class="headerlink" href="#the-analysis-keyring" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KNEO_STUDIO_ANALYSIS_KEYS</code></td>
+<td>unset (a generated key in the state directory)</td>
+<td><code>id:base64-key</code> pairs, comma-separated, that encrypt stored analyses; for replicas, which must share the keys (<a href="../../user/hosting/#more-than-one-replica">more than one replica</a>)</td>
+</tr>
+<tr>
+<td><code>KNEO_STUDIO_ANALYSIS_ACTIVE_KEY_ID</code></td>
+<td>unset</td>
+<td>The key used for writes; required whenever <code>KNEO_STUDIO_ANALYSIS_KEYS</code> is set (<a href="../../user/hosting/#rotating-the-analysis-key">rotating the analysis key</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-a-bad-value-does">What a bad value does<a class="headerlink" href="#what-a-bad-value-does" title="Permanent link">&para;</a></h3>
+<p>A setting Studio needs to run correctly (a login mode's file, a storage cap on a shared
+instance, a keyring, a recovery interval) <strong>refuses to start</strong> with a message naming the
+variable, rather than starting with a guess. The full list is
+<a href="../../user/hosting/#what-refuses-to-start-and-why">what refuses to start, and why</a>.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<p><em>Source: <a href="../../user/troubleshooting/"><code>docs/user/troubleshooting.md</code></a></em></p>
+<p>What to do when Kneo Agent Studio refuses something, grouped by where you meet it. Every
+refusal Studio sends has the same shape:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"artifact_not_ready"</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bff-9f2c..."</span><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong><code>code</code></strong> is stable; look it up below. The <code>message</code> is for reading and may change.</li>
+<li><strong><code>request_id</code></strong> is always there, to find the failure in a log. <code>bff-</code> means the error
+  is Studio's own. That does not mean the platform was never asked: a start the
+  platform accepted can still fail in Studio afterwards. For a start,
+  <code>details.dispatch</code> says whether the platform was asked. Any other id means an answer
+  came back from the platform's side: the id it echoed, or one starting <code>upstream-</code> when
+  none was echoed. <strong>That is not proof the platform decided anything</strong>: a proxy or
+  gateway in front of it answers on its side too. Give the id to whoever reads the
+  server's log: an unexpected failure (<code>500 internal_error</code>) is logged under it.</li>
+<li><strong><code>details</code></strong>, when there is any, carries the facts a refusal names, such as the cards
+  still open or the bytes against a cap. A refusal with nothing more to say has no
+  <code>details</code>.</li>
+</ul>
+<p>The page states what Studio does; the API contract
+is the full table, for client authors.</p>
+<h3 id="studio-will-not-start">Studio will not start<a class="headerlink" href="#studio-will-not-start" title="Permanent link">&para;</a></h3>
+<p>Studio refuses to start, with a message naming the setting, rather than start with a
+guess. The usual ones:</p>
+<ul>
+<li><strong>The state store would sit inside the project root</strong>, often because Studio was started
+  from your home directory: start it from the project directory, or set
+  <code>KNEO_STUDIO_PROJECT_ROOT</code> (<a href="../../user/quickstart/#run-it">quickstart</a>).</li>
+<li><strong>A shared instance with no storage cap</strong>: set <code>KNEO_STUDIO_DEPLOYMENT_CAP</code>
+  (<a href="../../user/quickstart/#storage">storage</a>).</li>
+<li><strong>A login mode's file</strong> is missing, malformed, or readable by anyone but Studio's own
+  account (<code>chmod 600</code>).</li>
+<li><strong>A store from an older release</strong> than the one before this one: upgrade one release at a
+  time (<a href="../../user/releases/#upgrade-one-release-at-a-time">releases</a>).</li>
+<li><strong>A store a killed Studio left with a <code>-wal</code> or <code>-journal</code> file</strong>: run
+  <code>kneo-studio store recover</code> with every Studio process stopped.</li>
+</ul>
+<p>The full list is <a href="../../user/hosting/#what-refuses-to-start-and-why">what refuses to start, and why</a>.</p>
+<h3 id="signing-in_1">Signing in<a class="headerlink" href="#signing-in_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unauthenticated</code></td>
+<td><code>401</code></td>
+<td>Not signed in, or the session ended. <strong>Signing in elsewhere ends your other sessions</strong>, so a browser you left open answers <code>401</code>: sign in again</td>
+</tr>
+<tr>
+<td><code>principal_changed</code></td>
+<td><code>409</code></td>
+<td>This browser was signed in as someone else in another tab or window, and the page was still open for the person before. Nothing was saved or changed. Studio opens the pages again for whoever is signed in now, and says how many unsaved edits made here before the change were not kept</td>
+</tr>
+<tr>
+<td><code>invalid_credentials</code></td>
+<td><code>401</code></td>
+<td>The name or password is wrong</td>
+</tr>
+<tr>
+<td><code>not_admitted</code></td>
+<td><code>403</code></td>
+<td>You signed in, and an operator has not admitted you yet: ask them to run <code>kneo-studio principal approve</code></td>
+</tr>
+<tr>
+<td><code>too_many_failed_attempts</code></td>
+<td><code>429</code></td>
+<td>Ten failed attempts on one account from one address in a minute; wait a minute</td>
+</tr>
+<tr>
+<td><code>too_many_login_starts</code></td>
+<td><code>429</code></td>
+<td>Too many OIDC logins started from one address in a minute</td>
+</tr>
+<tr>
+<td><code>login_capacity_exhausted</code></td>
+<td><code>503</code></td>
+<td>Too many sign-ins being checked at once; try again shortly</td>
+</tr>
+<tr>
+<td><code>too_many_login_attempts</code></td>
+<td><code>503</code></td>
+<td>Too many OIDC logins in flight on the instance</td>
+</tr>
+<tr>
+<td><code>bootstrap_consumed</code></td>
+<td><code>409</code></td>
+<td>The one-time owner claim was already used</td>
+</tr>
+<tr>
+<td><code>forbidden</code></td>
+<td><code>403</code></td>
+<td>Your role in the project does not allow this; the page says who can</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../user/quickstart/#login-attempts">Login attempts</a> explains each bound and its setting.</p>
+<h3 id="refused-before-it-reaches-studios-routes">Refused before it reaches Studio's routes<a class="headerlink" href="#refused-before-it-reaches-studios-routes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host_not_allowed</code></td>
+<td><code>403</code></td>
+<td>The request's <code>Host</code> is not one Studio accepts: add it to <code>KNEO_STUDIO_ALLOWED_HOSTS</code></td>
+</tr>
+<tr>
+<td><code>cross_origin_refused</code></td>
+<td><code>403</code></td>
+<td>A change sent from a page on another origin, such as the frontend dev server: add the origin to <code>KNEO_STUDIO_CORS_ORIGINS</code></td>
+</tr>
+<tr>
+<td><code>untrusted_forwarding</code></td>
+<td><code>403</code></td>
+<td>At sign-in, a forwarded client address from a peer Studio does not trust; the message names the peer: set <code>KNEO_STUDIO_TRUSTED_PROXIES</code> (<a href="../../user/hosting/#behind-a-reverse-proxy">behind a reverse proxy</a>)</td>
+</tr>
+<tr>
+<td><code>request_too_large</code></td>
+<td><code>413</code></td>
+<td>The body is over the transport bound (4 MiB by default, <code>KNEO_STUDIO_MAX_REQUEST_BYTES</code>)</td>
+</tr>
+<tr>
+<td><code>request_invalid</code></td>
+<td><code>422</code></td>
+<td>The body does not match what the route takes; <code>details</code> lists each field</td>
+</tr>
+</tbody>
+</table>
+<p>The request bound and the trusted-proxy rule are defined in
+the auth design.</p>
+<h3 id="importing">Importing<a class="headerlink" href="#importing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_unparseable</code></td>
+<td><code>422</code></td>
+<td>The file is not an export Studio can read: the wrong source chosen, a damaged file, or a Dify DSL version newer than Studio verifies</td>
+</tr>
+<tr>
+<td><code>source_too_large</code></td>
+<td><code>413</code></td>
+<td>The export is over 1 MiB</td>
+</tr>
+<tr>
+<td><code>alias_required</code></td>
+<td><code>422</code></td>
+<td>The project is bound: give the environment alias with the import</td>
+</tr>
+<tr>
+<td><code>analysis_taint_full</code></td>
+<td><code>409</code></td>
+<td>The project's or your own cap on live analyses is full; release work, or ask the operator (<code>kneo-studio quota set-taint-cap</code>)</td>
+</tr>
+<tr>
+<td><code>analysis_taint_retention_full</code></td>
+<td><code>409</code></td>
+<td>The project's bound on retained analyses, superseded ones included, is full; ask the operator</td>
+</tr>
+<tr>
+<td><code>quota_exceeded</code></td>
+<td><code>409</code></td>
+<td>A byte cap is full; <code>details</code> names the bytes settled, in flight and requested (<a href="../../user/quickstart/#storage">storage</a>)</td>
+</tr>
+<tr>
+<td><code>storage_full</code></td>
+<td><code>507</code></td>
+<td>The disk or quota under Studio's state or the project is full; free space there, then retry, <strong>except a test run's start, which you first read as below</strong>. A change to Studio's records (an import's analysis, an artifact, a registration, an assertion, an attestation, a membership) is written with its audit row, so a refused one changed nothing and a retry makes it once. Two actions take effect outside those records first: a draft save's bytes are on disk, and a test run's stop has reached the platform. Read the draft or the run before repeating either. An import refused this way may have left its generated draft in the project's <code>.kneo-studio/drafts/</code>, not listed as a draft: retrying the same import picks that file up instead of writing a second. A start refused this way before Studio could record the run has no <code>details</code> and sent nothing: start again once there is space. Once the run is recorded, the answer names it (<code>details.test_run_id</code>) and says what reached the platform: <code>details.dispatch</code> is <code>not_sent</code> or <code>refused</code> when nothing runs there, and <code>accepted</code>, with <code>details.platform_run_id</code>, when the platform accepted the run and only Studio's record of it failed. That run may be going: find it on the platform, and do not start again</td>
+</tr>
+</tbody>
+</table>
+<h3 id="editing-drafts-and-creating-artifacts">Editing drafts and creating artifacts<a class="headerlink" href="#editing-drafts-and-creating-artifacts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>draft_stale</code></td>
+<td><code>409</code></td>
+<td>The file changed since you opened it; the editor shows both versions (<a href="../../user/editing/#save-and-what-save-protects">editing</a>)</td>
+</tr>
+<tr>
+<td><code>project_root_unavailable</code></td>
+<td><code>409</code></td>
+<td>The project directory moved, was replaced or is unmounted; an operator restores it or confirms the new one</td>
+</tr>
+<tr>
+<td><code>exposure_stale</code></td>
+<td><code>409</code></td>
+<td>What sharing the project's tree reveals changed before you confirmed it; review it again</td>
+</tr>
+<tr>
+<td><code>snapshot_materializing</code></td>
+<td><code>409</code></td>
+<td>Another request is building this artifact's snapshot; retry in a moment</td>
+</tr>
+<tr>
+<td><code>snapshot_contention</code></td>
+<td><code>409</code></td>
+<td>Snapshot creation was busy too long; retry after <code>details.retry_after_ms</code></td>
+</tr>
+<tr>
+<td><code>artifact_deleted</code></td>
+<td><code>410</code></td>
+<td>The artifact was deleted</td>
+</tr>
+<tr>
+<td><code>project_creation_disabled</code></td>
+<td><code>409</code></td>
+<td>The operator has not set <code>KNEO_STUDIO_WORKSPACE_BASE</code>, so no project can be created</td>
+</tr>
+<tr>
+<td><code>project_root_overlap</code></td>
+<td><code>409</code></td>
+<td>The new project's root would contain, or sit inside, another project's</td>
+</tr>
+</tbody>
+</table>
+<h3 id="governing-exporting-and-handing-off">Governing, exporting and handing off<a class="headerlink" href="#governing-exporting-and-handing-off" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>artifact_not_ready</code></td>
+<td><code>409</code></td>
+<td>A card is open, or the analysis is <code>blocked</code> or <code>unknown</code>; <code>details.reasons</code> says which (<a href="../../user/gap_cards/#what-stops-an-export">gap cards</a>)</td>
+</tr>
+<tr>
+<td><code>artifact_not_portable</code></td>
+<td><code>409</code></td>
+<td>The spec depends on something local to this environment</td>
+</tr>
+<tr>
+<td><code>artifact_governance_failed</code></td>
+<td><code>409</code></td>
+<td>The platform's fresh verdict is negative; <code>details</code> has each stage</td>
+</tr>
+<tr>
+<td><code>spec_capability_refused</code></td>
+<td><code>409</code></td>
+<td>A field does something this environment has not approved; one finding per field (<a href="../../user/editing/#studios-capability-check">editing</a>)</td>
+</tr>
+<tr>
+<td><code>spec_too_large</code></td>
+<td><code>413</code></td>
+<td>The expanded spec is over the environment's inline limit</td>
+</tr>
+<tr>
+<td><code>spec_too_complex</code></td>
+<td><code>413</code></td>
+<td>A schema in the spec is too costly for Studio to scan</td>
+</tr>
+<tr>
+<td><code>project_unbound</code></td>
+<td><code>409</code></td>
+<td>The project has no environment; bind one</td>
+</tr>
+</tbody>
+</table>
+<p>A refusal <strong>the platform itself made</strong>, such as an invalid spec or the environment's policy
+blocking it, is passed through with the platform's own status and code (except the
+codes Studio translates, as the rows below say: the platform's own <code>forbidden</code> becomes
+<code>platform_forbidden</code>, still flagged as the platform's decision, and a <code>401</code> for Studio's
+credentials becomes <code>502 platform_auth_failed</code>, which carries no flag), the platform's
+<code>request_id</code> (or one starting <code>upstream-</code>, when the platform sent none), and
+<code>details.platform_decided: true</code>. <strong>Only that flag says the platform decided</strong>: without
+it, the error came back from the platform's side without the platform's own decision (a
+proxy's page, a gateway's own message), and is nobody's verdict on the artifact.</p>
+<h3 id="reaching-the-platform">Reaching the platform<a class="headerlink" href="#reaching-the-platform" title="Permanent link">&para;</a></h3>
+<p><strong>If the failure answered a test run's start, read <code>details.dispatch</code> before any retry
+this page suggests.</strong> A second start is a second run, billed again. Start again only when
+the dispatch is <code>not_sent</code> or <code>refused</code>, or when the answer has no <code>details.test_run_id</code>:
+then Studio had not yet reserved the run and sent nothing. On <code>unconfirmed</code>, <code>accepted</code>
+or <code>started</code> the run may be going: find it first, by <code>details.test_run_id</code> in Studio and
+<code>details.platform_run_id</code> on the platform when there is one
+(<a href="#test-runs">below</a>). A <code>Retry-After</code> says when the platform's side will take another
+request, not that this one was refused.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>environment_unavailable</code></td>
+<td><code>409</code></td>
+<td>The alias has no usable Kneo Agent Client profile behind it, as on a first run before binding</td>
+</tr>
+<tr>
+<td><code>environment_changed</code></td>
+<td><code>409</code></td>
+<td>The profile now points at a different platform from the one the binding attested</td>
+</tr>
+<tr>
+<td><code>platform_unreachable</code></td>
+<td><code>502</code></td>
+<td>Nothing answered; check the platform is up and the profile's address. On a start, a connection lost after the start was sent leaves it <code>unconfirmed</code>: read the dispatch</td>
+</tr>
+<tr>
+<td><code>platform_auth_failed</code></td>
+<td><code>502</code></td>
+<td>A <code>401</code> came back for Studio's credentials: from the platform, or from a proxy in front of it. Check the profile's credentials. It never carries <code>details.platform_decided</code>, even when the platform sent it. On a start, <code>details.dispatch</code> says <code>not_sent</code> when the <code>401</code> answered the version check Studio makes before sending (<code>GET /v1/healthz</code>), <code>refused</code> when the platform's own coded answer refused the start, and <code>unconfirmed</code> otherwise</td>
+</tr>
+<tr>
+<td><code>platform_forbidden</code></td>
+<td><code>403</code></td>
+<td>A <code>403</code> came back for the credentials Studio used. With <code>details.platform_decided</code> the platform refused it (kneo-serv's own <code>forbidden</code> goes out under this code); without it, something in front of the platform did, and the platform may never have seen the call</td>
+</tr>
+<tr>
+<td><code>platform_rate_limited</code></td>
+<td><code>429</code></td>
+<td>A <code>429</code> came back, with no code of its own: from the platform, or from a proxy in front of it. Wait for <code>Retry-After</code> before trying again. <strong>A start answered this way is not refused</strong>: unless its <code>details.dispatch</code> is <code>not_sent</code> (the <code>429</code> answered the version check, before the start was sent), it is <code>unconfirmed</code> and the run may be going, so find it before starting again. The platform's own coded <code>429</code> comes under its own code, with <code>details.platform_decided</code></td>
+</tr>
+<tr>
+<td><code>platform_unavailable</code></td>
+<td><code>503</code></td>
+<td>A <code>503</code> came back: from the platform, or from a proxy in front of it. Wait for <code>Retry-After</code> before trying again. A start answered this way is not refused: read <code>details.dispatch</code>, which is <code>not_sent</code> or <code>unconfirmed</code>, as for <code>429</code></td>
+</tr>
+<tr>
+<td><code>platform_version_unsupported</code></td>
+<td><code>409</code></td>
+<td>The platform is older than Studio needs</td>
+</tr>
+<tr>
+<td><code>platform_version_unknown</code></td>
+<td><code>502</code></td>
+<td>The platform reports no version Studio can read</td>
+</tr>
+<tr>
+<td><code>platform_error</code>, <code>platform_protocol_error</code>, <code>platform_bad_request</code>, <code>platform_conflict</code></td>
+<td>various</td>
+<td>An answer came back that Studio cannot use, or one with no code of its own; the message carries its words. A <code>4xx</code> among them is the platform's decision only with <code>details.platform_decided</code>. On a start, read <code>details.dispatch</code> before trying again</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-runs">Test runs<a class="headerlink" href="#test-runs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_run_not_found</code></td>
+<td><code>404</code></td>
+<td>No such run in this project</td>
+</tr>
+<tr>
+<td><code>test_run_target_unavailable</code></td>
+<td><code>409</code></td>
+<td>The environment the run was started under no longer resolves</td>
+</tr>
+<tr>
+<td><code>test_run_dispatch_conflict</code></td>
+<td><code>500</code></td>
+<td>Something else, usually recovery, changed the run's record before this start could send it. Nothing was sent; open the run for its status. Report it with the <code>request_id</code></td>
+</tr>
+<tr>
+<td><code>test_run_state_corrupt</code></td>
+<td><code>500</code></td>
+<td>A run recorded as <code>started</code> has no platform run id. Recovery does not repair this. Report it with the <code>request_id</code></td>
+</tr>
+<tr>
+<td><code>test_run_finalization_conflict</code></td>
+<td><code>500</code></td>
+<td>The platform accepted the run, but Studio had already settled its record (usually <code>unknown</code>, by recovery, after a slow start). The run may still be going: find it on the platform by <code>details.platform_run_id</code>, and cancel it there if you don't want it. Report it with the <code>request_id</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>A failed start says what Studio knows in <code>details.dispatch</code>, not in its code.</strong> Once
+Studio has reserved the run, the answer names it (<code>details.test_run_id</code>) and says
+<code>not_sent</code>, <code>refused</code> (the platform's own coded refusal: nothing runs), <code>unconfirmed</code>
+(sent, and the outcome is open: the run may be going, and recovery settles it),
+<code>accepted</code> or <code>started</code>. The platform's run id (<code>details.platform_run_id</code>) appears only
+once the platform is known to have accepted the run. The same <code>403 platform_forbidden</code>
+can be a refusal (<code>dispatch: refused</code>, with <code>platform_decided</code>), a gateway's answer to a
+start that may be running (<code>dispatch: unconfirmed</code>), or a refusal of the version check
+Studio makes before it sends a start (<code>GET /v1/healthz</code>; <code>dispatch: not_sent</code>, with <code>platform_decided</code> when
+the platform refused it). Read the dispatch, and do not start again while it is open.
+<code>refused</code> can come without <code>platform_decided</code>: a <code>401</code> the platform coded goes out as
+<code>platform_auth_failed</code>, which never carries the flag. <a href="../../user/test_runs/#when-a-start-fails">Test runs</a> explains what each
+failed start leaves behind.</p>
+<h3 id="clearing-gap-cards">Clearing gap cards<a class="headerlink" href="#clearing-gap-cards" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolution_requires_an_edit</code></td>
+<td><code>409</code></td>
+<td>An attestation against the import's unedited bytes: edit the draft first</td>
+</tr>
+<tr>
+<td><code>gap_unknown</code></td>
+<td><code>409</code></td>
+<td>The card is not one this analysis has</td>
+</tr>
+<tr>
+<td><code>analysis_not_for_ref</code></td>
+<td><code>409</code></td>
+<td>The analysis does not belong to this draft</td>
+</tr>
+<tr>
+<td><code>nothing_to_retract</code></td>
+<td><code>409</code></td>
+<td>There is no attestation to withdraw</td>
+</tr>
+<tr>
+<td><code>assertion_refused</code></td>
+<td><code>409</code></td>
+<td><em>Assert not applicable</em> on a draft that carried an analysis; clear its cards instead</td>
+</tr>
+<tr>
+<td><code>analysis_quarantined</code></td>
+<td><code>409</code></td>
+<td>The analysis cannot be read; re-import the source to replace it</td>
+</tr>
+<tr>
+<td><code>analysis_payload_reclaimed</code></td>
+<td><code>410</code></td>
+<td>The card detail was cleared by an upgrade; re-import to see it again</td>
+</tr>
+<tr>
+<td><code>reassociation_source_not_found</code>, <code>reassociation_source_revision_unknown</code>, <code>reassociation_target_conflict</code></td>
+<td><code>404</code>, <code>409</code></td>
+<td>The old path has no analysis to carry, was never read, or the new path is registered differently</td>
+</tr>
+</tbody>
+</table>
+<h3 id="moving-a-projects-storage-charge">Moving a project's storage charge<a class="headerlink" href="#moving-a-projects-storage-charge" title="Permanent link">&para;</a></h3>
+<p>On the Members page, a project's storage charge can be offered to another member. Each
+refusal names its reason: <code>not_the_quota_principal</code>, <code>target_not_a_member</code>,
+<code>target_cannot_answer</code>, <code>transfer_to_self</code>, <code>transfer_already_proposed</code>,
+<code>no_such_transfer</code>, <code>not_the_transfer_target</code>, <code>transfer_busy</code>, <code>target_quota_exceeded</code>
+and <code>transfer_refused</code>.</p>
+<h3 id="anything-else">Anything else<a class="headerlink" href="#anything-else" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What happened, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>internal_error</code></td>
+<td><code>500</code></td>
+<td>Something Studio did not expect; the server's log has it under the <code>request_id</code></td>
+</tr>
+<tr>
+<td><code>not_implemented</code></td>
+<td><code>501</code></td>
+<td>A route that is not built yet</td>
+</tr>
+<tr>
+<td><code>not_found</code></td>
+<td><code>404</code></td>
+<td>No such page or route; Studio's readiness probe is <code>/api/readyz</code></td>
+</tr>
+<tr>
+<td><code>spa_not_built</code></td>
+<td><code>503</code></td>
+<td>This install has no built web UI; a published wheel or image carries one, a source checkout builds it with <code>scripts/build_spa.sh</code></td>
+</tr>
+<tr>
+<td><code>artifact_not_found</code></td>
+<td><code>404</code></td>
+<td>No such artifact in this project; it may have been deleted</td>
+</tr>
+<tr>
+<td><code>raw_required</code></td>
+<td><code>422</code></td>
+<td>An import with no <code>raw</code> field, or an empty one: send the export's text</td>
+</tr>
+<tr>
+<td><code>unknown_alias</code></td>
+<td><code>422</code></td>
+<td>No such environment alias in this project; pick one the project lists</td>
+</tr>
+<tr>
+<td><code>source_too_complex</code></td>
+<td><code>413</code></td>
+<td>The source is over a measured complexity bound, refused before conversion; split the workflow</td>
+</tr>
+<tr>
+<td><code>analysis_too_large</code></td>
+<td><code>413</code></td>
+<td>The analysis would be over its size bound; split the workflow</td>
+</tr>
+<tr>
+<td><code>source_credential_in_generated_content</code></td>
+<td><code>422</code></td>
+<td>The source repeats a credential where Studio would carry it into the spec; remove it from the source and re-import. Nothing is written</td>
+</tr>
+<tr>
+<td><code>importer_graph_invalid</code>, <code>analysis_cards_invalid</code></td>
+<td><code>500</code></td>
+<td>A Studio defect, not a fault in your file; report it with the <code>request_id</code></td>
+</tr>
+<tr>
+<td><code>draft_write_failed</code></td>
+<td><code>500</code></td>
+<td>The generated draft could not be written into the project (permissions, or an unsafe entry in <code>.kneo-studio/drafts</code>); a full disk answers <code>storage_full</code> instead</td>
+</tr>
+<tr>
+<td><code>draft_read_only</code></td>
+<td><code>403</code></td>
+<td>The draft is registered read-only. An owner drops its registration, re-reads the exposure and registers it again as <code>read_write</code>; registering again over the old entry keeps it read-only</td>
+</tr>
+<tr>
+<td><code>component_invalid</code></td>
+<td><code>409</code></td>
+<td>A component's content cannot be submitted (not YAML, too large or deep, anchored, not a mapping); fix the draft and create a new artifact</td>
+</tr>
+<tr>
+<td><code>component_wrong_kind</code></td>
+<td><code>422</code></td>
+<td>The base must be a <code>spec</code> draft and each overlay an <code>overlay</code>; pick drafts of the right kind</td>
+</tr>
+<tr>
+<td><code>snapshot_corrupt</code></td>
+<td><code>409</code></td>
+<td>The artifact's frozen copy does not match what it recorded; edit the draft, so it has new bytes, and create a new artifact from it</td>
+</tr>
+<tr>
+<td><code>snapshot_unavailable</code></td>
+<td><code>409</code></td>
+<td>The artifact has no frozen copy to serve; create it again from its draft</td>
+</tr>
+<tr>
+<td><code>analysis_stale</code></td>
+<td><code>409</code></td>
+<td>The acknowledgement names an analysis this artifact does not inherit; reload the artifact and acknowledge its own cards</td>
+</tr>
+<tr>
+<td><code>analysis_keys_unavailable</code></td>
+<td><code>503</code></td>
+<td>An analysis-key rotation is in progress; retry shortly</td>
+</tr>
+<tr>
+<td><code>idempotency_key_blank</code>, <code>idempotency_key_too_long</code></td>
+<td><code>422</code></td>
+<td>The <code>Idempotency-Key</code> header was empty or too long</td>
+</tr>
+<tr>
+<td><code>idempotency_key_reused</code></td>
+<td><code>409</code></td>
+<td>The same <code>Idempotency-Key</code> was sent with a different request; use a new key per request</td>
+</tr>
+<tr>
+<td><code>exposure_confirmation_required</code>, <code>exposure_unconfirmed</code>, <code>exposure_changed</code></td>
+<td><code>409</code></td>
+<td>The project's exposure (what sharing it would reveal) needs confirming, or changed since it was shown; reload, review it and confirm again</td>
+</tr>
+<tr>
+<td><code>project_limit_reached</code></td>
+<td><code>409</code></td>
+<td>You already hold the deployment's limit of live projects</td>
+</tr>
+<tr>
+<td><code>last_owner</code></td>
+<td><code>409</code></td>
+<td>The change would leave the project with no owner; make someone else owner first</td>
+</tr>
+<tr>
+<td><code>quota_principal_membership</code></td>
+<td><code>409</code></td>
+<td>The storage charge cannot move to or stay with someone who is not a member</td>
+</tr>
+<tr>
+<td><code>unknown_selector</code>, <code>selector_not_addressable</code>, <code>selector_unavailable</code></td>
+<td><code>422</code>, <code>400</code>, <code>409</code></td>
+<td>The invitation or member names nobody Studio can address in this login mode; use a username under <code>static</code>, a verified email or provider subject under <code>oidc</code></td>
+</tr>
+<tr>
+<td><code>too_many_invitations</code></td>
+<td><code>429</code></td>
+<td>Too many invitations in a short time; wait and try again</td>
+</tr>
+<tr>
+<td><code>invalid_trace_window</code>, <code>invalid_checkpoint_window</code></td>
+<td><code>422</code></td>
+<td>A Debug page window outside its bound (checkpoints: offset up to 10,000, limit 1 to 500)</td>
+</tr>
+<tr>
+<td><code>test_run_not_on_platform</code></td>
+<td><code>409</code></td>
+<td>Studio has no platform execution of this run to read or stop: it is not <code>started</code> (the message gives its status). A <code>pending</code> or <code>unknown</code> run may still be running on the platform; recovery looks for a <code>pending</code> one. The debug views and stop need a <code>started</code> run</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.expand", "content.code.copy", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

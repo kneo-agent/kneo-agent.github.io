@@ -4858,7 +4858,7 @@ platform is the authority. Cancelling an <strong>already-terminal</strong> run i
 that returns the unchanged terminal state (check <code>status</code> to tell whether it did
 anything), not a <code>409</code>; <code>503</code>/<code>429</code> surface via the standard envelope (§12). The
 idempotency key makes a retry safe. <em>(A <code>409 run_state_conflict</code> is real but fires on
-</em><em>other</em><em> lifecycle fences — e.g. continuing a non-blocked run — not on this route;
+<strong>other</strong> lifecycle fences — e.g. continuing a non-blocked run — not on this route;
 kneo-client 1.2.0.)</em> This privileged platform mutation attempts a
 best-effort audit append (persistence not guaranteed) of the operator + outcome.</p>
 <table>

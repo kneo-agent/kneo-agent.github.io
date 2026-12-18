@@ -1,0 +1,1720 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kneo Agent Studio — development and migration UI for the Kneo Agent Platform">
+      
+      
+      
+        <link rel="canonical" href="https://kneo-agent.github.io/kneo-studio/user/editing/">
+      
+      
+        <link rel="prev" href="../import_dify/">
+      
+      
+        <link rel="next" href="../test_runs/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Editing and hardening a spec - Kneo Agent Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#editing-and-hardening-a-spec" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-header__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis"><a href="https://kneo-agent.github.io/kneo-studio/" style="color:inherit;text-decoration:none">Kneo Agent Studio</a></span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Editing and hardening a spec
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kneo Agent Studio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../pub/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Pub
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-nav__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    Kneo Agent Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gap_cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing and clearing gap cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing an n8n workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing a Dify app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing and hardening a spec
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing and hardening a spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open the editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-and-what-save-protects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save, and what Save protects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preview-and-the-platforms-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preview, and the platform's verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-draft-moves-on-the-artifact-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The draft moves on; the artifact does not
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#studios-capability-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Studio's capability check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardening-what-to-tighten-before-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardening: what to tighten before a run
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test_runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Studio for a team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases, support and upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verifying what you installed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pub/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pub
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pub
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_operation_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Operation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/n8n/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    n8n
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/dify/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dify
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dify
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open the editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-and-what-save-protects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save, and what Save protects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preview-and-the-platforms-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preview, and the platform's verdict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-draft-moves-on-the-artifact-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The draft moves on; the artifact does not
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#studios-capability-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Studio's capability check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardening-what-to-tighten-before-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardening: what to tighten before a run
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="editing-and-hardening-a-spec">Editing and hardening a spec<a class="headerlink" href="#editing-and-hardening-a-spec" title="Permanent link">&para;</a></h1>
+<p>An import's draft is where you make the spec say what the source meant: you fix what the
+gap cards point at, then tighten what the agent may do before anyone runs it. This page
+covers the <strong>Spec editor</strong>, the platform's verdicts, and the hardening a spec needs. The
+<a href="../gap_cards/">gap cards page</a> says what each card asks; <a href="../concepts/">Concepts</a> defines
+the terms.</p>
+<h2 id="open-the-editor">Open the editor<a class="headerlink" href="#open-the-editor" title="Permanent link">&para;</a></h2>
+<p>The editor opens on an <strong>artifact</strong>: create one from an import's summary (<strong>Create
+artifact from this draft</strong>) or from the draft list on the <strong>Import</strong> page (the Gaps page's
+list opens a draft's cards, not an artifact). It shows
+the draft's YAML on the left and the platform-rendered graph on the right. Editing needs
+the editor or owner role; a viewer sees the same page read-only, with a sentence saying
+so.</p>
+<p><strong>The YAML is the source of truth.</strong> The left pane shows the file's bytes as they are on
+disk, not a re-formatted copy, and saving writes your text as typed, except that line
+endings are written as LF (<code>\n</code>): a <code>\r\n</code> you paste is saved as <code>\n</code>, and the revision
+is computed from the saved bytes.</p>
+<h2 id="save-and-what-save-protects">Save, and what Save protects<a class="headerlink" href="#save-and-what-save-protects" title="Permanent link">&para;</a></h2>
+<p><strong>Save</strong> writes the draft. It does not require the spec to be valid: check that with
+<strong>Preview</strong> (below).</p>
+<ul>
+<li><strong>Save carries the revision you opened.</strong> If the file changed since (someone else saved
+  it, or it was edited outside Studio), the save is refused rather than overwriting
+  theirs. The editor says <em>This file changed on disk since you opened it</em> before you
+  save, and after a refused save it shows the file's version beside yours, with two choices:
+  <strong>Keep mine and overwrite theirs</strong> or <strong>Discard mine and take theirs</strong>. There is no
+  merge.</li>
+<li><strong>A failed save never discards your text.</strong> On a refusal, a lost connection or a
+  changed role, the buffer stays on screen with the reason.</li>
+<li><strong>A successful save keeps your text on screen</strong>, as saved, even when the editor's
+  re-read of the file is slow or fails. A save counts as successful only when Studio's
+  answer names the revision of exactly the text you sent. Any other answer (a proxy's
+  empty <code>200</code>, another revision, a lost reply, or a <code>500</code> or <code>507</code>, which can come after
+  the file was written) leaves your text unsaved, and the editor says whether it was
+  written is unknown, with the request id when there is one.</li>
+<li><strong>The editor recognizes its own save.</strong> When the outcome was unknown and a read of the
+  file made after that answer finds exactly the text you sent, it works from that (a read
+  from before the save does not count): no conflict, and
+  anything you typed since stays unsaved. It says the file now holds your text, not that
+  the save succeeded, and keeps Studio's answer and request id. That holds whether the
+  answer was lost or you left the editor and came back, before or after the save
+  completed. A save Studio refused stays refused, even if the file holds the same text,
+  and an editor you come back to after the refusal shows it, with its code and request
+  id; it shows an unknown outcome the same way. While the save's answer is still out, a
+  read that finds your text is not taken as the save: the editor says the file already
+  holds it, and the answer decides. A save whose page was reloaded before the answer came
+  is treated as an unknown outcome.</li>
+<li><strong>Typing while a save is out stays unsaved</strong>, even typing back to the text you opened,
+  until it matches what was saved. That holds after you leave the editor and come back,
+  however many times, and after a lost answer.</li>
+<li><strong>One save of a draft at a time, in this browser tab.</strong> While a save of the draft is
+  waiting for Studio's answer, Save, <strong>Keep mine and overwrite theirs</strong> and <strong>Discard mine
+  and take theirs</strong> wait too, in every editor of that draft you open again in the same
+  tab, and the editor says so. Another tab does not wait: its save carries the revision
+  that tab opened, so it is refused if the file changed meanwhile.</li>
+<li><strong>Text you have saved from stays yours until the save is settled.</strong> After you save,
+  your text stays unsaved until Studio confirms the save, the editor finds exactly that
+  text in the file, or you choose <strong>Discard mine and take theirs</strong>. A refused save or a
+  lost answer settles nothing. Until then the editor never replaces your text with the
+  file's on its own: if the file has moved, it shows the file's version beside yours and
+  you choose. If the file cannot be read, <strong>Read the file again</strong> asks once more.</li>
+<li><strong>Each draft keeps its own unsaved edit.</strong> Editing a second draft while the first one's
+  save is out never displaces the first draft's later typing.</li>
+<li><strong>Your unsaved edit survives signing in again.</strong> If your session ends while you edit,
+  the text is restored after you sign back in, still based on the revision you opened. If
+  the session ended while a save was in flight, the editor says the outcome is unknown,
+  so check the file before saving again. This holds when <strong>you</strong> sign back in. When
+  someone else signs in, here or in another tab of the same browser, Studio drops the
+  previous person's unsaved edits and save records from this tab and reloads the pages
+  for the new person. A tab still open for the previous person learns of a sign-in in
+  another tab at its next request: Studio refuses that request, so a save made there is
+  never written as the new person, and the page says the browser is now signed in as
+  someone else and how many unsaved edits were not kept. When the browser is yours
+  again in this tab, the page tells you how many of your own were not kept. A sign-out
+  that fails keeps your edits, since you are still signed in.</li>
+<li><strong>Across a reload, recovery needs room in the browser's storage for this tab.</strong> Leaving
+  the editor and coming back within Studio keeps your unsaved text regardless. A reload,
+  a closed tab, or the full-page redirect of signing in brings it back only from the
+  tab's storage. If that storage is full, the editor says your text is kept only while
+  the page stays open, and the browser asks before you reload or close the tab.</li>
+</ul>
+<h2 id="preview-and-the-platforms-verdict">Preview, and the platform's verdict<a class="headerlink" href="#preview-and-the-platforms-verdict" title="Permanent link">&para;</a></h2>
+<p>Two different questions, kept apart on the page:</p>
+<ul>
+<li><strong>Preview</strong> asks whether <strong>the text in your editor</strong> is valid and compiles, saved or
+  not. It writes nothing and lists each stage that ran (<code>validate</code>, <code>compile</code>), so a
+  stage that failed and one that never ran stay distinguishable. Its answer is shown
+  only while the editor holds the text it judged: typing, or taking the other version
+  in a conflict, clears it.</li>
+<li><strong>Platform verdict</strong> (<strong>Validate</strong>, <strong>Compile</strong>, <strong>Policy report</strong>) asks the platform
+  about <strong>the artifact as it was created</strong>: its frozen bytes, not your edits. Each button
+  is one call. <strong>Compile applies the bound environment's policy; the policy report alone
+  does not</strong>, so a policy report that passes is not a pass in that environment.</li>
+</ul>
+<p><strong>The graph is the platform's compiled topology of the artifact</strong>, not a drawing Studio
+makes from the YAML. A workflow with no graph shape (orchestration, handoff, group chat,
+a lone agent) shows why instead of an empty canvas.</p>
+<p><img alt="The Spec editor: the YAML spec with line numbers on the left, the platform's compiled graph with one &quot;assistant (step)&quot; node on the right, and below them the Preview button and the Platform verdict section, where Compile has answered &quot;Passed.&quot; followed by the platform's JSON verdict." src="../../img/spec-editor.png" /></p>
+<h2 id="the-draft-moves-on-the-artifact-does-not">The draft moves on; the artifact does not<a class="headerlink" href="#the-draft-moves-on-the-artifact-does-not" title="Permanent link">&para;</a></h2>
+<p>Save changes the draft, never the artifact: its bytes were frozen when it was created.
+The graph, the platform verdict, <strong>Test run</strong> and <strong>Hand-off</strong> all use the artifact. Once
+your saved draft differs from it, the editor says <strong>The saved draft differs from this
+artifact</strong>, so a test run cannot quietly run the pre-edit spec. <strong>To govern your edits,
+create a new artifact from the draft.</strong></p>
+<p>An imported draft you edit is no longer the bytes its analysis describes. If the import has
+<strong>blocking</strong> cards, an artifact frozen from the edited draft reads <code>unknown</code>; an import with
+none stays <code>clear</code>, since there is nothing to attest. To go on from <code>unknown</code>:</p>
+<ol>
+<li>save the draft;</li>
+<li>on the <strong>Gaps</strong> page, the project owner attests each blocking card at that revision;</li>
+<li>on the <strong>Import</strong> page, <strong>create a new artifact</strong> from the draft: it reads <code>attested</code>.
+   The artifact frozen before the attestation keeps its state, <code>unknown</code>;</li>
+<li>acknowledge the new artifact's manual cards, which belong to that artifact.</li>
+</ol>
+<p>See <a href="../gap_cards/#clearing-them-and-who-may">Reviewing and clearing gap cards</a>.</p>
+<h2 id="studios-capability-check">Studio's capability check<a class="headerlink" href="#studios-capability-check" title="Permanent link">&para;</a></h2>
+<p>Before a spec reaches the platform, from Preview, governance, a test run or export,
+Studio checks <strong>what every field of the effective spec can do on the platform host</strong>
+(base, overlays and overrides layered together). A spec is written by an editor and runs
+on a host they may not own, so a field Studio has not classified is refused, and so is a
+dangerous one:</p>
+<table>
+<thead>
+<tr>
+<th>What the field does</th>
+<th>Examples</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs code on the host</td>
+<td>a tool's or function's <code>implementation</code>, an MCP server's <code>command</code> and <code>args</code></td>
+<td>Refused, except as a reference to an operator-registered entry (<code>{"$registry": "&lt;name&gt;"}</code>)</td>
+</tr>
+<tr>
+<td>Holds a secret</td>
+<td>an MCP server's <code>env</code> or <code>headers</code>, <code>model.extra.api_key</code></td>
+<td>A literal value is refused</td>
+</tr>
+<tr>
+<td>Names a secret</td>
+<td><code>model.extra.api_key_ref</code>, an MCP server's <code>client_key_ref</code></td>
+<td>Allowed only as an environment-variable name with the prefix the environment declares</td>
+</tr>
+<tr>
+<td>Reaches the network</td>
+<td>an MCP server's <code>url</code>, <code>model.extra.base_url</code></td>
+<td>Refused, unless the operator has declared that the environment's platform host controls its egress; then held to the environment's host allowlist</td>
+</tr>
+<tr>
+<td>Reads files</td>
+<td>a skill's <code>source</code>, an MCP server's <code>cwd</code> or certificate paths</td>
+<td>Refused</td>
+</tr>
+</tbody>
+</table>
+<p>A refusal is <code>409 spec_capability_refused</code>, with one finding per field. Its headline says
+whether Studio has a rule for the field at all: a field Studio has not classified yet is
+refused for that reason alone.</p>
+<h2 id="hardening-what-to-tighten-before-a-run">Hardening: what to tighten before a run<a class="headerlink" href="#hardening-what-to-tighten-before-a-run" title="Permanent link">&para;</a></h2>
+<p>The <strong>Policy hardening</strong> page is not built yet: nothing on it acts, and it says so. Harden
+in the YAML instead, where the platform's verdict checks it:</p>
+<ul>
+<li><strong>Tools</strong>: offer each agent only the tools it needs, with <code>agent.tools.include</code> (and
+  <code>exclude</code>). An imported tool usually has no backing yet; see the <code>tool_without_backing</code>
+  card.</li>
+<li><strong>Human approval</strong>: declare an approval as a human component under
+  <code>components.humans</code>, with the platform's fields: <code>description</code>, the <code>options</code> a person
+  picks from, and <code>request_type</code>. Then add a workflow step of <code>kind: human</code> whose <code>ref</code>
+  names that component, so the platform pauses the run there. A Dify approval node is
+  carded for exactly this. <em>(This said "its <code>prompt</code> and its choices": the platform has no
+  <code>prompt</code> field and refuses it, and <code>choices</code> is not a field Studio classifies.)</em></li>
+<li><strong>Guardrails</strong>: add the agent's <code>guardrails</code>, grouped by the stage each applies to. <strong>An
+  <code>agent</code>-type guardrail</strong> (its <code>ref</code> naming a <code>components.agents</code> entry) passes Studio's
+  check and the platform's. <strong>A regex or keyword guardrail that matches anything does not,
+  today</strong>: the platform reads its terms from <code>config.patterns</code> and <code>config.keywords</code>, and
+  Studio does not yet classify <code>config</code>, so any <code>config</code> is refused. A <code>function</code>-type
+  guardrail's backing implementation is refused unless it is a registry reference.</li>
+<li><strong>Secrets</strong>: reference a credential by an environment-variable name in your
+  environment's namespace (<code>model.extra.api_key_ref</code>), never by value. A literal
+  credential is refused, and an import never carries one.</li>
+<li><strong>Bounds</strong>: set <code>agent.strategy.max_iterations</code> to what you mean, rather than leaving the
+  platform's default to stand in for the source's. <code>workflow.max_steps</code> exists only on a
+  <code>graph</code> workflow; on a <code>sequential</code> one (what most imports produce) the platform refuses
+  it.</li>
+</ul>
+<p>Then <strong>Compile</strong> in the bound environment: that is the verdict that applies its policy.
+The Kneo Agent Platform's documentation defines each field.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.expand", "content.code.copy", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

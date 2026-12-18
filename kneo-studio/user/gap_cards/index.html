@@ -1,0 +1,1877 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kneo Agent Studio — development and migration UI for the Kneo Agent Platform">
+      
+      
+      
+        <link rel="canonical" href="https://kneo-agent.github.io/kneo-studio/user/gap_cards/">
+      
+      
+        <link rel="prev" href="../concepts/">
+      
+      
+        <link rel="next" href="../import_n8n/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Reviewing and clearing gap cards - Kneo Agent Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#reviewing-and-clearing-gap-cards" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-header__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis"><a href="https://kneo-agent.github.io/kneo-studio/" style="color:inherit;text-decoration:none">Kneo Agent Studio</a></span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Reviewing and clearing gap cards
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kneo Agent Studio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../pub/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Pub
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-nav__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    Kneo Agent Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing and clearing gap cards
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing and clearing gap cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-you-see-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where you see them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Severity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#every-kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every kind
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clearing-them-and-who-may" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clearing them, and who may
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-stops-an-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stops an export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#re-importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Re-importing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing an n8n workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing a Dify app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing and hardening a spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test_runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Studio for a team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases, support and upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verifying what you installed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pub/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pub
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pub
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_operation_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Operation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/n8n/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    n8n
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/dify/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dify
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dify
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-you-see-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where you see them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Severity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#every-kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every kind
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clearing-them-and-who-may" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clearing them, and who may
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-stops-an-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stops an export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#re-importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Re-importing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="reviewing-and-clearing-gap-cards">Reviewing and clearing gap cards<a class="headerlink" href="#reviewing-and-clearing-gap-cards" title="Permanent link">&para;</a></h1>
+<p>Every import writes an <strong>analysis</strong>: a list of <strong>gap cards</strong>, one for each thing the
+conversion could not carry faithfully into the Kneo spec. The cards are the contract. A
+card says what was not carried; no card means Studio believes it converted that part
+faithfully. This page says what each card means, how severe it is, and how to clear it.</p>
+<h2 id="where-you-see-them">Where you see them<a class="headerlink" href="#where-you-see-them" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The <strong>Import</strong> page summarises an import and warns when any card is blocking. Its
+  <strong>flow</strong> counts are the converted flow's nodes and connections: a trigger, and a model
+  or tool attached to an agent, are not flow nodes, and the links that attach them are
+  not flow connections, so these can be smaller than the export's own totals. Tools,
+  credentials and the number of gap cards follow.</li>
+<li>The <strong>Gaps</strong> page lists every card for a draft, with its severity, the source node it
+  is about, its detail and the controls your role allows. The editor's <strong>Review gaps</strong>
+  links there.</li>
+<li>On the Hand-off page, press <strong>Export the governed spec</strong>: when cards still stand in the
+  way, the refusal names them and offers <strong>Open the Gaps board</strong>. (The page's pre-flight
+  checks the environment's policy and credential references, not the cards.)</li>
+</ul>
+<p><img alt="The Gaps page for the chat-agent example: &quot;2 cards · 0 blocking · 1 awaiting acknowledgement&quot;, the manual card &quot;Trigger must be recreated outside Kneo&quot; selected and the info card &quot;Authored parameters were not carried&quot; below it. The selected card's detail on the right names its source node, its analysis and artifact, and offers &quot;Acknowledge this gap&quot;." src="../../img/gaps.png" /></p>
+<h2 id="severity">Severity<a class="headerlink" href="#severity" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>What it means</th>
+<th>What clears it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blocking</code></td>
+<td>The draft is a different program from the source until this is fixed</td>
+<td>Fix it in the draft and have the owner <strong>attest</strong>, or fix the source and re-import</td>
+</tr>
+<tr>
+<td><code>manual</code></td>
+<td>The spec is correct, but you have real work to do outside it, or a value to set</td>
+<td>An editor or the owner <strong>acknowledges</strong> it on the artifact</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>Nothing to do; the card exists so that an omission is visible</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p>A kind Studio has not classified is <code>blocking</code>: an unclassified card never ships
+silently.</p>
+<p>Three kinds take their severity from the facts rather than from the kind alone:</p>
+<ul>
+<li><strong><code>entry_mechanism_not_carried</code></strong> (a trigger): <code>manual</code> for a webhook, schedule,
+  event or chat trigger, whose routing or timing you have to recreate outside Kneo;
+  <code>info</code> for a manual trigger.</li>
+<li><strong><code>parameters_not_carried</code></strong> (a value the spec does not hold): <code>info</code> for a value the
+  source never reads, a default the source applies, or a value carried with a wider
+  scope; <code>blocking</code> for an authored system prompt, since a draft that loses its
+  instruction is a different program; <code>manual</code> for anything else the author set.</li>
+<li><strong><code>no_entry</code></strong>: <code>blocking</code> when the source has nothing to start it; <code>manual</code> when the
+  importer could not tell, so you confirm where the workflow starts.</li>
+</ul>
+<h2 id="every-kind">Every kind<a class="headerlink" href="#every-kind" title="Permanent link">&para;</a></h2>
+<p>The <strong>title</strong> is what the card shows; the <strong>kind</strong> is its id, and the start of the
+card's id (<code>kind:source-node</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Title</th>
+<th>Severity</th>
+<th>What it asks of you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proprietary_node</code></td>
+<td>No Kneo equivalent</td>
+<td><code>blocking</code></td>
+<td>Rebuild what the node does as a Kneo step, or remove it if the agent does not need it</td>
+</tr>
+<tr>
+<td><code>expression</code></td>
+<td>Expression needs a hand-written condition</td>
+<td><code>blocking</code></td>
+<td>Write the branch's condition by hand in the spec (<code>EdgeConditionSpec</code>)</td>
+</tr>
+<tr>
+<td><code>memory</code></td>
+<td>Memory behaviour has no Kneo construct</td>
+<td><code>blocking</code></td>
+<td>Decide whether the agent still needs the conversation history, and supply it in the run input if it does</td>
+</tr>
+<tr>
+<td><code>branching_shape</code></td>
+<td>Branching shape does not map</td>
+<td><code>blocking</code></td>
+<td>Rebuild the branch or loop around a step Kneo runs</td>
+</tr>
+<tr>
+<td><code>subworkflow</code></td>
+<td>Sub-workflow not imported</td>
+<td><code>blocking</code></td>
+<td>Import the invoked workflow separately and wire the two by hand</td>
+</tr>
+<tr>
+<td><code>external_service</code></td>
+<td>External service has no Kneo analogue</td>
+<td><code>blocking</code></td>
+<td>Provide what the service gave the agent, such as a knowledge base's answers, another way</td>
+</tr>
+<tr>
+<td><code>inline_secret</code></td>
+<td>Inline secret — bind a credential reference</td>
+<td><code>blocking</code></td>
+<td>Bind a credential reference in place of the literal value; the value itself is never carried</td>
+</tr>
+<tr>
+<td><code>entry_mechanism_not_carried</code></td>
+<td>Trigger must be recreated outside Kneo</td>
+<td>by trigger</td>
+<td>Recreate the webhook route, schedule or event outside Kneo: Kneo runs are started by a caller</td>
+</tr>
+<tr>
+<td><code>run_input</code></td>
+<td>Per-run prompt becomes run input</td>
+<td><code>manual</code></td>
+<td>Send that prompt as the run's input</td>
+</tr>
+<tr>
+<td><code>deactivated_node</code></td>
+<td>Deactivated node was not imported</td>
+<td><code>info</code></td>
+<td>Nothing, unless it should run: then re-enable it in the source and import again</td>
+</tr>
+<tr>
+<td><code>model_unresolved</code></td>
+<td>Model attached, but not named in the export</td>
+<td><code>manual</code></td>
+<td>Name the model in <code>agent.model.name</code></td>
+</tr>
+<tr>
+<td><code>ambiguous_binding</code></td>
+<td>More than one model attached to one agent</td>
+<td><code>manual</code></td>
+<td>Remove the extra attachment in the source, or set the model on the agent in the draft</td>
+</tr>
+<tr>
+<td><code>agent_execution_mode_not_carried</code></td>
+<td>Agent kind Studio does not import</td>
+<td><code>blocking</code></td>
+<td>Rebuild the agent as a Kneo agent; the source's agent kind behaves differently</td>
+</tr>
+<tr>
+<td><code>unreachable_from_entry</code></td>
+<td>The source's trigger never reaches this node</td>
+<td><code>blocking</code></td>
+<td>Connect it in the source and import again, or remove it</td>
+</tr>
+<tr>
+<td><code>no_entry</code></td>
+<td>The source has nothing to start it</td>
+<td><code>blocking</code> or <code>manual</code></td>
+<td>Add the trigger the workflow is meant to run from, and import again</td>
+</tr>
+<tr>
+<td><code>divergent_entry</code></td>
+<td>Each trigger runs a different workflow</td>
+<td><code>blocking</code></td>
+<td>Split the source so each trigger has its own workflow, and import each</td>
+</tr>
+<tr>
+<td><code>unbounded_loop</code></td>
+<td>Loop needs an explicit cap</td>
+<td><code>blocking</code></td>
+<td>Set <code>workflow.max_steps</code> (or the loop's own bound) to the cap you mean</td>
+</tr>
+<tr>
+<td><code>deterministic_tool</code></td>
+<td>Tool was invoked directly, not chosen</td>
+<td><code>blocking</code></td>
+<td>Rebuild the call as a step that must run; offering it to an agent would let it skip the call</td>
+</tr>
+<tr>
+<td><code>offered_tool_not_bound</code></td>
+<td>Offered as a tool, imported as a step</td>
+<td><code>blocking</code></td>
+<td>Rebuild the agent's choice by hand, or decide whether the work still has to happen</td>
+</tr>
+<tr>
+<td><code>tool_without_backing</code></td>
+<td>Tool needs a backing Kneo can call</td>
+<td><code>blocking</code></td>
+<td>Back the tool with a Python implementation, an MCP server or another agent</td>
+</tr>
+<tr>
+<td><code>error_route_not_carried</code></td>
+<td>Error branch became an unconditional edge</td>
+<td><code>blocking</code></td>
+<td>Express the failure route in the spec; the imported edge runs on every run</td>
+</tr>
+<tr>
+<td><code>parameters_not_carried</code></td>
+<td>Authored parameters were not carried</td>
+<td>by value</td>
+<td>Put each named value in the Kneo field the card names, such as <code>agent.strategy.max_iterations</code></td>
+</tr>
+<tr>
+<td><code>annotation</code></td>
+<td>Canvas note was not imported</td>
+<td><code>info</code></td>
+<td>Nothing, unless the note held instructions: then put them in the prompt</td>
+</tr>
+<tr>
+<td><code>execution_setting</code></td>
+<td>Run-time setting was not carried</td>
+<td><code>blocking</code></td>
+<td>Rebuild the setting's behaviour (a retry, a fallback, carrying on past a failure) in the spec</td>
+</tr>
+<tr>
+<td><code>containment_not_carried</code></td>
+<td>Container and its contents were not converted</td>
+<td><code>blocking</code></td>
+<td>Rebuild the iteration or loop and what runs inside it; flattening it would change how often it runs</td>
+</tr>
+<tr>
+<td><code>output_formatting_not_carried</code></td>
+<td>Response formatting was not carried</td>
+<td><code>manual</code></td>
+<td>Rebuild the response the caller received where the run's output is consumed</td>
+</tr>
+<tr>
+<td><code>source_cannot_run</code></td>
+<td>The source fails this step on every run</td>
+<td><code>blocking</code></td>
+<td>Make the source runnable and import again; the source never ran this as written</td>
+</tr>
+</tbody>
+</table>
+<p>Some cards also carry a <strong>suggestion</strong>: a <code>secret_ref</code> suggestion names the credential
+reference to bind where a converted step uses one.</p>
+<h2 id="clearing-them-and-who-may">Clearing them, and who may<a class="headerlink" href="#clearing-them-and-who-may" title="Permanent link">&para;</a></h2>
+<p>Clearing is done on the <strong>Gaps</strong> page, except <em>Assert not applicable</em>: a draft nothing
+imported has no cards, so it is not on the Gaps page. Its control is on the <strong>Import</strong>
+page, under the project's drafts: <strong>Assert no analysis needed</strong>, beside a spec the owner
+may assert. An overlay has no control yet; the owner asserts one through the API,
+naming the path and the revision the drafts list shows:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8091/api/projects/default/drafts/assertions<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"ref": {"path": "overlays/layer.yaml", "revision": "&lt;revision&gt;"}}'</span>
+</code></pre></div>
+<p>On a hosted Studio, add the session your browser holds
+(<code>--cookie "kneo_studio_session=&lt;your session&gt;"</code>), as
+<a href="../hosting/">hosting</a> shows for creating a project; on a laptop with no login mode, none
+is needed. An artifact is frozen with the state its files had, so after asserting,
+<strong>create a new artifact</strong>. A control your role cannot use is replaced by a sentence saying who can.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>For</th>
+<th>Who</th>
+<th>Recorded against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acknowledge this gap</strong></td>
+<td>a <code>manual</code> card</td>
+<td>an editor or the owner</td>
+<td>one artifact</td>
+</tr>
+<tr>
+<td><strong>Attest</strong></td>
+<td>a <code>blocking</code> card you fixed in the draft</td>
+<td>the owner</td>
+<td>one card, at one revision of the draft</td>
+</tr>
+<tr>
+<td><strong>Withdraw</strong></td>
+<td>an attestation that turned out wrong</td>
+<td>the owner</td>
+<td>the attestation</td>
+</tr>
+<tr>
+<td><strong>Assert not applicable</strong></td>
+<td>a draft nothing imported that needs no analysis</td>
+<td>the owner</td>
+<td>the draft, at one revision</td>
+</tr>
+<tr>
+<td><strong>Reassociate</strong></td>
+<td>a draft you renamed, so its analysis follows it</td>
+<td>the owner</td>
+<td>the new path</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>An acknowledgement belongs to one artifact.</strong> A new artifact from the same draft asks
+  for it again, because it may freeze different bytes.</li>
+<li><strong>A <code>blocking</code> card cannot be acknowledged.</strong> Either fix the draft and attest that the
+  edit addressed it, or fix the source and re-import, which writes a new analysis.</li>
+<li><strong>Editing an imported draft that has blocking cards leaves its new bytes unassessed.</strong>
+  An artifact frozen from them reads <code>unknown</code>, and keeps that state. Once the owner has
+  attested every blocking card at that revision, a <strong>new</strong> artifact created from it (on the
+  Import page) reads <code>attested</code>. Studio refuses an attestation
+  against the import's own, unedited bytes. An edited import with no blocking card stays
+  <code>clear</code>: its analysis still applies by the draft's path, and there is nothing to attest.</li>
+<li><strong>A file nobody vouches for holds the artifact back.</strong> A base or overlay that no
+  analysis applies to (a registered file, or one edited away from the import it copied)
+  needs the owner's <em>assert not applicable</em> at its own revision; until then the artifact
+  reads <code>unknown</code>. An analysed overlay does not vouch for the base beside it.</li>
+<li><strong>An attestation names a revision.</strong> Edit the draft again, and the new revision needs
+  its own attestations.</li>
+<li><strong>Assert not applicable is for a draft nothing imported</strong>, such as a file you
+  registered. It is refused for a draft that ever carried an analysis, and for a file
+  holding the same bytes as one (a copy, or a draft renamed outside Studio): the way
+  through for one is per card, or reassociation for a rename. An <em>edited</em> copy at a new
+  path cannot be told from a file you wrote, so the assertion there is your recorded
+  decision as owner, and audited.</li>
+</ul>
+<h2 id="what-stops-an-export">What stops an export<a class="headerlink" href="#what-stops-an-export" title="Permanent link">&para;</a></h2>
+<p>Export re-runs the whole gate on the artifact and refuses, with each reason in one
+sentence, when:</p>
+<ul>
+<li>a <code>blocking</code> card is unresolved, or a <code>manual</code> one is unacknowledged
+  (<code>409 artifact_not_ready</code>). The refusal lists those cards, and <strong>Export the governed
+  spec</strong> offers <strong>Open the Gaps board</strong> for each analysis they belong to;</li>
+<li>the artifact's analysis state is <code>blocked</code> or <code>unknown</code> (see
+  <a href="../concepts/#what-governance-works-on">Concepts</a>). When the refusal lists no cards,
+  there is no board link: a file no analysis applies to has no cards to clear, and needs
+  the owner's <strong>Assert no analysis needed</strong> on the <strong>Import</strong> page, at its revision (see
+  <em>Clearing them, and who may</em>, above);</li>
+<li>the spec depends on something local to this environment (<code>artifact_not_portable</code>);
+  the response lists the blockers (<code>blockers</code>);</li>
+<li>the platform's verdict is negative (<code>artifact_governance_failed</code>); the response names
+  the stage that refused (<code>stages</code>).</li>
+</ul>
+<p>The <a href="../quickstart/#govern-it-then-take-it-out">quickstart</a> shows the response.</p>
+<h2 id="re-importing">Re-importing<a class="headerlink" href="#re-importing" title="Permanent link">&para;</a></h2>
+<p>Importing the same export again under the same Studio reuses its analysis. A newer
+Studio, whose importer or analyzer changed, writes a new analysis with the corrected cards,
+and it replaces the old one on that draft. The version numbers are on any analysis you
+read back (<code>version</code> and <code>analyzer_version</code>).</p>
+<p>A card's id is <code>kind:source-node</code>. <strong>An acknowledgement follows the id</strong>, so a card whose
+id changed (a renamed kind, or a renamed node) asks to be acknowledged again.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.expand", "content.code.copy", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

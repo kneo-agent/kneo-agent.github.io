@@ -1,0 +1,1790 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kneo Agent Studio — development and migration UI for the Kneo Agent Platform">
+      
+      
+      
+        <link rel="canonical" href="https://kneo-agent.github.io/kneo-studio/user/import_n8n/">
+      
+      
+        <link rel="prev" href="../gap_cards/">
+      
+      
+        <link rel="next" href="../import_dify/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Importing an n8n workflow - Kneo Agent Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#importing-an-n8n-workflow" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-header__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis"><a href="https://kneo-agent.github.io/kneo-studio/" style="color:inherit;text-decoration:none">Kneo Agent Studio</a></span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Importing an n8n workflow
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kneo Agent Studio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../pub/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Pub
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-nav__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    Kneo Agent Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gap_cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing and clearing gap cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing an n8n workflow
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing an n8n workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#import-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-exports-studio-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which exports Studio reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-support-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The support matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-cards-an-n8n-import-usually-carries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cards an n8n import usually carries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-much-of-n8ns-behaviour-studio-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much of n8n's behaviour Studio models
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing a Dify app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing and hardening a spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test_runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Studio for a team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases, support and upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verifying what you installed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pub/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pub
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pub
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_operation_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Operation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/n8n/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    n8n
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/dify/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dify
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dify
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#import-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-exports-studio-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which exports Studio reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-support-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The support matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-cards-an-n8n-import-usually-carries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cards an n8n import usually carries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-much-of-n8ns-behaviour-studio-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much of n8n's behaviour Studio models
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="importing-an-n8n-workflow">Importing an n8n workflow<a class="headerlink" href="#importing-an-n8n-workflow" title="Permanent link">&para;</a></h1>
+<p>Studio converts an n8n workflow export, the JSON file n8n's <strong>Download</strong> writes, into a Kneo
+<code>version: v1</code> spec plus gap cards. What converts, what is carded and why is below. The
+<a href="../quickstart/">quickstart</a> walks the rest of the pipeline (review, govern and hand-off),
+which is the same for every source, and <a href="../gap_cards/">Reviewing and clearing gap cards</a>
+says what each card asks of you.</p>
+<h2 id="import-it">Import it<a class="headerlink" href="#import-it" title="Permanent link">&para;</a></h2>
+<ol>
+<li>In n8n, open the workflow and choose <strong>Download</strong> from its menu. n8n keeps credentials
+   out of the export. A literal secret typed into a node's parameters adds a blocking card
+   when Studio recognises it, by its setting's name or its shape. As a second line, a card
+   also hides any run of text (up to a space) that looks like it holds a credential: a
+   <code>user:password@</code>, a query with <code>=</code>, a webhook's address, a <code>Basic</code> value. Neither
+   catches every key: one Studio does not recognise, in text that looks like none of
+   these, is copied into a card every project viewer reads. Keep keys in n8n credentials.</li>
+<li>In Studio, choose <strong>Import</strong>, pick <strong>n8n</strong> as the source, choose the <code>.json</code> file and, on
+   a bound project, give the environment alias. Over the API it is
+   <code>POST /api/projects/{project}/import/n8n</code>; <a href="../../examples/">the examples</a> show
+   the body.</li>
+<li>Read the gap cards. <strong>Blocking</strong> ones must be fixed in the draft and attested before the
+   spec can be exported; <strong>manual</strong> ones need an acknowledgement; <strong>info</strong> ones only tell
+   you.</li>
+</ol>
+<p><strong>Start with <a href="../../examples/n8n/chat-agent.json"><code>examples/n8n/chat-agent.json</code></a></strong>: a chat
+trigger, an agent and a model. It imports with one <code>manual</code> card (the trigger) and one
+<code>info</code> note.</p>
+<p><img alt="The Import page after importing chat-agent.json from n8n: the draft's summary reads &quot;sequential · flow: 1 node, 1 connection · 0 tools, 0 credentials · 2 gap cards&quot;, followed by a &quot;Create artifact from this draft&quot; button, the manual card &quot;Trigger must be recreated outside Kneo&quot;, the info card &quot;Authored parameters were not carried&quot;, and the start of the generated spec." src="../../img/import-analysed.png" /></p>
+<h2 id="which-exports-studio-reads">Which exports Studio reads<a class="headerlink" href="#which-exports-studio-reads" title="Permanent link">&para;</a></h2>
+<p>Studio is verified against <strong><code>n8n@1.62.1</code></strong>: every node type below is read with the node
+versions that release ships. A node at a version Studio has not verified is carded,
+blocking, rather than read as if it were one it knows.</p>
+<p><strong>Studio converts first-party n8n only</strong>: nodes from <code>n8n-nodes-base</code> and
+<code>@n8n/n8n-nodes-langchain</code>. A node from any other package (a community node, a community
+language model) is carded, blocking. That is a decision rather than a backlog: converting a
+node whose behaviour nobody has read means inventing it or dropping it. Rebuild such a node's
+behaviour as a Kneo step.</p>
+<p><strong>A Kneo spec is agent-centric.</strong> A workflow that is mostly ordinary steps has little to map
+on to; one built around an AI Agent node converts best. The examples say
+<a href="../../examples/">which workflows convert</a>.</p>
+<h2 id="the-support-matrix">The support matrix<a class="headerlink" href="#the-support-matrix" title="Permanent link">&para;</a></h2>
+<!-- Every node type in importers/n8n.py's N8N_COMPAT and every model node in
+     importers/n8n_models.py's SUPPORTED_MODEL_NODES is held to appear below by
+     backend/tests/test_the_n8n_support_matrix_is_published.py. Measured through the
+     import pipeline on 2026-12-14, one node per workflow. -->
+
+<p><strong>The agent and its model</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>n8n node</th>
+<th>In Kneo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.agent</code> (the tools agent)</td>
+<td>a Kneo agent: its system message, and its model from the attached model node</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatAnthropic</code></td>
+<td>the agent's model (<code>agent.model.provider</code>, <code>agent.model.name</code>)</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatAwsBedrock</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatAzureOpenAi</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatGoogleGemini</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatGoogleVertex</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatGroq</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatMistralCloud</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatOllama</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmChatOpenAi</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmCohere</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmOllama</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmOpenAi</code></td>
+<td>the agent's model</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.lmOpenHuggingFaceInference</code></td>
+<td>the agent's model</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Triggers.</strong> A Kneo run is started by a caller, so every trigger becomes a card telling you
+what to recreate outside Kneo (<code>entry_mechanism_not_carried</code>):</p>
+<table>
+<thead>
+<tr>
+<th>n8n node</th>
+<th>Card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.chatTrigger</code></td>
+<td><code>manual</code>: its hosted chat or webhook, and its authentication</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.webhook</code></td>
+<td><code>manual</code>: its route and authentication</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.scheduleTrigger</code></td>
+<td><code>manual</code>: its schedule</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.cron</code></td>
+<td><code>manual</code>: its schedule</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.executeWorkflowTrigger</code></td>
+<td><code>manual</code>: the workflow that invoked this one</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.errorTrigger</code></td>
+<td><code>manual</code>: the failed run that started this one</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.manualTrigger</code></td>
+<td><code>info</code>: a caller starting the run is what a Kneo run already is</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.start</code></td>
+<td><code>info</code>, as the manual trigger</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Steps on the main path</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>n8n node</th>
+<th>In Kneo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n8n-nodes-base.if</code></td>
+<td>graph edges, with the condition carded, blocking (<code>expression</code>): write it by hand</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.switch</code></td>
+<td>graph edges, as <code>if</code>; its routing settings are noted</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.splitInBatches</code></td>
+<td>carded, blocking: a loop needs an explicit cap (<code>unbounded_loop</code>), and its shape is carded (<code>branching_shape</code>)</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.executeWorkflow</code></td>
+<td>carded, blocking (<code>subworkflow</code>): import the invoked workflow separately</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.httpRequest</code></td>
+<td>carded, blocking (<code>proprietary_node</code>): Kneo ships no HTTP step</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.code</code></td>
+<td>carded, blocking (<code>proprietary_node</code>): Kneo runs no inline code</td>
+</tr>
+<tr>
+<td><code>n8n-nodes-base.function</code></td>
+<td>carded, blocking, as <code>code</code></td>
+</tr>
+<tr>
+<td>any other first-party node, such as <code>n8n-nodes-base.set</code></td>
+<td>carded, blocking (<code>proprietary_node</code>): it is inside the pinned release, and Kneo has no construct to convert it into</td>
+</tr>
+<tr>
+<td>a node from another package</td>
+<td>carded, blocking (<code>proprietary_node</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Attached to an agent</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>n8n node or connection</th>
+<th>In Kneo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.toolHttpRequest</code></td>
+<td>carded, blocking (<code>tool_without_backing</code>): a Kneo tool needs a backing no export carries</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.toolCode</code></td>
+<td>carded, blocking, as above</td>
+</tr>
+<tr>
+<td><code>@n8n/n8n-nodes-langchain.outputParserStructured</code></td>
+<td>carded, blocking (<code>expression</code>): Kneo has no output-parser or response-schema construct</td>
+</tr>
+<tr>
+<td>any memory node (<code>ai_memory</code>)</td>
+<td>carded, blocking (<code>memory</code>)</td>
+</tr>
+<tr>
+<td>a retriever, vector store, embedding, reranker, document loader or text splitter</td>
+<td>carded, blocking (<code>external_service</code>)</td>
+</tr>
+<tr>
+<td>another chain or agent attached as a sub-node</td>
+<td>carded, blocking (<code>branching_shape</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On the canvas</strong>: <code>n8n-nodes-base.stickyNote</code> is not imported (<code>annotation</code>, <code>info</code>).</p>
+<h2 id="the-cards-an-n8n-import-usually-carries">The cards an n8n import usually carries<a class="headerlink" href="#the-cards-an-n8n-import-usually-carries" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The trigger</strong>: <code>manual</code> for a chat, webhook, schedule or event trigger, as above.</li>
+<li><strong>The model's and the agent's settings</strong>: <code>manual</code>. A <code>temperature</code>, a token cap or an
+  iteration cap you set on the model or the agent is listed with the Kneo field it belongs
+  in (<code>parameters_not_carried</code>). n8n's own default, such as the agent's iteration bound of
+  10, is an <code>info</code> note instead.</li>
+<li><strong>A model chosen by an expression</strong>, such as <code>={{ $json.model }}</code>: <code>manual</code>
+  (<code>model_unresolved</code>). Kneo does not evaluate it; name the model in <code>agent.model.name</code>.</li>
+<li><strong>Two models attached to one agent</strong>: <code>manual</code> (<code>ambiguous_binding</code>). Neither is
+  imported; remove one in n8n or set the model in the draft.</li>
+<li><strong>An agent kind other than the tools agent</strong>, such as the conversational agent:
+  blocking (<code>agent_execution_mode_not_carried</code>). It behaves differently, and its
+  instruction is not a system prompt Studio reads.</li>
+<li><strong>A node's run settings</strong>: blocking (<code>execution_setting</code>). <em>Retry on fail</em>, <em>Continue on
+  fail</em>, <em>Always output data</em> and <em>Execute once</em> change what the run does, and the spec does
+  not carry them. So does an error output with nothing wired to it.</li>
+<li><strong>An error output</strong> (<em>On Error: Continue (using error output)</em>): blocking
+  (<code>error_route_not_carried</code>). The failure branch is imported as an edge labelled <code>error</code>,
+  which a Kneo graph takes on every run.</li>
+<li><strong>A deactivated node</strong>: <code>info</code> (<code>deactivated_node</code>). The nodes on each side stay
+  connected, as in n8n.</li>
+<li><strong>A fan-out</strong>, one output wired to several nodes, or <strong>one node reached by two
+  connections</strong>: blocking (<code>branching_shape</code>). n8n runs every branch, and a node once per
+  connection that reaches it; a Kneo graph step follows one edge.</li>
+<li><strong>A loop without a loop node</strong>, a connection leading back to an earlier node: blocking
+  (<code>unbounded_loop</code>) until you set the cap.</li>
+<li><strong>No trigger at all</strong>: blocking (<code>no_entry</code>). n8n has nothing to start such a workflow
+  from.</li>
+<li><strong>A source n8n itself cannot run</strong>: blocking (<code>source_cannot_run</code>). For example, a tools
+  agent with an OpenAI-namespace model and no tool, or an agent whose prompt reads the chat
+  input when its trigger sends none. Fix it in n8n and import again.</li>
+</ul>
+<h2 id="how-much-of-n8ns-behaviour-studio-models">How much of n8n's behaviour Studio models<a class="headerlink" href="#how-much-of-n8ns-behaviour-studio-models" title="Permanent link">&para;</a></h2>
+<p>To convert faithfully, Studio answers questions about the source: which node n8n starts
+from, which nodes that start reaches, whether two triggers run the same program, and whether
+an attached model is one it knows. The node maps are read from n8n's pinned sources; the
+start, reach and executor rules are written case by case against them, and are known to be
+incomplete. Studio fails toward refusing: an unusual shape draws a blocking card rather than a
+quiet conversion. <strong>Always read the exported spec before you deploy it.</strong> The
+<a href="../quickstart/#known-limitation-how-much-of-n8ns-behaviour-studio-models">quickstart</a> gives
+the detail.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.expand", "content.code.copy", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1810 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kneo Agent Studio — development and migration UI for the Kneo Agent Platform">
+      
+      
+      
+        <link rel="canonical" href="https://kneo-agent.github.io/kneo-studio/user/releases/">
+      
+      
+        <link rel="prev" href="../hosting/">
+      
+      
+        <link rel="next" href="../verify/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Releases, support and upgrading - Kneo Agent Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#releases-support-and-upgrading" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-header__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis"><a href="https://kneo-agent.github.io/kneo-studio/" style="color:inherit;text-decoration:none">Kneo Agent Studio</a></span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Releases, support and upgrading
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kneo Agent Studio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../pub/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Pub
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://kneo-agent.github.io/" title="Kneo Agent" class="md-nav__button md-logo" aria-label="Kneo Agent Studio" data-md-component="logo">
+      
+  <img src="../../assets/kneo_agent_wordmark.png" alt="logo">
+
+    </a>
+    Kneo Agent Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gap_cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reviewing and clearing gap cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing an n8n workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import_dify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importing a Dify app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing and hardening a spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test_runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosting Studio for a team
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases, support and upgrading
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases, support and upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-releases-are-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which releases are supported
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrade-one-release-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade one release at a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovering-after-an-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovering after an upgrade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-current-release-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the current release does not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-what-you-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifying what you installed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reporting-a-vulnerability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reporting a vulnerability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verifying what you installed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pub/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pub
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pub
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pub/kneo_agent_studio_operation_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kneo Agent Studio Operation Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/n8n/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    n8n
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/dify/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dify
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dify
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-releases-are-supported" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which releases are supported
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrade-one-release-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade one release at a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovering-after-an-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovering after an upgrade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-current-release-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the current release does not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-what-you-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifying what you installed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reporting-a-vulnerability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reporting a vulnerability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="releases-support-and-upgrading">Releases, support and upgrading<a class="headerlink" href="#releases-support-and-upgrading" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Status: 0.12.0 released</strong> (2026-12-18), the first Beta. This page describes that
+release: which release is supported, how to upgrade to it, and what it does not do.</p>
+</blockquote>
+<p>The source repository and its GitHub Releases are <strong>not public</strong>. This site is where a
+release is described for everyone else; the release notes kept in the repository say the
+same things in more detail.</p>
+<h2 id="which-releases-are-supported">Which releases are supported<a class="headerlink" href="#which-releases-are-supported" title="Permanent link">&para;</a></h2>
+<p>Studio is pre-1.0. <strong>Only the latest released minor is supported.</strong> Security fixes land
+on it, as a new patch or minor; older minors are not back-patched, and the remedy for one
+is to upgrade.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>latest released minor</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>older minors</td>
+<td>❌ (upgrade)</td>
+</tr>
+</tbody>
+</table>
+<p><code>kneo-studio 0.0.0</code> on PyPI was a name-reserving placeholder and is yanked. It installs
+an empty package with no console script and was never a supported line. If a lockfile or
+an environment resolved to it, that resolution was already broken; pin a real release.</p>
+<h2 id="upgrade-one-release-at-a-time">Upgrade one release at a time<a class="headerlink" href="#upgrade-one-release-at-a-time" title="Permanent link">&para;</a></h2>
+<p><strong>Each release upgrades only stores written by the release before it.</strong> An older store is
+refused before anything opens it: serving, every host command and <code>keys</code> exit 2, name the
+release to go through first, and write nothing. <strong>One exception, on SQLite:</strong> <code>kneo-studio
+store recover</code> must let SQLite open the database to replay a journal left by a stopped
+process, so on a store with <code>-wal</code>/<code>-shm</code> files beside it, it rewrites the database file
+before it refuses the older schema. No Studio migration runs. Back up the database and
+those files before you run it. Upgrade release by release, with these
+steps for each hop:</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>From</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.12.0</td>
+<td>0.11.0</td>
+<td><a href="../hosting/#to-0120-from-0110">hosting, <em>To 0.12.0, from 0.11.0</em></a></td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>0.10.0</td>
+<td><a href="../hosting/#to-0110-from-0100">hosting, <em>To 0.11.0, from 0.10.0</em></a></td>
+</tr>
+</tbody>
+</table>
+<p>Before every hop:</p>
+<ul>
+<li><strong>Stop every Studio process.</strong> A schema upgrade needs a quiescent estate; see
+  <a href="../hosting/#upgrading-studio-stop-the-estate-first">hosting, <em>Upgrading Studio — stop the estate first</em></a>.</li>
+<li><strong>Back up the database, the project directories, the snapshot store and the analysis
+  keyring.</strong> There is no downgrade: an older release refuses a store a newer one has
+  upgraded, and the way back is the backup.</li>
+<li><strong>Finish or cancel any analysis-key rotation with the release you are leaving.</strong></li>
+</ul>
+<h2 id="recovering-after-an-upgrade">Recovering after an upgrade<a class="headerlink" href="#recovering-after-an-upgrade" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The way back is the backup.</strong> Restore all four parts together, with Studio stopped,
+  and start the release that wrote them.</li>
+<li><strong>A SQLite store left with a <code>-wal</code>, <code>-journal</code> or <code>-shm</code> file by a crash</strong> is refused
+  until <code>kneo-studio store recover</code> has run against it, with every Studio process
+  stopped. It opens no Studio transaction, reads no keyring and runs no migration.</li>
+<li><strong>Some upgrades reclaim stored data that could hold a credential.</strong> After such an
+  upgrade, run <code>kneo-studio draft upgrade-review</code>. It lists every draft and frozen copy
+  that came from an affected analysis. Rotate any credential the source held, at its
+  provider. For each listed draft, delete its file from the project tree by hand (Studio
+  has no route that deletes a draft file; dropping its registration leaves the file) and
+  delete the artifacts frozen from it, before sharing the project again. Hosting has the
+  details for each upgrade that does this: <a href="../hosting/#to-0120-from-0110">to 0.12.0</a>,
+  <a href="../hosting/#to-0110-from-0100">to 0.11.0</a> and <a href="../hosting/#earlier-upgrades">earlier</a>.</li>
+</ul>
+<h2 id="what-the-current-release-does-not-do">What the current release does not do<a class="headerlink" href="#what-the-current-release-does-not-do" title="Permanent link">&para;</a></h2>
+<p>These are 0.12.0's limitations, as its release notes state them.</p>
+<p>Carried from 0.11.0:
+- <strong>Project-scoped operations do not declare the <code>401</code>, <code>403</code>, <code>404</code> and <code>409</code> they
+  answer.</strong> A client generated from <code>openapi.json</code> sees them as undeclared. They are
+  answered with the documented error envelope. Carried to 0.13.0.
+- <strong>The import request body is published as an open object.</strong> The fields are documented,
+  but not typed in the contract. Carried to 0.13.0.
+- <strong>Registry values are readable by every holder of the platform's <code>runs:read</code></strong>, and a
+  registry entry cannot supply an MCP server's <code>env</code>. Never put a secret in a registry
+  entry.
+- <strong>The project-overlap check compares resolved paths only.</strong> It does not see bind mounts,
+  nested mounts, another mount view, or changes after creation, and it does not fold case.
+  Keeping project storage disjoint is the operator's job. See
+  <a href="../hosting/">hosting</a>, <em>What the overlap check sees, and what it does not</em>.
+- <strong>Upgrading reclaims more than it has to.</strong> Every analysis 0.11.0 wrote loses its stored
+  gap detail, clean ones included, because nothing stored tells the affected ones apart.
+  Re-import to see the detail again.
+- <strong>Dify's <code>agent</code> app mode is carded, not converted.</strong> Its prompt and tools live in the
+  agent package the export keeps under <code>agent_packages</code>, which Studio does not read.
+  <strong>Nothing converts back into a Dify document.</strong>
+- <strong>Dify's own example exports are not shipped.</strong> Their licence is a modified Apache 2.0,
+  so the real-export lane fetches and digest-pins them instead.
+- <strong>No full Content-Security-Policy</strong> beyond <code>frame-ancestors</code>. A full policy waits on an
+  audit of the web UI's bundle and a check in a real browser.
+- <strong>Replay and resume are not built.</strong> The Debug board reads a run and can stop it; a run
+  waiting at a human step is resumed from the Dashboard or the platform's API.
+- <strong>Single-instance shared hosting is the supported baseline.</strong> More than one replica needs
+  every replica's project mounts to report the same device and inode; see
+  <a href="../hosting/">hosting</a>.
+- <strong>A malformed credential inventory can read as an empty one.</strong> If the platform, or a
+  proxy in front of it, sends the inventory or a section of it as an empty array,
+  <code>kneo-client</code> 1.2.0 reads it as an empty object. The pre-flight then shows no credential
+  references instead of an unreadable answer. The fix is <code>kneo-client</code>'s
+  (kneo-agent/kneo-client#149), carried to 0.13.0.
+- <strong>Studio cannot tell whether a test run called a model.</strong> The platform reports no runtime
+  binding, so Studio marks every result <em>runtime unverified</em> rather than verifying it.
+- <strong>Under OIDC, two pending invitations for one person</strong>, one by subject and one by
+  verified email, can both stand, and which role the person gets is not defined.
+- <strong>The session cookie has no <code>__Host-</code> prefix</strong>, so in hosted HTTPS under a shared parent
+  domain a sibling subdomain can set it. Carried to 0.13.0.
+- <strong>Some card wordings are wrong</strong>: an n8n agent whose system prompt is an expression is
+  titled as a condition; an <code>if-else</code> fed by the trigger is said to have become graph edges
+  when it gave none; a loop card says Kneo requires <code>max_steps</code>, which the platform
+  defaults; an n8n model <code>options.timeout</code> is said to have no Kneo field; a value in
+  expression mode is shown with its leading <code>=</code>; and some refusals read "is a int".
+  Carried to a cut on the import seam.
+- <strong>A Dify completion app's prompt becomes the system prompt.</strong> Dify sends a completion
+  app's <code>pre_prompt</code> as the user message, so the converted spec puts the author's template
+  in the other role. Check a converted completion app's prompt before you rely on it.
+  Carried to 0.13.0.
+- <strong>Imports into unrelated projects save one at a time.</strong> Every import holds the
+  deployment's storage account from its charge check until it commits. Throughput only;
+  nothing is lost. Carried to 0.13.0.
+- <strong>Some credential shapes still reach a card a viewer reads.</strong> Studio recognises a
+  credential by its setting's name and by shape (the release notes' <em>More credentials are kept
+  out of cards</em> says how, and its limits), and a card's text also hides every run of text that
+  holds a credential's sign. <strong>Neither is a guarantee</strong>: each of the first eight review
+  rounds, and two own passes, found a shape the rules before missed, which is why the
+  second line now hides whole runs instead of locating keys (no review round found one
+  after that); this release does not
+  claim that every key in a card is caught,
+  nor that any named shape is caught in every form. A credential in a form Studio does
+  not recognise (a <code>Bearer</code> key shorter than 12 characters, say) can reach a card. A key in no such position, under an ordinary option name (<code>plain-&lt;key&gt;</code>
+  under <code>baseURL</code>, say), is still copied into a
+  <code>parameters_not_carried</code> card that every project viewer reads. And a URL inside the
+  literal prose of a prompt (no reference in it) is judged by its <code>?</code> query only, so a key
+  in its fragment, after a <code>;</code> or in a webhook path is carried into the generated spec.
+  Keep keys in the source's credential store, never in node options or prompts. Carried
+  to 0.13.0.</p>
+<p>0.11.0's <em>the image's SBOM still names no <code>pkg:npm</code> component</em>, <em>after a Save, the editor's
+canvas, verdict, Test run and Hand-off still describe the artifact as it was created</em> (the
+part fixed is that the page now says so), <em>an
+artifact's freshness view still answers for a deleted artifact</em>, <em>a Dify environment
+variable named like a key but typed as a string is not carded</em>, <em>an identity provider's
+error redirect, such as a refused consent, reads "That sign-in link has already been
+used"</em> and <em>on SQLite, a read waits behind any writer</em> are fixed in 0.12.0.</p>
+<p>New in these notes:
+- <strong>The release workflow runs the browser journeys in Chromium only.</strong> Firefox and WebKit
+  were run by hand before the release, in both authentication modes. Both passed in Phase
+  5, WebKit after its two fixes (dark-mode button contrast and the Mac editor shortcut).
+  Firefox passed again on the tree just before the rc1 bump; WebKit was not re-run after
+  Phase 5. A multi-browser lane is carried to 0.13.0.
+- <strong>The Policy hardening page is not built.</strong> The page says so; harden a spec in its YAML,
+  as <a href="../editing/">Editing and hardening a spec</a> describes.
+- <strong>No endurance soak and no metrics export.</strong> The Beta is claimed by a waiver, which the release notes state.
+- <strong>Some n8n branch shapes convert without the branch.</strong> A filter (<code>If</code>, <code>Switch</code>)
+  directly after the trigger is dropped when every step behind it is still reachable, so
+  the converted program always runs the first step; a step reached past a second decision
+  keeps one outcome's label; and an <code>If</code> wired on its true output alone gives an unlabelled
+  edge. Each such import carries the branch's blocking <code>expression</code> card, so it does not
+  export without your attestation, but that card says the branch "became graph edges",
+  which is not so. Rebuild the decision as the spec's first step before you attest.
+  Carried to 0.13.0.
+- <strong>On PostgreSQL, a key rotation can stall the server briefly.</strong> While a rotation waits for
+  its exclusive step, a request that reads an analysis waits behind it on the server's one
+  event loop, so every route of that process pauses until the step finishes. Rotate in a
+  quiet period. Carried to 0.13.0.
+- <strong>The release job that signs also runs tools whose dependencies are not locked.</strong> It holds
+  the signing identity while it builds the npm SBOM and audits dependencies. Moving signing
+  into a job that runs nothing else is carried to 0.13.0; verify what you install as
+  <a href="../verify/">verifying</a> describes.
+- <strong>An import refused for a full database can leave its draft file behind.</strong> The generated
+  draft is written before Studio records it, so a <code>507 storage_full</code> at that point leaves
+  the file in the project's <code>.kneo-studio/drafts/</code>, not listed as a draft. Retrying the
+  same import after freeing space picks it up; <a href="../troubleshooting/">troubleshooting</a>
+  says so. Removing it on the refusal is carried to 0.13.0.
+- <strong>Recovery run by more than one Studio process can lose a run it confirmed.</strong> A
+  recovery pass that runs longer than fifteen minutes hands later runs a lease that has
+  already expired, so another process sharing the store can take one over and settle it
+  <code>unknown</code>, though the first had found it on the platform. Nothing is dispatched twice.
+  Single-instance hosting, the supported baseline, is not affected. Carried to 0.13.0 with
+  the multi-process hosting work.
+- <strong>A failed artifact creation can leave a snapshot charged, on a disk that stays full.</strong>
+  When the disk fills during a creation, Studio rolls the artifact back and releases its
+  snapshot. If that release is refused too, the snapshot keeps a reference no artifact
+  holds, and its bytes stay charged to the project; no sweep releases them. Studio logs a
+  warning naming the project and the snapshot. Reconciling references against live
+  artifacts is carried to 0.13.0.
+- <strong>A failed test-run start cannot always say whether the platform started it.</strong> Studio
+  names the run's record and what it knows: nothing sent, refused, accepted, or recorded.
+  When it cannot tell (the platform's answer could not be read, or nothing came back), it
+  says it could not confirm, and the run stays <code>pending</code> for recovery. <strong>A status alone
+  is never read as the platform's decision</strong>: Studio calls a start refused only when the
+  platform answered with its own coded error, and a redirect, an error page from a proxy
+  in front of the platform, or a gateway's own JSON leaves the outcome open. When the
+  browser itself gets no usable answer (nothing at all, or a success naming no run),
+  Test run says it cannot tell, too. Before starting
+  again, open the run below, or look in the platform's run list for it; a second Start is
+  a second run. Review round after round found a failure the reporting of the round
+  before had not reached, so this release does not claim every failure gives a precise
+  answer.
+- <strong>Recovery's <code>unknown</code> can mean it could not ask.</strong> The page and the guides say Studio
+  "asked the platform"; when the profile cannot open, recovery settles <code>unknown</code> without
+  listing any run. Check the platform before starting again either way. The wording is
+  carried to 0.13.0.
+- <strong>The environments list shows an IPv6 platform URL without its brackets</strong>, and a profile
+  whose URL has an invalid port fails the whole list with <code>500</code>. Display only; carried to
+  0.13.0.
+- <strong>A frozen artifact file that is not valid UTF-8 answers <code>500</code>, not <code>409
+  snapshot_corrupt</code>.</strong> Starting a run from it fails before anything is sent, but without
+  the corruption answer and its remedy (<em>Troubleshooting</em>). Carried to 0.13.0.
+- <strong>An overlay can be asserted <em>not applicable</em> through the API only.</strong> The web UI offers
+  the action for a spec, on the Import page; an overlay has no control yet.
+  <a href="../gap_cards/">Reviewing and clearing gap cards</a> gives the call. Carried to
+  0.13.0.
+- <strong>The web UI trusts what its own server's answers say.</strong> Its pages check that an answer is
+  for the project, artifact, draft or analysis they asked about, and is complete. They
+  treat a lost, empty, unreadable or failed answer as an unknown outcome. They do not
+  defend against an answer that something between the browser and Studio rewrote in
+  transit, such as a proxy that edits JSON bodies: such an answer can mislead a page.
+  Export, test runs and every other decision are checked again on the server. Put nothing
+  that rewrites response bodies between the browser and Studio.</p>
+<h2 id="verifying-what-you-installed">Verifying what you installed<a class="headerlink" href="#verifying-what-you-installed" title="Permanent link">&para;</a></h2>
+<p><a href="../verify/">Verifying what you installed</a> checks the image's signature and its SBOM, and
+the wheel's provenance on PyPI, with nothing but public services.</p>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability<a class="headerlink" href="#reporting-a-vulnerability" title="Permanent link">&para;</a></h2>
+<p><strong>Please do not open a public issue for a security vulnerability.</strong> Report it privately
+through GitHub's private vulnerability reporting, on the project's public repository:
+<a href="https://github.com/kneo-agent/kneo-agent.github.io/security/advisories/new">https://github.com/kneo-agent/kneo-agent.github.io/security/advisories/new</a>. Any GitHub
+account can file a report, and only the maintainers see it.</p>
+<p>Please include the affected version (<code>pip show kneo-studio</code>, or the image tag), how Studio
+runs (on a laptop or as a shared server, behind a reverse proxy or not), a description,
+where possible a minimal reproduction, and the impact you foresee. We aim to acknowledge a
+report within 3 business days and to agree a disclosure timeline with you.</p>
+<h2 id="feedback">Feedback<a class="headerlink" href="#feedback" title="Permanent link">&para;</a></h2>
+<p>Questions, bug reports and suggestions that are not security issues go to the public
+issue tracker: <a href="https://github.com/kneo-agent/kneo-agent.github.io/issues">https://github.com/kneo-agent/kneo-agent.github.io/issues</a>. Start the
+title with <code>[kneo-studio]</code> and include the version you run.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.expand", "content.code.copy", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

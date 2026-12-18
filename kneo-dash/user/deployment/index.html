@@ -1809,7 +1809,7 @@ volume for steady growth and monitor it:</p>
 <ul>
 <li><strong><code>kneo_dash_store_state_bytes</code></strong> (on the <a href="../environment/#observability"><code>/metrics</code></a> surface)
   reports the <strong>complete SQLite footprint</strong> — the main DB <strong>plus its <code>-wal</code>/<code>-shm</code> sidecars</strong>.
-  Alert on <strong>sustained growth</strong>, not an absolute number. <em>(The series is </em><em>absent</em><em> on Postgres
+  Alert on <strong>sustained growth</strong>, not an absolute number. <em>(The series is <strong>absent</strong> on Postgres
   — size the database with your normal PG tooling there.)</em></li>
 <li><strong><code>kneo_dash_store_rows{table="audit_log"|"launches"}</code></strong> and <strong><code>kneo_dash_sessions_active</code></strong>
   (0.8.0) report the row counts behind that footprint — watch these to decide <em>when</em> to prune.</li>
