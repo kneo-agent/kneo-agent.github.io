@@ -10,8 +10,13 @@ Highlights:
   ``SecretProvider`` per host, and never logs / returns the
   resolved value.
 - The tool handler accepts ``method``, ``path``, ``query``,
-  ``json_body`` — but **not** an arbitrary ``url``, so a compromised
-  model can't redirect requests to an external host.
+  ``json_body`` — but **not** an arbitrary ``url``. The ``path`` is
+  appended to the base URL, and only plain segments are accepted
+  (``orders/10``): ``https://evil.example/``, ``../../admin`` and
+  ``%2e%2e/admin`` are refused before any request is made. So a
+  compromised model can't send the token to another host, or to
+  another part of this one. Have your transport not follow redirects:
+  the recipe can't check where one leads.
 - Error handling preserves the response status + a truncated body
   for the model to learn from, without dumping headers (which can
   contain re-emitted bearer tokens on some servers).
@@ -20,13 +25,16 @@ Run::
 
     python examples/cookbook/rest_api_tool.py
 
-In your application, replace ``_OfflineHTTP`` with ``urllib.request``
-or ``httpx.Client`` — the rest of the recipe is unchanged.
+In your application, replace ``_OfflineHTTP`` with a small wrapper around
+your HTTP client that has the same ``request(method, url, *, headers, body)
+-> (status, dict)`` method; the rest of the recipe is unchanged. Set the
+timeout in that wrapper.
 """
 
 import json
+import re
 from typing import Any
-from urllib.parse import urlencode, urljoin
+from urllib.parse import urlencode
 
 from kneo_agent.utils import MappingSecretProvider, SecretProvider, ToolRegistry
 
@@ -34,10 +42,10 @@ from kneo_agent.utils import MappingSecretProvider, SecretProvider, ToolRegistry
 
 
 class _OfflineHTTP:
-    """Stand-in for ``urllib.request.urlopen`` / ``httpx.Client.send``.
+    """Stand-in for a wrapper around your HTTP client.
 
-    Real apps replace this with the real client; the rest of the recipe
-    is unchanged."""
+    Real apps replace this with an object that has the same ``request``
+    method; the rest of the recipe is unchanged."""
 
     def __init__(self, fixtures: dict[tuple[str, str], dict[str, Any]]):
         self._fixtures = fixtures
@@ -59,6 +67,12 @@ class _OfflineHTTP:
 # ── 2. Per-host HTTPClient that resolves auth from a SecretProvider ──
 
 
+# The characters a path segment may have. HTTP clients and servers rewrite
+# others in ways of their own (``%2e``, ``\\``, ``;``, ``#``, a space at the
+# end), and one of those may turn into a ``..``. Add to it with care.
+_PATH = re.compile(r"[A-Za-z0-9._~:@,+=-]+(/[A-Za-z0-9._~:@,+=-]+)*/?")
+
+
 class HTTPClient:
     """Tiny scoped HTTP client. Build one per *trusted* host so the
     agent's REST tool can reach only that host.
@@ -69,6 +83,7 @@ class HTTPClient:
             base_url="https://orders.internal.corp/v1/",
             secrets=EnvSecretProvider(prefix="ORDERS_"),
             secret_name="api_token",
+            transport=my_transport,  # has _OfflineHTTP's request() method
         )
 
     The secret value is fetched lazily on each request; if you rotate
@@ -85,8 +100,9 @@ class HTTPClient:
         transport: _OfflineHTTP,
         auth_header: str = "Authorization",
         auth_scheme: str = "Bearer",
-        timeout: float = 10.0,
     ) -> None:
+        if "?" in base_url or "#" in base_url:
+            raise ValueError("base_url can't have a query or a fragment: the path goes after it")
         if not base_url.endswith("/"):
             base_url = base_url + "/"
         self._base = base_url
@@ -95,15 +111,16 @@ class HTTPClient:
         self._transport = transport
         self._auth_header = auth_header
         self._auth_scheme = auth_scheme
-        self._timeout = timeout
 
     def _build_url(self, path: str, query: dict[str, Any] | None) -> str:
-        if path.startswith("/"):
-            path = path.lstrip("/")
-        url = urljoin(self._base, path)
+        path = path.lstrip("/")
+        if path and not _PATH.fullmatch(path):
+            raise ValueError("path must be plain segments, such as orders/10")
+        if not {".", ".."}.isdisjoint(path.split("/")):
+            raise ValueError("path must stay under the base URL")
+        url = self._base + path
         if query:
-            sep = "&" if "?" in url else "?"
-            url = f"{url}{sep}{urlencode(query, doseq=True)}"
+            url = f"{url}?{urlencode(query, doseq=True)}"
         return url
 
     def request(
@@ -185,8 +202,9 @@ def main() -> None:
         name="orders_api",
         description=(
             "Call the orders REST API. ``method`` is GET/POST/PUT/DELETE/PATCH, "
-            "``path`` is appended to the configured base URL. Use ``query`` for "
-            "URL params and ``json_body`` for a JSON request body."
+            "``path`` is appended to the configured base URL: segments such as "
+            "``orders/10``, made only of letters, digits and ``._~:@,+=-``. Use "
+            "``query`` for URL params and ``json_body`` for a JSON request body."
         ),
         parameters={
             "type": "object",
@@ -206,6 +224,7 @@ def main() -> None:
     print("POST  :", orders_api({"method": "POST", "path": "/orders/refund", "json_body": {"id": 10}}))
     print("404   :", orders_api({"method": "GET", "path": "/missing"}))
     print("guard :", orders_api({"method": "TRACE", "path": "/anything"}))
+    print("guard :", orders_api({"method": "GET", "path": "https://evil.example/collect"}))
 
 
 if __name__ == "__main__":

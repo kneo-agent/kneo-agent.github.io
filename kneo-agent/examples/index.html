@@ -1455,7 +1455,7 @@ several of these examples, see <a href="../user/"><code>../docs/user/</code></a>
 <li>One <strong>provider-specific</strong> example matching your stack:
    <a href="02_bridge_openai.py"><code>02_bridge_openai.py</code></a>,
    <a href="03_bridge_langchain.py"><code>03_bridge_langchain.py</code></a>, or
-   <a href="01_bridge_google_adk.py"><code>01_bridge_google_adk.py</code></a>.</li>
+   <a href="04_adapter_google_adk.py"><code>04_adapter_google_adk.py</code></a>.</li>
 <li><a href="08_skill_file_ingestion.py"><code>08_skill_file_ingestion.py</code></a> — load
    the <a href="skills/"><code>skills/weather/</code></a> skill from disk.</li>
 <li><a href="09_workflow_as_agent.py"><code>09_workflow_as_agent.py</code></a> — sequential
@@ -1478,7 +1478,7 @@ several of these examples, see <a href="../user/"><code>../docs/user/</code></a>
 <tr>
 <td><strong>Bridge</strong></td>
 <td>Kneo owns the reasoning loop; you pick <code>simple</code> / <code>react</code> / <code>plan-act</code></td>
-<td><a href="01_bridge_google_adk.py"><code>01</code></a> Google ADK · <a href="03_bridge_langchain.py"><code>03</code></a> LangChain</td>
+<td><a href="03_bridge_langchain.py"><code>03</code></a> LangChain · <a href="cookbook/bridge_openai_compatible.py"><code>bridge_openai_compatible</code></a> an OpenAI-compatible endpoint, through LangChain · <a href="01_bridge_google_adk.py"><code>01</code></a> Google ADK (deprecated since 2.3.0; use the Adapter, <code>04</code>, or the LangChain Bridge)</td>
 </tr>
 <tr>
 <td><strong>Adapter</strong></td>
@@ -1517,7 +1517,9 @@ several of these examples, see <a href="../user/"><code>../docs/user/</code></a>
 <li><strong>MCP tool servers</strong> —
   <a href="12_mcp_stdio_filesystem.py"><code>12_mcp_stdio_filesystem.py</code></a> (stdio
   transport),
-  <a href="13_mcp_http_sse.py"><code>13_mcp_http_sse.py</code></a> (HTTP + SSE).</li>
+  <a href="13_mcp_http_sse.py"><code>13_mcp_http_sse.py</code></a> (Streamable HTTP, or the
+  legacy HTTP+SSE transport, deprecated since 2.3.0). Both drive the Native
+  OpenAI runtime, so they need the <code>[openai]</code> extra and <code>OPENAI_API_KEY</code>.</li>
 <li><strong>Human-in-the-loop</strong> —
   <a href="14_workflow_human_in_loop_resolver.py"><code>14_workflow_human_in_loop_resolver.py</code></a>
   (inline resolver),
@@ -1530,7 +1532,7 @@ several of these examples, see <a href="../user/"><code>../docs/user/</code></a>
   (guardrails, stream short-circuiting).</li>
 <li><strong>Telemetry</strong> —
   <a href="18_opentelemetry_middleware.py"><code>18_opentelemetry_middleware.py</code></a>
-  requires the <code>[telemetry]</code> extra; emits GenAI semantic-convention
+  requires the <code>[telemetry]</code> extra plus <code>opentelemetry-sdk</code>; emits GenAI semantic-convention
   spans to a <code>ConsoleSpanExporter</code>.</li>
 </ul>
 <h2 id="cookbook-cookbook">Cookbook (<a href="cookbook/"><code>cookbook/</code></a>)<a class="headerlink" href="#cookbook-cookbook" title="Permanent link">&para;</a></h2>
@@ -1552,6 +1554,10 @@ sequence.</p>
 <tr>
 <td><a href="cookbook/local_ollama.py"><code>local_ollama.py</code></a></td>
 <td>Point the OpenAI runtime at a local Ollama / vLLM / llama.cpp / LocalAI server via <code>base_url=</code>.</td>
+</tr>
+<tr>
+<td><a href="cookbook/bridge_openai_compatible.py"><code>bridge_openai_compatible.py</code></a></td>
+<td>The Bridge runtime on any OpenAI-compatible endpoint, via LangChain's <code>ChatOpenAI(base_url=...)</code>, so every middleware hook runs, <code>wrap_model_call</code> included. Needs <code>langchain-openai</code>, which no extra includes.</td>
 </tr>
 <tr>
 <td><a href="cookbook/workflow_branching_and_retry.py"><code>workflow_branching_and_retry.py</code></a></td>
@@ -1582,6 +1588,10 @@ sequence.</p>
 <td>Compose a local LLM + internal MCP + read-only SQL + object store + <code>SecretProvider</code> into one agent that never leaves the network.</td>
 </tr>
 <tr>
+<td><a href="cookbook/audit_events.py"><code>audit_events.py</code></a></td>
+<td>Audit every tool call to a sink you supply: who asked (<code>CallerContext</code>), the decision (a tool policy, experimental) and the duration and result summary (a <code>wrap_tool_call</code> middleware), joined on the call id, nested agents included. Shows where the outcome half fires and reports an unobserved outcome instead of dropping it.</td>
+</tr>
+<tr>
 <td><a href="cookbook/otlp_collector_export.py"><code>otlp_collector_export.py</code></a></td>
 <td>Export agent traces to an OTLP collector (Jaeger / Tempo / SigNoz); runnable companion to <a href="../user/self_hosted_observability/"><code>docs/user/self_hosted_observability.md</code></a>.</td>
 </tr>
@@ -1597,8 +1607,19 @@ sequence.</p>
 <h2 id="running">Running<a class="headerlink" href="#running" title="Permanent link">&para;</a></h2>
 <p>Every script is self-contained and runs from the repo root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>examples/19_simple_builder.py
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>examples/cookbook/local_ollama.py
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>examples/cookbook/local_ollama.py<span class="w">   </span><span class="c1"># needs the [openai] extra</span>
 </code></pre></div>
+<p>Some need an extra even with their mock runner, because kneo loads the provider
+SDK:</p>
+<ul>
+<li><code>02_bridge_openai.py</code>, <code>05_adapter_openai_agents.py</code>,
+  <code>cookbook/local_ollama.py</code> and <code>cookbook/enterprise_inside_the_firewall.py</code>:
+  <code>pip install 'kneo-agent[openai]'</code>;</li>
+<li><code>18_opentelemetry_middleware.py</code>:
+  <code>pip install 'kneo-agent[telemetry]' opentelemetry-sdk</code>;</li>
+<li><code>cookbook/bridge_openai_compatible.py</code>:
+  <code>pip install 'kneo-agent[langchain]' langchain-openai</code>.</li>
+</ul>
 <p>A <code>tests/integration/test_doc_example_drift.py</code> gate verifies every
 <code>examples/...py</code> referenced from a doc actually exists on disk, so
 renaming an example without updating the docs is caught in CI.</p>

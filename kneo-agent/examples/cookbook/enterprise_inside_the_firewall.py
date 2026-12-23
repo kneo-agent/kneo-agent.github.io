@@ -8,8 +8,8 @@ pieces an on-prem deployment usually already has:
   llama.cpp / LocalAI) via ``NativeRuntimeFactory.for_openai(base_url=...)``.
   No tokens leave the building.
 - **Internal MCP server** — an ``MCPServerConfig`` pointed at a tool
-  server running on the LAN (stdio subprocess here; swap to ``http`` /
-  ``sse`` for a networked one).
+  server running on the LAN (stdio subprocess here; swap to ``http`` for a
+  networked one; the legacy ``sse`` transport is deprecated since 2.3.0).
 - **Read-only SQL** — a parameter-bound query tool over an internal
   database (SQLite stdlib so this runs offline; the docstring shows the
   psycopg2 / pymysql swap).
@@ -29,7 +29,7 @@ Like ``local_ollama.py``, this uses an offline stand-in runner so it
 executes in CI without a live model. Point ``base_url`` at your server
 and drop the ``runner=`` argument to run for real.
 
-Run::
+Run (needs the ``[openai]`` extra: ``pip install 'kneo-agent[openai]'``)::
 
     python examples/cookbook/enterprise_inside_the_firewall.py
 """
@@ -60,6 +60,7 @@ def _make_secret_provider() -> SecretProvider:
     secrets_dir = Path(tempfile.mkdtemp(prefix="kneo-secrets-"))
     (secrets_dir / "db_dsn").write_text("file:internal.db?mode=ro", encoding="utf-8")
     (secrets_dir / "object_store_key").write_text("REDACTED-ACCESS-KEY", encoding="utf-8")
+    (secrets_dir / "llm_api_key").write_text("REDACTED-LLM-KEY", encoding="utf-8")
     return FileSecretProvider(secrets_dir)
 
 
@@ -96,11 +97,12 @@ def _make_sql_tool(db_path: Path) -> Any:
         # Read-only connection: a compromised query still can't write.
         conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         try:
-            cur = conn.execute(f"SELECT * FROM ({sql}) LIMIT 50")
+            cur = conn.execute(sql)
             cols = [d[0] for d in cur.description]
-            rows = [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
+            # Capped here: SQL could comment out a LIMIT added around it.
+            rows = [dict(zip(cols, r, strict=True)) for r in cur.fetchmany(50)]
         except sqlite3.Error as exc:
-            return f'{{"error": "{exc}"}}'
+            return json.dumps({"error": str(exc)})
         finally:
             conn.close()
         return json.dumps(rows)
@@ -119,7 +121,7 @@ def _make_object_store_tool(secrets: SecretProvider) -> Any:
         key = str(args.get("key", ""))
         if key not in _bucket:
             return '{"error": "not found"}'
-        return f'{{"key": "{key}", "body": "{_bucket[key]}"}}'
+        return json.dumps({"key": key, "body": _bucket[key]})
 
     return handler
 
@@ -132,7 +134,7 @@ class _OfflineRunner:
 
     async def run(self, starting_agent: Any, input: Any, max_turns: int = 10) -> Any:
         return SimpleNamespace(
-            final_output="3 tickets are open; owners: alice, bob.",
+            final_output="2 tickets are open; owners: alice, bob.",
             new_items=[],
             raw_responses=[object()],
         )
@@ -181,7 +183,7 @@ def main() -> None:
     # on-prem OpenAI-compatible server; the offline runner stands in for CI.
     runtime = NativeRuntimeFactory.for_openai(
         base_url="http://llm.internal.corp:11434/v1",
-        api_key=secrets.get("object_store_key"),  # any non-empty value for most local servers
+        api_key=secrets.get("llm_api_key"),  # any non-empty value for most local servers
         model="llama3.1",
         runner=_OfflineRunner(),
     )

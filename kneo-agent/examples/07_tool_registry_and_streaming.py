@@ -54,18 +54,28 @@ async def get_time(args: dict) -> str:
 
 print(f"Registry has {len(registry)} tools: {registry.names}\n")
 
-# ── Mock streaming model ──────────────────────────────────────
+# ── Mock model ────────────────────────────────────────────────
 
-class MockStreamingModel:
+def _kind(message) -> str | None:
+    # LangChain message objects, or plain dicts when langchain isn't installed.
+    return message.get("type") if isinstance(message, dict) else getattr(message, "type", None)
+
+
+class MockToolCallingModel:
+    """Asks for get_weather once per user turn, then answers from its result."""
+
     async def ainvoke(self, messages, **kwargs):
-        class _R:
-            content = "The weather is great! (mock)"
-            tool_calls: list = []
-        return _R()
+        if messages and _kind(messages[-1]) == "tool":
+            reply = {"content": "Tokyo is 22 C and sunny. (mock)", "tool_calls": []}
+        else:
+            reply = {"content": "", "tool_calls": [
+                {"id": "call-1", "name": "get_weather", "args": {"city": "Tokyo"}}]}
+        return type("R", (), reply)()
 
     async def astream(self, messages):
-        words = ["Kneo ", "Agent ", "streaming ", "response ", "— ", "done!"]
-        for w in words:
+        # Used only when no tools are configured: a Bridge stream then
+        # forwards the model's raw tokens.
+        for w in ["Kneo ", "Agent ", "streaming ", "tokens."]:
             yield type("C", (), {"content": w})()
 
 
@@ -78,7 +88,7 @@ async def main() -> None:
     )
 
     runtime = BridgeAgentFactory.for_langchain(
-        MockStreamingModel(),
+        MockToolCallingModel(),
         strategy="react",
     )
 
@@ -101,6 +111,10 @@ async def main() -> None:
     print(f"       {result.iterations} iteration(s), {result.duration_ms:.1f} ms\n")
 
     # ── Streaming run ─────────────────────────────────────────
+    # With tools configured, a Bridge ReAct / Plan-Act stream runs the same
+    # loop as run() (2.3.0): a tool_call chunk per call, a tool_result per
+    # result, then the final answer as one text chunk, then done. Without
+    # tools it streams the model's tokens instead.
     agent.clear_history()
     print("[stream] ", end="", flush=True)
     async for chunk in await agent.stream("Tell me something."):
@@ -110,7 +124,7 @@ async def main() -> None:
             case "tool_call":
                 print(f"\n  → calling {chunk.tool_call.name}", end="")
             case "tool_result":
-                print(f"\n  ← {chunk.tool_result.name}: {chunk.tool_result.result[:40]}", end="")
+                print(f"\n  ← {chunk.tool_result.name}: {chunk.tool_result.result[:40]}\n  ", end="")
             case "done":
                 print()
 

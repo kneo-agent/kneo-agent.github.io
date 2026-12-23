@@ -101,7 +101,7 @@ _MAX_GET_BYTES = 256 * 1024
 def make_object_store_tools(s3: Any, bucket: str):
     def list_handler(args: dict[str, Any]) -> str:
         prefix = args.get("prefix", "")
-        max_keys = min(int(args.get("max_keys", 100)), 1000)
+        max_keys = max(1, min(int(args.get("max_keys", 100)), 1000))
         page = s3.list_objects_v2(Bucket=bucket, Prefix=prefix, MaxKeys=max_keys)
         return json.dumps({
             "objects": [{"key": o["Key"], "size": o["Size"]} for o in page.get("Contents", [])],
@@ -112,8 +112,8 @@ def make_object_store_tools(s3: Any, bucket: str):
         key = args["key"]
         try:
             response = s3.get_object(Bucket=bucket, Key=key)
-        except KeyError as exc:
-            return json.dumps({"error": str(exc)})
+        except Exception as exc:  # boto3 raises botocore's ClientError
+            return json.dumps({"error": type(exc).__name__})
         body = response["Body"].read()
         if len(body) > _MAX_GET_BYTES:
             return json.dumps({

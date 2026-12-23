@@ -6,8 +6,15 @@ packages them for normal agent execution.
 
 Set one of these before running:
 
-- ``MCP_HTTP_URL`` for direct JSON-RPC over HTTP
-- ``MCP_SSE_URL`` and optionally ``MCP_MESSAGE_URL`` for SSE + message endpoint
+- ``MCP_HTTP_URL`` for MCP's Streamable HTTP transport (the official SDKs
+  serve it at ``/mcp``)
+- ``MCP_SSE_URL`` and optionally ``MCP_MESSAGE_URL`` for the legacy HTTP+SSE
+  transport. ``MCPServerConfig.sse()`` is deprecated since 2.3.0 and will be
+  removed in 3.0, so this path prints a ``DeprecationWarning``. Prefer
+  ``MCP_HTTP_URL``.
+
+The agent runs on the Native OpenAI runtime, so it also needs the
+``[openai]`` extra and ``OPENAI_API_KEY``.
 
 Run::
 
@@ -38,6 +45,7 @@ def _server_config() -> MCPServerConfig:
     if http_url:
         return MCPServerConfig.http(name="remote-http", url=http_url)
     if sse_url:
+        # Deprecated since 2.3.0, removed in 3.0: warns DeprecationWarning.
         return MCPServerConfig.sse(
             name="remote-sse",
             sse_url=sse_url,

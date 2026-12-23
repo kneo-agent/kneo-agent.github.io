@@ -4,6 +4,10 @@ Example 04 — Adapter pattern with Google ADK
 Wraps an existing ADK runner that already manages its own agentic loop.
 The Adapter translates its event-stream interface to AgentRuntime.
 
+Running it prints a ``ConfigurationWarning``: this stand-in runner has no
+``session_service``, so ``clear_history()`` can't reset the ADK session. A real
+ADK runner has one.
+
 Run::
 
     python examples/04_adapter_google_adk.py

@@ -711,6 +711,50 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-counts-as-a-bug-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What counts as a bug fix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-future-defaults-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The future-defaults switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warnings-and-how-to-filter-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warnings and how to filter them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#copying-a-runconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copying a RunConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#whats-not-covered" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1484,6 +1528,50 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-counts-as-a-bug-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What counts as a bug fix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-future-defaults-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The future-defaults switch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warnings-and-how-to-filter-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warnings and how to filter them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#copying-a-runconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copying a RunConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#whats-not-covered" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1544,6 +1632,19 @@ communicated.</p>
 <code>tests/unit/test_public_api_snapshot.py</code>.
 A change to that snapshot must land in the same PR as the matching
 <code>CHANGELOG.md</code> entry and the API-reference update.</p>
+<p>Their <strong>signatures</strong> are pinned too, as of 2.3.0, by
+<code>tests/unit/test_public_api_signatures.py</code>:</p>
+<ul>
+<li>each public function's parameters, the parameters of each public class's
+  constructor and methods, and their defaults and annotations. A change
+  fails until the snapshot (<code>tests/unit/api_signatures.json</code>) is regenerated
+  in that same PR;</li>
+<li>a second gate compares the surface with the one extracted from the last
+  minor's tag (<code>tests/unit/api_signatures_v2.2.0.json</code>). It fails on anything
+  the rules below forbid within a minor line: a dropped parameter, a new
+  required one, a reordered positional one, a changed default, or an
+  annotation change not reviewed as a widening.</li>
+</ul>
 <p>Anything else — modules, classes, functions whose name begins with
 <code>_</code>, attributes only reachable via implementation paths — is
 <strong>internal</strong>. It can change without notice between any two releases,
@@ -1551,7 +1652,8 @@ including patch releases. Don't import it.</p>
 <h2 id="stability-tiers">Stability tiers<a class="headerlink" href="#stability-tiers" title="Permanent link">&para;</a></h2>
 <h3 id="stable-default">Stable (default)<a class="headerlink" href="#stable-default" title="Permanent link">&para;</a></h3>
 <p>Public names ship under SemVer. You can pin to a minor version range
-(<code>kneo-agent ~= 1.2</code>) and trust that:</p>
+(<code>kneo-agent ~= 2.3.0</code>, which accepts any 2.3.x; <code>~= 2.3</code> accepts any 2.x from
+2.3 on) and trust that:</p>
 <ul>
 <li>No public name in <code>__all__</code> is removed within a minor line.</li>
 <li>No public function or method drops a parameter, narrows a type, or
@@ -1561,6 +1663,37 @@ including patch releases. Don't import it.</p>
 <li>Breaking changes — removing names, renaming parameters, narrowing
   return types — only ship in <strong>major</strong> releases (<code>1.x</code> → <code>2.0</code>).</li>
 </ul>
+<p>Names added in 2.3.0 are stable unless marked otherwise below:
+<code>CallerContext</code> (with the <code>context=</code> keyword and the middleware contexts'
+<code>.caller</code>), <code>KneoAgentWarning</code>, <code>ConfigurationWarning</code>,
+<code>MiddlewareHookWarning</code>, <code>ProviderResponseWarning</code> and <code>MCPProtocolWarning</code>,
+<code>MCPClientSession.protocol_version</code> and <code>.server_info</code>,
+<code>MCPServerConfig.future_defaults</code> (with <code>future_defaults=</code> on <code>stdio()</code> /
+<code>http()</code> / <code>sse()</code>), and
+<code>RunConfig.stop_after_tool</code> with its <code>RunResult.metadata["stopped_by_tool"]</code>,
+<code>RunConfig.future_defaults</code> with <code>AgentBuilder.with_future_defaults()</code>,
+<code>MCPServerConfig.inherit_env</code>, <code>SyncAgent.close()</code>,
+<code>provider_tracing=</code> on the three <code>for_openai()</code> factories,
+and the opt-ins <code>RunConfig.structured_input</code> and
+<code>RunConfig.tool_middleware_on_native</code> (with
+<code>AgentBuilder.with_tool_middleware_on_native()</code>), whose defaults are intended to
+flip in 3.0.
+<code>RunConfig.forward_extra</code> is a compatibility opt-out: it keeps 2.2's behaviour
+(<code>extra</code> not reaching the provider on Native OpenAI and Bridge LangChain) and
+is deprecated in 3.0.
+<code>RunConfig.workflow_result_metadata_passthrough</code> is a compatibility opt-out
+too: <code>False</code> keeps 2.2's workflow results, which carried neither the
+participants' <code>metadata["usage"]</code> nor <code>metadata["stopped_by_max_iterations"]</code>.
+It is deprecated in 3.0.
+<code>RunConfig.hitl_pause_as_tool_error</code> is the third: <code>True</code> keeps 2.2's
+feed-back of a human-in-the-loop pause raised inside a tool to the model, as a
+tool error, instead of letting it propagate. It is deprecated in 3.0.</p>
+<p><code>StreamChunk.metadata</code> (2.3.0) is stable. It is set on the <code>done</code> chunk, and
+its keys are reserved: <code>usage</code>, <code>stopped_by_max_iterations</code>, <code>stopped_by_tool</code>
+and <code>stopped_by_policy</code>, each with the meaning it has in <code>RunResult.metadata</code>.
+A minor release may add a reserved key; it never changes one's meaning, except
+that <code>stopped_by_policy</code> is still experimental (see below). A key
+a runtime doesn't know is left out, never set to a placeholder.</p>
 <h3 id="experimental">Experimental<a class="headerlink" href="#experimental" title="Permanent link">&para;</a></h3>
 <p>Some new APIs ship marked <strong>experimental</strong> so we can iterate without
 charging the deprecation tax. Experimental names:</p>
@@ -1576,6 +1709,10 @@ charging the deprecation tax. Experimental names:</p>
 </ul>
 <p>If you depend on an experimental API in production, pin to an exact
 version (<code>kneo-agent == 1.2.3</code>).</p>
+<p>Experimental names, as of 2.3.0: the tool policy surface,
+<code>ToolPolicy</code>, <code>ToolDecision</code>, <code>AgentBuilder.with_tool_policy()</code> and the
+<code>RunResult.metadata["stopped_by_policy"]</code> key. They are reshaped as one
+unit if they change, and graduation is reviewed at the next minor.</p>
 <h3 id="deprecated">Deprecated<a class="headerlink" href="#deprecated" title="Permanent link">&para;</a></h3>
 <p>When we need to remove a stable name, it goes through a deprecation
 window:</p>
@@ -1596,6 +1733,260 @@ window:</p>
 <code>tests/unit/</code> cover deprecated names with two
 assertions: (a) calling the name emits <code>DeprecationWarning</code>, and
 (b) the documented behavior still works.</p>
+<p>Deprecated names:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Since</th>
+<th>Removal</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MCPServerConfig.sse()</code> and <code>MCPServerConfig.http(sse_url=...)</code> (MCP's legacy HTTP+SSE transport, also when built directly or with <code>dataclasses.replace</code>)</td>
+<td>2.3.0</td>
+<td>3.0</td>
+<td><code>MCPServerConfig.http(url=...)</code> at the server's Streamable HTTP endpoint</td>
+</tr>
+<tr>
+<td><code>BridgeAgentFactory.for_google_adk()</code> and <code>GoogleADKImpl</code> (the Bridge Google ADK path, also when <code>GoogleADKImpl</code> is built directly or subclassed)</td>
+<td>2.3.0</td>
+<td>3.0</td>
+<td><code>AdapterAgentFactory.for_google_adk(...)</code> with an ADK <code>Runner</code>; for a Kneo loop strategy, <code>BridgeAgentFactory.for_langchain()</code> on an OpenAI-compatible endpoint, as <a href="../../examples/cookbook/bridge_openai_compatible.py"><code>examples/cookbook/bridge_openai_compatible.py</code></a> shows</td>
+</tr>
+</tbody>
+</table>
+<p>Their two assertions are in
+<code>tests/unit/test_mcp_legacy_sse_deprecation.py</code>
+and <code>tests/unit/test_bridge_adk_deprecation.py</code>.</p>
+<h2 id="what-counts-as-a-bug-fix">What counts as a bug fix<a class="headerlink" href="#what-counts-as-a-bug-fix" title="Permanent link">&para;</a></h2>
+<p>A <strong>bug fix</strong> makes the SDK do what its documentation already promises.
+It can ship in a patch or a minor release even though you can observe
+the change. It counts as a bug fix when either of these holds:</p>
+<ol>
+<li><strong>A documented promise.</strong> The promise is stated in the user guides
+   (<code>docs/user/</code>), the <code>README.md</code>, the API reference, a public docstring,
+   or a <code>CHANGELOG.md</code> entry of a shipped release. The text must state the
+   behaviour the fix restores. A general capability statement ("works with
+   all patterns"), an inference, or the absence of a caveat is not a
+   promise. Design documents (<code>docs/dev/</code>) and conventions that no kneo
+   text states don't count either.</li>
+<li><strong>A crash or a hang.</strong> The fix makes a documented call stop crashing or
+   hanging. Nobody can depend on a crash.</li>
+</ol>
+<p>The release notes list every bug fix that changes observable behaviour
+under <strong>Behaviour corrections</strong>, naming the old behaviour.</p>
+<p><strong>When a fix needs an opt-out.</strong> A bug fix carries a compatibility
+opt-out when it changes the <em>type</em> of exception a call raises, makes a
+call that used to return start raising, or removes an outbound side
+effect you may consume. The opt-out restores the old behaviour, stays
+until the next major release, and is then deprecated under
+<a href="#deprecated">Deprecated</a>. Because an opt-out is a new parameter, a fix
+that needs one ships only in a minor release. A call that used to raise
+and now returns is a widening, like an additive type widening, and needs
+no opt-out. A permanent option that a fix's feature needs, such as
+turning a provider SDK's own tracing back on, is ordinary API. It is not
+an opt-out and is never deprecated.</p>
+<p><strong>Behaviour changes.</strong> A change to behaviour that no qualifying text
+promises is a <strong>behaviour change</strong>. It ships as an opt-in in a minor
+release and becomes the default only in a major release. Opt-ins that
+are meant to become the defaults of the next major are grouped behind
+one switch, so you can adopt them early, and the CHANGELOG lists what
+the switch covers. As of 2.3.0 that switch is
+<code>AgentBuilder.with_future_defaults()</code> / <code>RunConfig.future_defaults</code>. A
+per-run value beats the agent's setting, and an outer agent's explicit
+setting reaches the agents nested inside it. <a href="#the-future-defaults-switch">The future-defaults
+switch</a> below lists what it turns on, as
+does the API reference's <em>Future defaults</em> section.</p>
+<p><strong>New warnings.</strong> A new warning on an existing code path is an additive
+change. It ships only in a minor release, never in a patch. Each new
+warning uses its own <code>Warning</code> subclass, so a caller who turns warnings
+into errors can filter it precisely. Deprecation warnings follow
+<a href="#deprecated">Deprecated</a>. <a href="#warnings-and-how-to-filter-them">Warnings and how to filter
+them</a> lists the classes.</p>
+<p><strong>Rule of thumb.</strong> A behaviour change to a default is a break, unless it
+restores a promise that qualifies under this section.</p>
+<h2 id="the-future-defaults-switch">The future-defaults switch<a class="headerlink" href="#the-future-defaults-switch" title="Permanent link">&para;</a></h2>
+<p>Some 2.3.0 fixes change behaviour you can observe without a documented
+promise behind them. Under <a href="#what-counts-as-a-bug-fix">Behaviour changes</a> they
+ship <strong>off by default</strong> and become the defaults in 3.0. One switch turns them
+all on now.</p>
+<p><strong>How to turn it on:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentBuilder</span><span class="p">,</span> <span class="n">MCPServerConfig</span><span class="p">,</span> <span class="n">RunConfig</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.patterns</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeRuntimeFactory</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">runtime</span> <span class="o">=</span> <span class="n">NativeRuntimeFactory</span><span class="o">.</span><span class="n">for_openai</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Every run of this agent (the same as with_defaults(future_defaults=True)):</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">AgentBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_future_defaults</span><span class="p">()</span><span class="o">.</span><span class="n">use_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># MCP discovery and connection, per server:</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"tools"</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s2">"https://example.test/mcp"</span><span class="p">,</span> <span class="n">future_defaults</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="c1"># One run only, on an agent that doesn't set the switch:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">plain</span> <span class="o">=</span> <span class="n">AgentBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">use_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">plain</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">run_config</span><span class="o">=</span><span class="n">RunConfig</span><span class="p">(</span><span class="n">future_defaults</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<ul>
+<li><strong>Precedence.</strong> A per-run <code>RunConfig(future_defaults=...)</code> beats the agent's
+  setting, which beats the default, <code>False</code>.</li>
+<li><strong>Nested agents.</strong> An outer agent's explicit setting reaches the agents
+  nested inside it (workflows, <code>as_agent</code>, <code>use_runtime(workflow)</code>) and
+  overrides their own. <code>as_tool()</code> is a boundary: an agent used as a tool reads
+  its own setting.</li>
+<li><strong>Three effects read a different setting.</strong> The MCP ones run before any agent
+  exists, so they read the server config's own <code>future_defaults</code> (on
+  <code>MCPServerConfig</code>, <code>stdio()</code>, <code>http()</code> or <code>sse()</code>); an agent's switch doesn't
+  reach them. The builder one is read at <code>build()</code>, from the builder's own
+  setting, so a per-run value doesn't change it.</li>
+</ul>
+<p><strong>What it turns on in 2.3.0:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>With the switch on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nested agents</td>
+<td>An agent nested as a workflow step or as a tool (<code>as_tool()</code> / <code>add_agent()</code>) runs its own <code>wrap_run</code> / <code>wrap_stream</code> middleware; an outer agent's run-level middleware still fires once.</td>
+</tr>
+<tr>
+<td>Tool schemas</td>
+<td>Native OpenAI and the OpenAI Adapter send a tool whose schema isn't strict-compatible as non-strict, so its optional parameters stay optional and free-form objects stay open.</td>
+</tr>
+<tr>
+<td>Iteration cap</td>
+<td>Native OpenAI and the OpenAI Adapter at <code>max_iterations</code> return a result with <code>metadata["stopped_by_max_iterations"]</code> (or raise <code>MaxIterationsReachedError</code> with <code>raise_on_max_iterations</code>) instead of letting the SDK's <code>MaxTurnsExceeded</code> through.</td>
+</tr>
+<tr>
+<td>Stream budgets</td>
+<td><code>TokenBudgetMiddleware</code> budgets <code>Agent.stream</code> from the <code>done</code> chunk's usage, raising before <code>done</code>; <code>RateLimitMiddleware(scope="run")</code> takes a token before a stream's first chunk.</td>
+</tr>
+<tr>
+<td>Rate-limit cancel</td>
+<td><code>RateLimitMiddleware</code> gives a caller cancelled while it waits its reservation back, so later callers aren't delayed by it.</td>
+</tr>
+<tr>
+<td>OpenAI Adapter settings</td>
+<td>The OpenAI Adapter passes <code>agent_definition["model_settings"]</code> to the <code>agents.Agent</code> it builds; a temperature set explicitly on the <code>RunConfig</code> overrides the one inside it.</td>
+</tr>
+<tr>
+<td>Unparsable tool calls</td>
+<td>Bridge LangChain feeds a tool call the provider couldn't parse back to the model as an error tool result, within <code>max_iterations</code>, instead of ending the run with an empty answer.</td>
+</tr>
+<tr>
+<td>Redaction and tracing</td>
+<td><code>RedactionMiddleware</code> also scrubs <code>RunResult.metadata</code>, the <code>done</code> chunk's metadata and a tool's exception text; <code>OpenTelemetryMiddleware(record_results=False)</code> records a failed tool call's exception type only; <code>Agent.stream</code> stores in history the text you received, after the stream middleware.</td>
+</tr>
+<tr>
+<td>Early stream close</td>
+<td>Closing or cancelling a Native OpenAI or OpenAI Adapter stream early cancels the SDK's run, so no further model or tool call starts; closing <code>Agent.stream</code> early closes the runtime's stream at once.</td>
+</tr>
+<tr>
+<td>Stream history</td>
+<td><code>Agent.stream</code> commits the turn to history once <code>done</code> has passed the whole stream-middleware chain, so a consumer that stops at <code>done</code> keeps it.</td>
+</tr>
+<tr>
+<td>MCP pagination</td>
+<td>MCP discovery reads every page of a server's <code>tools/list</code>, and raises <code>ConfigurationError</code> at 100 pages or on a repeated cursor rather than register part of the list. Set on the server config.</td>
+</tr>
+<tr>
+<td>MCP modern era</td>
+<td>stdio and Streamable HTTP MCP sessions ask <code>server/discover</code> at connect, and use the MCP <code>2026-07-28</code> modern era when the server offers it instead of the <code>initialize</code> handshake. Set on the server config.</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td><code>AgentBuilder.build()</code> gives each agent its own tools, skills, middlewares, defaults and tags, so agents built from one builder, and the builder, stop sharing them; <code>with_tool_registry</code> keeps the registry's definitions and handlers together whatever the call order. Read at <code>build()</code>.</td>
+</tr>
+<tr>
+<td>Stream tracing</td>
+<td><code>OpenTelemetryMiddleware.wrap_stream</code> makes its span current only while the next chunk is pulled, so a span you start between chunks is no longer parented under the stream span.</td>
+</tr>
+<tr>
+<td>Google ADK errors</td>
+<td>The Google ADK adapter (and the Native ADK runtime) raises <code>ProviderError</code> for an ADK event with an <code>error_code</code> (a safety or prompt block, <code>MAX_TOKENS</code> with no content, …) instead of warning <code>ProviderResponseWarning</code> and returning the result.</td>
+</tr>
+</tbody>
+</table>
+<p>Without the switch, each of these behaves as in 2.2. The guides describe each
+effect where it applies, and the CHANGELOG's 2.3.0 entry gives the detail.</p>
+<h2 id="warnings-and-how-to-filter-them">Warnings and how to filter them<a class="headerlink" href="#warnings-and-how-to-filter-them" title="Permanent link">&para;</a></h2>
+<p>Every warning class kneo defines derives from <code>KneoAgentWarning</code>, a
+<code>UserWarning</code>. All of them are importable from <code>kneo_agent</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Raised when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KneoAgentWarning</code></td>
+<td>The base class. Filter it to cover every class below at once.</td>
+</tr>
+<tr>
+<td><code>ConfigurationWarning</code></td>
+<td>A configuration runs, but not as written: a <code>system_prompt</code> / <code>tools</code> / <code>middlewares</code> key in a skill's <code>defaults:</code> or in <code>AgentConfig.default_run_config</code> that conflicts with the agent's own setter (the setter wins) or has the wrong type; <code>stop_after_tool</code> on an agent whose runtime is a workflow; an <code>agent_definition</code> key, or a <code>model_settings</code> key, the OpenAI Adapter ignores; a discovered skill that shadows another of the same name; a Google ADK runner whose <code>session_service</code> can't reseed the session; the Bridge <code>simple</code> executor run with tools; an unknown strategy on Native OpenAI.</td>
+</tr>
+<tr>
+<td><code>MiddlewareHookWarning</code></td>
+<td>A middleware's <code>wrap_model_call</code> / <code>wrap_tool_call</code> won't run on this run's runtime. See the <a href="../agent_middleware_guide/">middleware guide</a>. Also importable from <code>kneo_agent.middleware</code>.</td>
+</tr>
+<tr>
+<td><code>ProviderResponseWarning</code></td>
+<td>The Google ADK adapter got an ADK event with an <code>error_code</code> and returned the result anyway. The future-defaults switch raises <code>ProviderError</code> instead.</td>
+</tr>
+<tr>
+<td><code>MCPProtocolWarning</code></td>
+<td>An MCP server's <code>initialize</code> answer named no protocol version, or one the client doesn't support. See the <a href="../mcp_guide/">MCP guide</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>A deprecated name warns Python's own <code>DeprecationWarning</code> (see
+<a href="#deprecated">Deprecated</a>). Two warnings have no class of their own and are
+plain <code>UserWarning</code>s: the advisory from <code>BridgeAgentFactory.for_openai()</code>,
+which returns the Native OpenAI runtime, and the one for a
+<code>RedactionMiddleware</code> registered inner to <code>OpenTelemetryMiddleware</code>. Filter
+those by <code>message=</code>.</p>
+<p>Filter by class with the standard <code>warnings</code> module. Pick the line you need:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigurationWarning</span><span class="p">,</span> <span class="n">KneoAgentWarning</span><span class="p">,</span> <span class="n">MiddlewareHookWarning</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="n">MiddlewareHookWarning</span><span class="p">)</span>             <span class="c1"># raise this class</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">ConfigurationWarning</span><span class="p">)</span>  <span class="c1"># hide this class</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="n">KneoAgentWarning</span><span class="p">)</span>                  <span class="c1"># raise every kneo class</span>
+</code></pre></div>
+<p>A later filter is checked first, so when filters overlap the last one you add
+wins. In pytest, <code>-W error::kneo_agent.KneoAgentWarning</code> (or the same string in
+the <code>filterwarnings</code> setting) does the same for a test run. Python's own <code>-W</code>
+option can't name a kneo class, because it runs before <code>kneo_agent</code> can be
+imported; use <code>warnings</code> in code instead.</p>
+<h2 id="copying-a-runconfig">Copying a <code>RunConfig</code><a class="headerlink" href="#copying-a-runconfig" title="Permanent link">&para;</a></h2>
+<p>To copy a <code>RunConfig</code> with some fields changed, use
+<code>dataclasses.replace(cfg, ...)</code>. That is the supported way. The copy marks every
+scalar and boolean field (<code>max_iterations</code>, <code>temperature</code>, <code>tools</code> and the
+boolean switches) as set explicitly, so used as a per-run override it overrides
+each of those agent defaults, not only the fields you changed. <code>system_prompt</code>,
+<code>middlewares</code> and <code>extra</code> keep the usual override rules: a non-<code>None</code> prompt
+overrides, middlewares are appended, <code>extra</code> is merged. As of 2.3.0 it also sends
+the copy's <code>temperature</code>, the 0.7 default included, to the provider, and some
+models refuse one. For a partial override, build a fresh <code>RunConfig(...)</code> with
+only the fields you want.</p>
+<p>In a middleware, copying <code>context.run_config</code> this way is safe: a field counts as
+set only if it was set before, or if you changed it.</p>
+<p>Round-tripping through <code>RunConfig(**dataclasses.asdict(cfg))</code> is unsupported:
+it raises <code>TypeError</code>, because <code>asdict</code> includes <code>explicit_fields</code>, a field
+<code>__init__</code> doesn't take.</p>
 <h2 id="whats-not-covered">What's <em>not</em> covered<a class="headerlink" href="#whats-not-covered" title="Permanent link">&para;</a></h2>
 <p>Behavior outside SemVer guarantees, even if you can observe it:</p>
 <ul>
@@ -1605,7 +1996,12 @@ assertions: (a) calling the name emits <code>DeprecationWarning</code>, and
 <li><strong>Tool dispatch ordering</strong> beyond the documented "static-then-per-run"
   middleware chain.</li>
 <li><strong>Log message formats</strong> and <strong>logger names</strong>.</li>
+<li><strong>Exception message text</strong> and <strong><code>repr()</code> output</strong>.</li>
 <li><strong>Wire formats</strong> of provider SDKs we wrap (those are upstream).</li>
+<li><strong>Wire details of protocols kneo implements itself</strong>, such as MCP
+  request headers, payload fields and session management. A change there
+  is judged by its effect on you, under
+  <a href="#what-counts-as-a-bug-fix">What counts as a bug fix</a>.</li>
 <li><strong>Optional dependency floor versions</strong> — these can move within a
   minor line if upstream forces a security or compatibility fix.</li>
 <li><strong>Telemetry attribute values</strong> beyond the OpenTelemetry GenAI

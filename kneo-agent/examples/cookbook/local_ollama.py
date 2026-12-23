@@ -6,6 +6,11 @@ agent fully on-prem. The same pattern works for vLLM, llama.cpp's
 ``llama-server``, LocalAI, or any other server that speaks the
 OpenAI chat-completions API.
 
+This uses the OpenAI Agents SDK runtime, where the SDK makes the model calls,
+so a ``wrap_model_call`` middleware doesn't run. For every middleware hook on
+the same kind of server, see ``bridge_openai_compatible.py`` (the Bridge
+runtime through LangChain's ``ChatOpenAI``).
+
 The SDK does not start a local server for you — bring up Ollama (or
 your equivalent) yourself first::
 
@@ -51,18 +56,21 @@ If you'd rather not pass ``base_url=`` in code, the underlying
     export OPENAI_BASE_URL=http://localhost:11434/v1
     export OPENAI_API_KEY=kneo-local-llm   # any non-empty value for most local servers
 
+    import agents
+
+    agents.set_default_openai_api("chat_completions")
     runtime = NativeRuntimeFactory.for_openai(model="llama3.1")  # picks up the env vars
 
-This needs no kneo-agent code change — the SDK only sets ``base_url`` on the
-client when you pass it explicitly, so an unset ``base_url`` defers to the
-OpenAI client's own env-var resolution. (Passing ``base_url=`` to the factory
-takes precedence over the env var.)
+The ``set_default_openai_api`` line matters. With ``base_url=``, kneo calls the
+server's chat-completions API. Without it, the OpenAI Agents SDK picks the API,
+and its default is ``/v1/responses``, which not every compatible server has.
+(Passing ``base_url=`` to the factory takes precedence over the env var.)
 
 This script uses a mock OpenAI-Agents runner so it runs offline in CI.
 Replace the mock with no ``runner=`` argument to talk to your live
 local server.
 
-Run::
+Run (needs the ``[openai]`` extra: ``pip install 'kneo-agent[openai]'``)::
 
     python examples/cookbook/local_ollama.py
 """

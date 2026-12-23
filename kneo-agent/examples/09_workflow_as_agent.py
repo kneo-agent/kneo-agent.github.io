@@ -4,7 +4,7 @@ Example 09 — Workflow as Agent with Composite Participants
 Demonstrates workflow executors, orchestration builders, and the
 workflow-as-agent pattern. Shows:
 
-- the default sequential orchestration runtime
+- the sequential orchestration runtime, with a workflow nested in another
 - graph workflow building with edges
 - wrapping workflows as regular agents
 

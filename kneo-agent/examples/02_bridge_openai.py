@@ -11,7 +11,7 @@ runtime, so there is no distinct "bridge" implementation. Use
 ``BridgeAgentFactory.for_openai`` alias just forwards here and emits an
 advisory ``UserWarning``.
 
-Run::
+Run (needs the ``[openai]`` extra: ``pip install 'kneo-agent[openai]'``)::
 
     python examples/02_bridge_openai.py
 """

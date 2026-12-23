@@ -102,8 +102,9 @@ def _validate_query(query: Any, depth: int = 0) -> str | None:
     """Return ``None`` if ``query`` only uses whitelisted shapes;
     return an error string otherwise.
 
-    Recurses into ``bool.must`` so the model can build composite
-    AND queries but cannot smuggle in ``script`` / ``script_score``
+    Of ``bool``'s clauses only ``must`` is allowed, and it is checked
+    recursively, so the model can build composite AND queries but cannot
+    smuggle in ``script`` / ``script_score``
     / ``percolate`` / ``regexp`` (regex search is denial-of-service
     bait against a real cluster)."""
     if depth > 5:
@@ -114,7 +115,10 @@ def _validate_query(query: Any, depth: int = 0) -> str | None:
     if key not in _ALLOWED_QUERY_KEYS:
         return f"query type {key!r} is not allowed"
     if key == "bool":
-        for sub in query["bool"].get("must", []):
+        clauses = query["bool"]
+        if not isinstance(clauses, dict) or set(clauses) != {"must"} or not isinstance(clauses["must"], list):
+            return "a bool query takes only a 'must' list"
+        for sub in clauses["must"]:
             err = _validate_query(sub, depth + 1)
             if err:
                 return err
@@ -127,7 +131,7 @@ def _validate_query(query: Any, depth: int = 0) -> str | None:
 def make_search_tool(es: Any, index: str):
     def handler(args: dict[str, Any]) -> str:
         query = args["query"]
-        size = min(int(args.get("size", 10)), 100)
+        size = max(1, min(int(args.get("size", 10)), 100))
         from_ = max(int(args.get("from", 0)), 0)
 
         err = _validate_query(query)

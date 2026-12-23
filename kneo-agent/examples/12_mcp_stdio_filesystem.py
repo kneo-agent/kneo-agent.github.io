@@ -13,7 +13,8 @@ Run::
 Requirements:
 
 - Node.js + ``npx``
-- ``OPENAI_API_KEY`` if you keep the OpenAI runtime below
+- the ``[openai]`` extra and ``OPENAI_API_KEY``, if you keep the OpenAI
+  runtime below
 """
 
 from __future__ import annotations

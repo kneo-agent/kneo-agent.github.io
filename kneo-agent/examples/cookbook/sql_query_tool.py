@@ -20,8 +20,10 @@ Critical design choices:
    compromised model can't chain into a destructive statement.
 2. **Read-only enforcement** at the connection layer (SQLite uses
    ``mode=ro``; psycopg2 / pymysql equivalents are noted inline).
-3. **Pagination** via ``LIMIT`` / ``OFFSET`` on every result so a
-   "find me all customers" request can't OOM the agent loop.
+3. **Pagination** via ``LIMIT`` / ``OFFSET`` so a "find me all
+   customers" request can't OOM the agent loop. The cap is also
+   enforced when fetching: SQL can comment out a ``LIMIT`` added
+   around it, but not ``fetchmany``.
 4. **No vendored client.** This recipe uses ``sqlite3`` from stdlib
    so it runs offline; the docstring shows how the handler swaps to
    psycopg2 / pymysql / pyodbc for a real backend.
@@ -100,7 +102,7 @@ def make_handlers(db_path: str | Path):
     def query_handler(args: dict[str, Any]) -> str:
         sql = args["sql"]
         params = args.get("params") or []
-        limit = min(int(args.get("limit", 100)), 1000)
+        limit = max(1, min(int(args.get("limit", 100)), 1000))
         offset = max(int(args.get("offset", 0)), 0)
 
         if _FORBIDDEN_TOKENS.search(sql):
@@ -111,7 +113,7 @@ def make_handlers(db_path: str | Path):
         with open_readonly_db(db_path) as conn:
             conn.row_factory = sqlite3.Row
             try:
-                rows = conn.execute(wrapped, [*params, limit, offset]).fetchall()
+                rows = conn.execute(wrapped, [*params, limit, offset]).fetchmany(limit)
             except sqlite3.Error as exc:
                 return json.dumps({"error": str(exc)})
         return json.dumps([dict(r) for r in rows])

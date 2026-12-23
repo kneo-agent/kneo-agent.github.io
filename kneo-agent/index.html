@@ -1505,7 +1505,7 @@ with one consistent API and four execution styles: <strong>Bridge</strong>, <str
 </code></pre></div>
 <p>Verify:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import kneo_agent; print(kneo_agent.__version__)"</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># → 2.2.0</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># → 2.3.0</span>
 </code></pre></div>
 <h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <p>The shortest path is <code>build_sync_agent</code> — no <code>asyncio</code> boilerplate at the
@@ -1521,11 +1521,19 @@ call site:</p>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="s2">"What is 2 + 2?"</span><span class="p">))</span>   <span class="c1"># blocks, returns str</span>
 </code></pre></div>
 <blockquote>
-<p><strong>Heads-up:</strong> <code>build_sync_agent</code> spins up a fresh event loop via
-<code>asyncio.run</code>. <code>SyncAgent</code> raises <code>RuntimeError</code> if invoked from
-inside an already-running event loop (Jupyter, FastAPI handlers,
-other async code) rather than silently deadlocking. In those
-contexts, reach for the async <code>build_agent</code> instead.</p>
+<p><strong>Heads-up:</strong> a <code>SyncAgent</code> runs every call on one event loop of its
+own, in a background daemon thread started at the first call. Your tools
+run on that thread too, so create a thread-bound object, such as a
+<code>sqlite3</code> connection, inside the tool. Closing the agent is optional
+(<code>agent.close()</code>, or <code>with build_sync_agent(...) as agent:</code>). Ctrl-C
+cancels the run, and waits up to five seconds for a synchronous tool.
+<code>SyncAgent</code> raises <code>RuntimeError</code> if invoked from inside an
+already-running event loop (Jupyter, FastAPI handlers, other async code)
+rather than silently deadlocking. In those contexts, reach for the async
+<code>build_agent</code> instead.</p>
+<p>An agent keeps its conversation's history and isn't safe for concurrent
+calls: overlapping calls on one agent (or one <code>SyncAgent</code>, from several
+threads) keep only one of their turns. Build one agent per conversation.</p>
 </blockquote>
 <p>If you're already inside an event loop (Jupyter, FastAPI handler, other
 async code), use the async equivalent:</p>
@@ -1571,16 +1579,20 @@ tool registration, workflow composition).</p>
 <tr>
 <td>OpenTelemetry tracing</td>
 <td><code>[telemetry]</code></td>
-<td>First-party <code>OpenTelemetryMiddleware</code> emitting GenAI semantic-convention spans</td>
+<td>First-party <code>OpenTelemetryMiddleware</code> emitting GenAI semantic-convention spans (pins <code>opentelemetry-api</code>; span <em>export</em> also needs <code>opentelemetry-sdk</code> + an exporter)</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Built-in capabilities</strong> (no extra needed):</p>
 <ul>
-<li><strong>MCP tool servers</strong> — import remote tools over <code>stdio</code>, <code>http</code>, or <code>sse</code>
+<li><strong>MCP tool servers</strong> — import remote tools over <code>stdio</code> or Streamable
+  <code>http</code> (the legacy <code>sse</code> transport still works, deprecated since 2.3.0)
   via <code>MCPServerConfig</code> and <code>ToolRegistry.register_mcp_server(...)</code>. HTTP
   / SSE transports support TLS / mTLS / custom CA bundles via the
-  <code>verify=</code> / <code>ca_bundle=</code> / <code>client_cert=</code> / <code>client_key=</code> parameters.</li>
+  <code>verify=</code> / <code>ca_bundle=</code> / <code>client_cert=</code> / <code>client_key=</code> parameters, plus a
+  <code>max_response_bytes</code> cap (10 MiB default) and a <code>timeout</code> on each request
+  (plus <code>sse_read_timeout</code>, an inactivity window for the legacy SSE stream), so a
+  misbehaving server can't exhaust memory or hang the reader.</li>
 <li><strong>Skills</strong> — package prompt fragments, tool bundles, and defaults into
   reusable <code>Skill</code> objects (Python or <code>SKILL.md</code> files).</li>
 <li><strong>Workflows</strong> — sequential, concurrent, handoff, group-chat, and graph
@@ -1641,7 +1653,7 @@ tool registration, workflow composition).</p>
 <tbody>
 <tr>
 <td><a href="user/api_stability/">API Stability and Deprecation Policy</a></td>
-<td>What counts as public surface; the deprecation policy</td>
+<td>What counts as public surface; the deprecation policy; the future-defaults switch and what it turns on; the warning classes and how to filter them</td>
 </tr>
 <tr>
 <td><a href="user/upgrading_to_2.0/">Upgrading to 2.0</a></td>
@@ -1673,8 +1685,16 @@ tool registration, workflow composition).</p>
 </thead>
 <tbody>
 <tr>
+<td><code>production_middleware.py</code></td>
+<td>Composing the four production middlewares (<code>Retry</code> / <code>RateLimit</code> / <code>TokenBudget</code> / <code>Redaction</code> + <code>COMMON_PATTERNS</code>) on a Bridge agent, with cumulative-budget tracking and a billing-period <code>reset()</code></td>
+</tr>
+<tr>
 <td><code>local_ollama.py</code></td>
 <td>Pointing the OpenAI runtime at a local Ollama / vLLM / llama.cpp / LocalAI via <code>base_url=</code></td>
+</tr>
+<tr>
+<td><code>bridge_openai_compatible.py</code></td>
+<td>The Bridge runtime on any OpenAI-compatible endpoint (<code>ChatOpenAI(base_url=...)</code> from <code>langchain-openai</code>, which no extra includes), so every middleware hook runs</td>
 </tr>
 <tr>
 <td><code>workflow_branching_and_retry.py</code></td>
@@ -1699,6 +1719,18 @@ tool registration, workflow composition).</p>
 <tr>
 <td><code>search_index_tool.py</code></td>
 <td>Elasticsearch / OpenSearch query tool with a query-type allow-list</td>
+</tr>
+<tr>
+<td><code>enterprise_inside_the_firewall.py</code></td>
+<td>One agent composing a local LLM + internal MCP + read-only SQL + object store + <code>SecretProvider</code> — nothing leaves the network</td>
+</tr>
+<tr>
+<td><code>audit_events.py</code></td>
+<td>Auditing every tool call to a sink you supply: who asked (<code>CallerContext</code>), the decision (a tool policy, experimental), and the duration and result summary</td>
+</tr>
+<tr>
+<td><code>otlp_collector_export.py</code></td>
+<td>Exporting agent traces to an OTLP collector (Jaeger / Tempo / SigNoz); companion to the self-hosted observability guide</td>
 </tr>
 </tbody>
 </table>

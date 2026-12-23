@@ -596,6 +596,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Pause / Escalation Mode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-pause-inside-a-tool-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pause inside a tool (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1436,6 +1453,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Pause / Escalation Mode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-pause-inside-a-tool-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A pause inside a tool (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1544,6 +1578,40 @@ raises <code>HumanInterventionRequiredError</code>.</p>
 <li>collect approval from a person later</li>
 <li>resume the broader process in a separate request or session</li>
 </ul>
+<h3 id="a-pause-inside-a-tool-230">A pause inside a tool (2.3.0)<a class="headerlink" href="#a-pause-inside-a-tool-230" title="Permanent link">&para;</a></h3>
+<p>A workflow with a human step can be an agent's tool
+(<code>workflow.as_agent().as_tool()</code> / <code>ToolRegistry.add_agent(workflow.as_agent())</code>),
+and a tool handler can raise <code>HumanInterventionRequiredError</code> itself. Either
+way, the pause ends the agent's run or stream. On a Bridge agent the <code>except</code>
+above catches it. On Native OpenAI and the OpenAI Adapter it arrives as the
+cause of the SDK's <code>UserError</code>, as described below.
+- <strong>Bridge agents.</strong> In 2.2 the pause was fed back to the model as a tool
+  error (<code>{"error": "Human input required ..."}</code>) and the run carried on. The
+  1.3.0 CHANGELOG entry about feeding a tool's exception back never meant pauses.
+  <code>RunConfig(hitl_pause_as_tool_error=True)</code>, or
+  <code>with_defaults(hitl_pause_as_tool_error=True)</code>, restores the 2.2
+  behaviour. It's a compatibility opt-out, deprecated in 3.0.
+- <strong>The other tool calls of the same model turn.</strong> On the Bridge they finish
+  before the pause leaves the run, so none is left running. On Native OpenAI and
+  the OpenAI Adapter the SDK cancels the ones still running, so one can stop
+  part-way.
+- <strong>Native OpenAI / the OpenAI Adapter.</strong> The SDK ends the run with
+  <code>agents.exceptions.UserError</code>, whose <code>__cause__</code> is the pause. With
+  <code>with_tool_middleware_on_native()</code> that holds too; only the opt-out above
+  feeds the pause back there.
+- <strong>A pausing agent used as a tool.</strong> The outer agent's run ends the same way,
+  whichever runtime the inner agent has. An outer Bridge agent raises the pause
+  itself. An outer Native agent raises <code>UserError</code>; follow its <code>__cause__</code> chain
+  to the pause, which can be more than one step away.
+- <strong>Your own error.</strong> A tool that catches a pause and raises an error of its own
+  has that error fed back to the model on the Bridge, and on Native OpenAI and the
+  OpenAI Adapter with <code>with_tool_middleware_on_native()</code>. Raise it <code>from</code> the pause
+  to pause the run instead. Without that opt-in, any error a tool raises on those
+  two ends the run with <code>UserError</code>.</p>
+<p><strong>Retries never re-run a pause.</strong> <code>RetryStep</code> and
+<code>RetryMiddleware(retry_tool_calls=True)</code> re-raise it at once, whatever
+<code>retry_on</code> says. In 2.2 they retried it, so the side effects before the pause
+ran again on every attempt.</p>
 <h2 id="graph-and-sequential-workflows">Graph And Sequential Workflows<a class="headerlink" href="#graph-and-sequential-workflows" title="Permanent link">&para;</a></h2>
 <p>Human steps work anywhere a workflow participant can appear:</p>
 <ul>

@@ -1635,9 +1635,12 @@
 </ul>
 <p>Minimum required frontmatter fields:</p>
 <ul>
-<li><code>name</code></li>
-<li><code>description</code></li>
+<li><code>name</code>: lowercase letters, digits and single hyphens, at most 64 characters,
+  and the same as the skill's directory name</li>
+<li><code>description</code>: at most 1024 characters</li>
 </ul>
+<p>Loading a skill that breaks these rules raises <code>ConfigurationError</code>; discovery
+logs it and skips it.</p>
 <p>Kneo Agent also preserves these optional fields when present:</p>
 <ul>
 <li><code>license</code></li>
@@ -1678,6 +1681,14 @@
 <a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>
 <a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>Use this skill when the user asks for current weather conditions by city.
 </code></pre></div>
+<p><code>defaults:</code> sets <code>RunConfig</code> fields for runs that use the skill (<code>max_iterations</code>,
+<code>temperature</code>, <code>extra</code>, …).</p>
+<p>As of 2.3.0, a <code>system_prompt</code> key there also works. If the agent has no prompt
+of its own, the value stands in for it, and skill prompts are added after it as
+usual. If the agent has a different prompt of its own, the agent's prompt wins,
+and a <code>ConfigurationWarning</code> names the key. Declare tools under <code>tools:</code>, not in
+<code>defaults:</code>. A YAML <code>defaults: {tools: …}</code> isn't a list of <code>ToolDefinition</code>
+objects, so it is ignored with a <code>ConfigurationWarning</code>.</p>
 <h2 id="loading-skills">Loading Skills<a class="headerlink" href="#loading-skills" title="Permanent link">&para;</a></h2>
 <p>Use <code>load_skill(...)</code> to activate a single skill:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_skill</span>
@@ -1708,6 +1719,19 @@
 <ul>
 <li><code>.agents/skills</code></li>
 <li><code>.claude/skills</code></li>
+</ul>
+<p>Under the project first, then under the user's home. Neither argument defaults
+to a directory: a location you leave out (<code>None</code>, the default) isn't searched. Notes (2.3.0):</p>
+<ul>
+<li><strong><code>~</code> is expanded</strong>, in <code>user_home</code>, <code>project_root</code>, a <code>discover_skills</code>
+  root and a <code>load_skill</code> path. Before 2.3.0, <code>user_home="~"</code>, as above,
+  found no user skills.</li>
+<li><strong>A shadowed skill warns.</strong> When two discovered skills share a name, the
+  later one wins, as before: a user-home skill replaces a project skill of
+  the same name, and <code>.claude/skills</code> replaces <code>.agents/skills</code>. That now
+  warns <code>ConfigurationWarning</code>, naming both paths. Rename one to keep both.</li>
+<li><strong>A <code>SKILL.md</code> saved with a UTF-8 byte-order mark loads.</strong> It used to fail
+  the frontmatter check, and discovery skipped it.</li>
 </ul>
 <h2 id="progressive-disclosure">Progressive Disclosure<a class="headerlink" href="#progressive-disclosure" title="Permanent link">&para;</a></h2>
 <p>Kneo Agent supports the Agent Skills guidance to keep <code>SKILL.md</code> concise and place detailed material in sibling folders.</p>
@@ -1742,7 +1766,17 @@
 <li>Frontmatter <code>extra</code> merges into <code>RunConfig.extra</code></li>
 <li>Bound tool handlers are merged into <code>extra["tool_handlers"]</code></li>
 </ul>
-<p>This means skills work across Bridge, Native, and Adapter runtimes without provider-specific changes.</p>
+<p>A skill reaches the model through that <code>RunConfig</code>, so it needs a runtime that
+reads it. Every Bridge runtime, Native OpenAI and the OpenAI Adapter read the
+prompt; all but the <code>simple</code> strategy also run the tools and their handlers,
+with no provider-specific changes.
+A <code>defaults:</code> field applies only where the runtime reads that field (the
+OpenAI Adapter, for example, sends no <code>temperature</code> by default).</p>
+<p>The Google ADK adapter, the Native Google ADK runtime and the LangChain
+adapter are pass-through. The runner or executor you wrap owns its own
+instructions, tools and settings, so a skill's prompt, tools, handlers and
+<code>defaults:</code> don't reach it, and kneo doesn't warn. Configure the wrapped object
+directly instead.</p>
 <p>Middleware is intentionally separate from this mapping. Skills compile into
 data-oriented <code>RunConfig</code> fields, while middleware remains executable code
 attached explicitly through <code>AgentBuilder</code> or <code>RunConfig(middlewares=[...])</code>.</p>

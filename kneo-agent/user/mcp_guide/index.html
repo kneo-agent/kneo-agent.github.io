@@ -560,6 +560,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#protocol-version-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol version (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-2026-07-28-modern-era-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 2026-07-28 modern era (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paginated-tool-lists-230-future-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paginated tool lists (2.3.0, future default)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stdio-example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -578,6 +611,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="HTTP Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#starting-a-new-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting a new session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -608,6 +658,17 @@
     <span class="md-ellipsis">
       
         Response-size cap + SSE inactivity timeout (v1.4.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeouts-parallel-calls-and-closing-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeouts, parallel calls and closing (2.3.0)
       
     </span>
   </a>
@@ -1472,6 +1533,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#protocol-version-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol version (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-2026-07-28-modern-era-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 2026-07-28 modern era (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paginated-tool-lists-230-future-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paginated tool lists (2.3.0, future default)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stdio-example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1490,6 +1584,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="HTTP Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#starting-a-new-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting a new session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1520,6 +1631,17 @@
     <span class="md-ellipsis">
       
         Response-size cap + SSE inactivity timeout (v1.4.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeouts-parallel-calls-and-closing-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeouts, parallel calls and closing (2.3.0)
       
     </span>
   </a>
@@ -1587,82 +1709,311 @@
 <li>Convert those tools into normal <code>ToolDefinition</code> objects plus proxy handlers</li>
 <li>Package the registry into an agent with <code>AgentBuilder.with_tool_registry(...)</code></li>
 </ol>
-<p>That means MCP support does not require a new runtime type. Bridge, Native,
-and Adapter runtimes can all use MCP tools through the existing <code>RunConfig</code>
-and <code>tool_handlers</code> path.</p>
+<p>That means MCP support does not require a new runtime type. MCP tools reach
+the model through the existing <code>RunConfig.tools</code> and <code>tool_handlers</code> path,
+which these runtimes read: the Bridge ReAct and Plan-Act executors, Native
+OpenAI and the OpenAI Adapter (the <code>simple</code> strategy runs no tools).</p>
+<p>The Google ADK adapter, the Native Google ADK runtime and the LangChain
+adapter don't read it. They are pass-through: the runner or executor you wrap
+owns its own tools, instructions and settings, so a tool registry, a skill's
+tools or a <code>system_prompt</code> set on the agent never reaches them, and kneo
+doesn't warn. Give those tools to the wrapped object before you wrap it.</p>
+<p><strong>Native OpenAI and the OpenAI Adapter (2.3.0).</strong> These hand each tool to the
+OpenAI Agents SDK.
+- <strong>Strict mode.</strong> By default the SDK's strict mode is used for every schema it
+  can convert, which makes optional parameters required and closes the objects.
+  With the <a href="../api_stability/#the-future-defaults-switch">future-defaults switch</a>
+  on, it is used only for a schema that is already strict-compatible: every
+  property required, every object with <code>additionalProperties: false</code>. Optional
+  parameters then stay optional.
+- <strong>Open schemas.</strong> A tool whose input schema allows extra properties
+  (<code>additionalProperties: true</code> or a schema), as many pydantic-based MCP
+  servers emit, is sent as written. So is one with a schema the SDK refuses to
+  make strict, such as an <code>anyOf</code> at its root. Before 2.3.0 both crashed the run
+  with <code>agents.UserError</code>.
+- <strong>Tool errors.</strong> An MCP tool's <code>isError</code> result is fed back to the model on
+  these runtimes only with <code>with_tool_middleware_on_native()</code>; without it, it
+  aborts the run, as in 2.2.</p>
 <p>Middleware composes with MCP naturally:</p>
 <ul>
 <li>use run middleware for tracing, guardrails, or request shaping</li>
-<li>use Bridge tool-call middleware when you want to inspect or rewrite MCP tool results before they are fed back into the loop</li>
+<li>use tool-call middleware (<code>wrap_tool_call</code>) when you want to inspect or rewrite MCP tool results before they are fed back into the loop. It fires on the Bridge, and on Native OpenAI / the OpenAI Adapter with <code>with_tool_middleware_on_native()</code>; see the <a href="../agent_middleware_guide/">middleware guide</a></li>
 </ul>
 <h2 id="supported-transports">Supported Transports<a class="headerlink" href="#supported-transports" title="Permanent link">&para;</a></h2>
 <p>Kneo Agent supports three MCP connection styles:</p>
 <ul>
-<li><code>stdio</code>: launch a subprocess and speak JSON-RPC over standard I/O</li>
-<li><code>http</code>: send JSON-RPC requests to an HTTP endpoint</li>
-<li><code>sse</code>: listen on an SSE stream and send JSON-RPC requests to a message endpoint</li>
+<li><code>stdio</code> (<code>MCPServerConfig.stdio()</code>): launch a subprocess and speak JSON-RPC
+  over standard I/O</li>
+<li><code>http</code> (<code>MCPServerConfig.http(url=...)</code>): MCP's Streamable HTTP transport;
+  see <em>HTTP Example</em></li>
+<li><code>sse</code> (<code>MCPServerConfig.sse()</code>, or <code>http(sse_url=...)</code>): MCP's legacy
+  HTTP+SSE transport, which listens on an SSE stream and posts JSON-RPC
+  requests to a message endpoint. <strong>Deprecated since 2.3.0</strong>, to be removed in
+  3.0: both forms warn <code>DeprecationWarning</code> when the config is built; see
+  <em>SSE Example</em>.</li>
 </ul>
+<h2 id="protocol-version-230">Protocol version (2.3.0)<a class="headerlink" href="#protocol-version-230" title="Permanent link">&para;</a></h2>
+<p>The client offers MCP <code>2025-11-25</code> in its <code>initialize</code> request. It also speaks
+the three earlier handshake revisions, <code>2025-06-18</code>, <code>2025-03-26</code> and
+<code>2024-11-05</code>, so it works with servers built on older SDKs.</p>
+<ul>
+<li><strong>A version the client supports</strong> is used as is.</li>
+<li><strong>A version it doesn't support</strong> warns <code>MCPProtocolWarning</code>, naming both
+  versions, and the session continues under the server's version. The MCP
+  spec says a client should disconnect here. To do that, turn the warning into
+  an error; <code>connect()</code> then closes the session and raises it:</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">MCPProtocolWarning</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="n">MCPProtocolWarning</span><span class="p">)</span>
+</code></pre></div>
+- <strong>No version in the answer</strong> also warns, and the session proceeds as
+  <code>2024-11-05</code>, the version 2.2 offered.</p>
+<p>After <code>connect()</code>, the session reports what was negotiated:
+<code>MCPClientSession.protocol_version</code> (for example <code>"2025-11-25"</code>) and
+<code>MCPClientSession.server_info</code>, a copy of the server's <code>serverInfo</code>, such as
+<code>{"name": "...", "version": "..."}</code>. Both are <code>None</code> before <code>connect()</code>. Real
+mcp servers, 1.x and 2.x, answer <code>2025-11-25</code>.</p>
+<p>Before 2.3.0 the client offered <code>2024-11-05</code>, ignored the server's answer,
+and advertised a <code>tools</code> capability that belongs to servers. It now sends no
+client capabilities.</p>
+<h2 id="the-2026-07-28-modern-era-230">The 2026-07-28 modern era (2.3.0)<a class="headerlink" href="#the-2026-07-28-modern-era-230" title="Permanent link">&para;</a></h2>
+<p>MCP <code>2026-07-28</code> drops the <code>initialize</code> handshake. Instead, each request
+carries the protocol version and the client's details in its <code>_meta</code>. A
+server is asked what it supports with <code>server/discover</code>. The client speaks
+both eras, on stdio and Streamable HTTP.</p>
+<p><strong>It's behind the server config's
+<a href="../api_stability/#the-future-defaults-switch">future-defaults switch</a>.</strong> Without it, the
+client connects with the <code>initialize</code> handshake, as in 2.2, and sends no
+probe. The one exception is a modern-only server that refuses the handshake
+with <code>-32022</code>, naming <code>2026-07-28</code>; the client then negotiates the modern era
+instead of failing to connect. Turn it on per server:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"tools"</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s2">"https://example.test/mcp"</span><span class="p">,</span> <span class="n">future_defaults</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>The results are the same in both eras. The switch exists because the probe is
+one more request at every connect, and a server that never answers it holds
+the connect for up to 10 seconds. It becomes the default in 3.0. With the
+switch on, the client picks an era at <code>connect()</code>:</p>
+<ol>
+<li>It sends <code>server/discover</code> at <code>2026-07-28</code>.</li>
+<li>If the server answers with a valid result that lists <code>2026-07-28</code>, the
+   session is <em>modern</em>:</li>
+<li><code>protocol_version</code> is <code>"2026-07-28"</code>;</li>
+<li><code>server_info</code> comes from the result's <code>serverInfo</code> stamp;</li>
+<li>every request carries the envelope;</li>
+<li>over HTTP, every request carries the <code>MCP-Protocol-Version</code>,
+     <code>Mcp-Method</code> and (for <code>tools/call</code>) <code>Mcp-Name</code> headers;</li>
+<li>there is no session id.</li>
+<li>Otherwise the client falls back to the <code>initialize</code> handshake described
+   above. That happens when the server refuses the probe (mcp 1.x servers do,
+   measured), answers it with an invalid result, lists only handshake
+   versions, or doesn't answer within <code>min(timeout, 10)</code> seconds. An HTTP <code>200</code>
+   whose body isn't a JSON-RPC message, such as a gateway's web page, is an
+   invalid result too.</li>
+<li>A server that names only modern versions this client doesn't speak raises
+   <code>ConfigurationError</code> naming both lists.</li>
+<li>A network error (an unreachable server) propagates as before.</li>
+</ol>
+<p>mcp 2.x servers serve both eras, so with them the session is modern. mcp 1.x
+servers serve the handshake only. Tools behave the same in both eras:
+<code>list_tools()</code> and <code>call_tool()</code> return the same results. The era's own
+fields (<code>resultType</code>, and the <code>serverInfo</code> stamp in a result's <code>_meta</code>) are
+dropped from a result. A result whose <code>resultType</code> is <code>input_required</code> (the
+server wants input this client can't give) raises <code>ConfigurationError</code>.</p>
+<p>The legacy HTTP+SSE transport (<code>sse()</code>, <code>http(sse_url=...)</code>, deprecated) has
+no modern era and always uses the handshake.</p>
+<h2 id="paginated-tool-lists-230-future-default">Paginated tool lists (2.3.0, future default)<a class="headerlink" href="#paginated-tool-lists-230-future-default" title="Permanent link">&para;</a></h2>
+<p>A server may split its <code>tools/list</code> answer into pages, each pointing to the
+next with a <code>nextCursor</code>. By default, as in 2.2, discovery reads only the
+first page. Set <code>future_defaults=True</code> on the server's config to read them
+all; this becomes the default in 3.0 (see <a href="../api_stability/#the-future-defaults-switch">the future-defaults
+switch</a>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"big"</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s2">"https://example.com/mcp"</span><span class="p">,</span> <span class="n">future_defaults</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong>Every page is read.</strong> All the server's tools are registered, not only
+  the first page's.</li>
+<li><strong>No partial list.</strong> A server that still has more after 100 pages, or that
+  repeats a cursor, makes <code>register_mcp_server</code> raise <code>ConfigurationError</code>
+  naming the server, rather than registering part of its tools.</li>
+<li><strong>Where the switch lives.</strong> Discovery runs in
+  <code>ToolRegistry.register_mcp_server</code>, before any agent exists. So an agent's
+  <code>with_future_defaults()</code> doesn't reach it; the server's config carries its
+  own switch, on every transport (<code>stdio()</code>, <code>http()</code>, <code>sse()</code>, or the
+  dataclass field).</li>
+</ul>
+<p>The official MCP SDKs' servers currently answer every tool in one page.</p>
 <h2 id="stdio-example">Stdio Example<a class="headerlink" href="#stdio-example" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentBuilder</span><span class="p">,</span> <span class="n">MCPServerConfig</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.patterns</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeRuntimeFactory</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolRegistry</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">registry</span> <span class="o">=</span> <span class="n">ToolRegistry</span><span class="p">()</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">register_mcp_server</span><span class="p">(</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">stdio</span><span class="p">(</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="n">name</span><span class="o">=</span><span class="s2">"filesystem"</span><span class="p">,</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            <span class="n">command</span><span class="o">=</span><span class="s2">"npx"</span><span class="p">,</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>            <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">"-y"</span><span class="p">,</span> <span class="s2">"@modelcontextprotocol/server-filesystem"</span><span class="p">,</span> <span class="s2">"/tmp"</span><span class="p">],</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="p">),</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="n">prefix</span><span class="o">=</span><span class="s2">"fs_"</span><span class="p">,</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="p">)</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">runtime</span> <span class="o">=</span> <span class="n">NativeRuntimeFactory</span><span class="o">.</span><span class="n">for_openai</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">,</span> <span class="n">strategy</span><span class="o">=</span><span class="s2">"react"</span><span class="p">)</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">agent</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="n">AgentBuilder</span><span class="p">()</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"Filesystem Assistant"</span><span class="p">)</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="o">.</span><span class="n">with_tool_registry</span><span class="p">(</span><span class="n">registry</span><span class="p">,</span> <span class="n">skill_name</span><span class="o">=</span><span class="s2">"filesystem-mcp"</span><span class="p">)</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="o">.</span><span class="n">use_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        <span class="o">.</span><span class="n">build</span><span class="p">()</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="p">)</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">agent</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="s2">"List the files in /tmp."</span><span class="p">))</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">aclose</span><span class="p">()</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentBuilder</span><span class="p">,</span> <span class="n">MCPServerConfig</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.patterns</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeRuntimeFactory</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ToolRegistry</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">registry</span> <span class="o">=</span> <span class="n">ToolRegistry</span><span class="p">()</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">register_mcp_server</span><span class="p">(</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">stdio</span><span class="p">(</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>            <span class="n">name</span><span class="o">=</span><span class="s2">"filesystem"</span><span class="p">,</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>            <span class="n">command</span><span class="o">=</span><span class="s2">"npx"</span><span class="p">,</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>            <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">"-y"</span><span class="p">,</span> <span class="s2">"@modelcontextprotocol/server-filesystem"</span><span class="p">,</span> <span class="s2">"/tmp"</span><span class="p">],</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        <span class="p">),</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        <span class="n">prefix</span><span class="o">=</span><span class="s2">"fs_"</span><span class="p">,</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="p">)</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="n">runtime</span> <span class="o">=</span> <span class="n">NativeRuntimeFactory</span><span class="o">.</span><span class="n">for_openai</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">,</span> <span class="n">strategy</span><span class="o">=</span><span class="s2">"react"</span><span class="p">)</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="n">agent</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>        <span class="n">AgentBuilder</span><span class="p">()</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>        <span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"Filesystem Assistant"</span><span class="p">)</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>        <span class="o">.</span><span class="n">with_tool_registry</span><span class="p">(</span><span class="n">registry</span><span class="p">,</span> <span class="n">skill_name</span><span class="o">=</span><span class="s2">"filesystem-mcp"</span><span class="p">)</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>        <span class="o">.</span><span class="n">use_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>        <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="p">)</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>    <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">agent</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="s2">"List the files in /tmp."</span><span class="p">))</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>    <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">aclose</span><span class="p">()</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
+<p><strong>Which environment variables the server gets (2.3.0).</strong> By default a stdio
+server inherits this process's whole environment, every API key in it
+included, as before 2.3.0. <code>inherit_env=</code> narrows that. <code>env</code> is always
+applied on top.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">stdio</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"filesystem"</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">command</span><span class="o">=</span><span class="s2">"/usr/local/bin/npx"</span><span class="p">,</span>          <span class="c1"># a full path: see below</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">"-y"</span><span class="p">,</span> <span class="s2">"@modelcontextprotocol/server-filesystem"</span><span class="p">,</span> <span class="s2">"/tmp"</span><span class="p">],</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">inherit_env</span><span class="o">=</span><span class="p">[</span><span class="s2">"HOME"</span><span class="p">,</span> <span class="s2">"LOGNAME"</span><span class="p">,</span> <span class="s2">"PATH"</span><span class="p">,</span> <span class="s2">"SHELL"</span><span class="p">,</span> <span class="s2">"TERM"</span><span class="p">,</span> <span class="s2">"USER"</span><span class="p">],</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s2">"MY_SERVER_TOKEN"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">},</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>True</code> (the default): every variable.</li>
+<li><code>False</code>: none, only <code>env</code>.</li>
+<li>A collection of names: those that are set, an allowlist. The list above
+  is the one the official MCP SDK's client passes on POSIX.</li>
+</ul>
+<p>The command is looked up in the server's own <code>PATH</code>. Without one (for
+example <code>inherit_env=False</code>), the OS default is used (<code>/bin:/usr/bin</code>), so a
+command such as <code>npx</code> installed elsewhere raises <code>FileNotFoundError</code> at
+<code>connect()</code>. Give its full path, or keep <code>PATH</code> in the allowlist.</p>
+<p><code>repr(MCPServerConfig)</code> prints <code>headers</code> and <code>env</code> with their values as
+<code>'***'</code>, and URLs without their userinfo or query values. Error messages
+redact URLs the same way (2.3.0).</p>
+<p>A URL with a <code>user:password@</code> part isn't supported (except an <code>http://</code> one
+that goes through a proxy), and raises <code>ConfigurationError</code> when you connect. Send
+the credentials in a header instead:
+<code>headers={"Authorization": "Basic ..."}</code>. A token read from a file often ends in
+a newline, which HTTP doesn't allow in a header: <code>strip()</code> it first. That error
+names the header, not its value.</p>
+<p><strong>Message size and a server that stops (2.3.0).</strong></p>
+<ul>
+<li><strong>Size limit.</strong> One stdio message, and one stderr line, may be up to
+  <code>max_response_bytes</code> (default 10 MiB). Before 2.3.0, a message over 64 KiB
+  stopped the client reading. That call and every later one waited out
+  <code>timeout</code>, and <code>aclose()</code> raised and left the server running.</li>
+<li><strong>Over the limit.</strong> A message over <code>max_response_bytes</code> raises
+  <code>ConfigurationError</code> naming the limit, for the request it answers, and the
+  session carries on. An oversized notification is dropped with a warning. If
+  the message's request id can't be read from its start, every pending
+  request gets the error.</li>
+<li><strong>Raising the limit.</strong> <code>stdio()</code> has no <code>max_response_bytes=</code> keyword. To
+  change the limit, build the config with
+  <code>dataclasses.replace(config, max_response_bytes=...)</code>.</li>
+<li><strong>A server that stops.</strong> If the server exits or closes its output, every
+  pending and later request on the session fails at once. The error names the
+  exit code and is both a <code>TimeoutError</code> and a <code>ConnectionResetError</code> (the two
+  errors these calls raised before), so an existing <code>except</code> still catches it.
+  Close the session and connect a new one (<a href="#starting-a-new-session">how</a>).</li>
+</ul>
 <h2 id="http-example">HTTP Example<a class="headerlink" href="#http-example" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"remote-http"</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">url</span><span class="o">=</span><span class="s2">"https://example.com/mcp"</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="s2">"Bearer &lt;token&gt;"</span><span class="p">},</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"remote-http"</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">url</span><span class="o">=</span><span class="s2">"https://example.com/mcp"</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="s2">"Bearer &lt;token&gt;"</span><span class="p">},</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span>
 </code></pre></div>
+<p><code>http</code> speaks MCP's Streamable HTTP transport, as servers built with the
+official MCP SDKs serve it (2.3.0):</p>
+<ul>
+<li><strong>Sessions.</strong> A server that issues an <code>Mcp-Session-Id</code> on <code>initialize</code> gets
+  it back on every later request. <code>aclose()</code> ends the session with a <code>DELETE</code>.</li>
+<li><strong>The version.</strong> Every request after <code>initialize</code> carries
+  <code>MCP-Protocol-Version</code>, set to the negotiated version (see <em>Protocol
+  version</em>).</li>
+<li><strong>Responses.</strong> A reply may come as JSON or as a <code>text/event-stream</code>; the
+  client reads either. A stream is read up to the reply, within
+  <code>max_response_bytes</code>.</li>
+<li><strong>An expired session.</strong> If the server ends the session (a <code>404</code> on a
+  request that carries it), the call raises <code>ConfigurationError</code> saying the
+  session expired. On an <code>MCPClientSession</code> you hold, call <code>connect()</code> again to
+  start a new session. If several calls expire together, each can call it: they
+  share one new session.</li>
+<li><strong>An expired session in a <code>ToolRegistry</code>.</strong> The tools an agent gets from
+  <code>register_mcp_server(...)</code> do that themselves: the call that finds the session
+  ended starts a new one and is made again, once. In MCP, a <code>404</code> means the server
+  didn't take the first attempt, so the tool doesn't run twice. (Don't answer
+  <code>404</code> from your own server after running a tool.) If the new session can't be started,
+  the call fails with that error, and the next call tries again. The tools
+  stay the ones found at registration: if the server came back with others,
+  register it on a new registry.</li>
+</ul>
+<p>Before 2.3.0, <code>http</code> worked only with a stateless server answering in JSON.
+It failed against the SDKs' default server, which is stateful and answers as
+an event stream, on mcp 1.x and 2.x alike.</p>
+<h3 id="starting-a-new-session">Starting a new session<a class="headerlink" href="#starting-a-new-session" title="Permanent link">&para;</a></h3>
+<p>A stdio server that stopped, or a legacy SSE stream that ended, isn't
+reconnected: every later call on that session fails. Close an
+<code>MCPClientSession</code> of your own and make a new one.
+<code>ToolRegistry.register_mcp_server(...)</code> keeps its session private, so with a
+registry, close it (<code>await registry.aclose()</code>), register the server on a new
+one, and build the agent again. Registering it again on the old registry
+doesn't repair an agent already built.</p>
 <h2 id="sse-example">SSE Example<a class="headerlink" href="#sse-example" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">sse</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"remote-sse"</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">sse_url</span><span class="o">=</span><span class="s2">"https://example.com/mcp/events"</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">message_url</span><span class="o">=</span><span class="s2">"https://example.com/mcp/messages"</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
+<blockquote>
+<p><strong>Deprecated since 2.3.0, to be removed in 3.0.</strong> <code>MCPServerConfig.sse()</code> and
+<code>MCPServerConfig.http(sse_url=...)</code> use MCP's legacy HTTP+SSE transport, which
+Streamable HTTP replaced in protocol revision 2025-03-26. Both still work, and
+each emits a <code>DeprecationWarning</code> when the config is built. Building the same
+config directly (<code>MCPServerConfig(transport="sse", ...)</code>, or
+<code>transport="http"</code> with an <code>sse_url</code>) also warns. To move off it, point
+<code>MCPServerConfig.http(url=...)</code> at the server's Streamable HTTP endpoint. The
+official MCP SDKs serve it at <code>/mcp</code> by default. A server that speaks only the
+legacy transport keeps working until 3.0.</p>
+<p>The warning points at the line that built the config. By default, Python shows
+a <code>DeprecationWarning</code> only when that line is in <code>__main__</code>, so a script sees
+it but a config built inside another package doesn't. pytest shows it in its
+warnings summary either way. To surface it everywhere, run with
+<code>-W default::DeprecationWarning</code>. To make it an error, use
+<code>-W error::DeprecationWarning</code>.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">sse</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"remote-sse"</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">sse_url</span><span class="o">=</span><span class="s2">"https://example.com/mcp/events"</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
 </code></pre></div>
-<p>For SSE, some servers publish the message endpoint through the event stream.
-If yours does, <code>message_url</code> can be omitted.</p>
+<p>The server publishes its message endpoint on the event stream, as the official
+SDKs' servers do. Pass <code>message_url=</code> only for a server that doesn't: with the
+official ones it fails with a <code>400</code>, because the published endpoint carries the
+session id.</p>
+<p>This is MCP's legacy HTTP+SSE transport. The server acknowledges each POST
+with <code>202 Accepted</code> and sends the reply on the event stream. Before 2.3.0 the
+client tried to parse that <code>Accepted</code> as JSON, so <code>sse</code> failed against the
+official SDKs' legacy server too.</p>
 <h2 id="tls-mtls-custom-ca-v120">TLS / mTLS / custom CA (v1.2.0)<a class="headerlink" href="#tls-mtls-custom-ca-v120" title="Permanent link">&para;</a></h2>
 <p>Both <code>MCPServerConfig.http()</code> and <code>.sse()</code> accept TLS knobs for
 on-prem deployments behind corporate certificate authorities or with
 mutual-TLS requirements:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"internal"</span><span class="p">,</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">url</span><span class="o">=</span><span class="s2">"https://mcp.internal.corp/v1"</span><span class="p">,</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"X-Internal-Auth"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">},</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">ca_bundle</span><span class="o">=</span><span class="s2">"/etc/ssl/corp/ca.pem"</span><span class="p">,</span>       <span class="c1"># custom root CA</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">client_cert</span><span class="o">=</span><span class="s2">"/etc/ssl/corp/client.crt"</span><span class="p">,</span> <span class="c1"># client cert for mTLS</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">client_key</span><span class="o">=</span><span class="s2">"/etc/ssl/corp/client.key"</span><span class="p">,</span>  <span class="c1"># matching key</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"internal"</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">url</span><span class="o">=</span><span class="s2">"https://mcp.internal.corp/v1"</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"X-Internal-Auth"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">},</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">ca_bundle</span><span class="o">=</span><span class="s2">"/etc/ssl/corp/ca.pem"</span><span class="p">,</span>       <span class="c1"># custom root CA</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">client_cert</span><span class="o">=</span><span class="s2">"/etc/ssl/corp/client.crt"</span><span class="p">,</span> <span class="c1"># client cert for mTLS</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">client_key</span><span class="o">=</span><span class="s2">"/etc/ssl/corp/client.key"</span><span class="p">,</span>  <span class="c1"># matching key</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1690,8 +2041,9 @@ mutual-TLS requirements:</p>
 </tr>
 </tbody>
 </table>
-<p>The transports build an <code>ssl.SSLContext</code> from these knobs and thread
-it into <code>urlopen(..., context=...)</code>. Apps that need to inspect or
+<p>The transports build an <code>ssl.SSLContext</code> from these knobs and give it to
+the HTTPS handler of the <code>urllib</code> opener each request goes through
+(<code>OpenerDirector.open</code>). Apps that need to inspect or
 share the context can call
 <code>MCPServerConfig.build_ssl_context()</code> directly — it returns <code>None</code>
 when no TLS customization is requested (the default-trust-store
@@ -1709,44 +2061,71 @@ bound what a buggy or malicious server can do to the client:</p>
 <tbody>
 <tr>
 <td><code>max_response_bytes</code></td>
-<td>Hard cap (default <strong>10 MiB</strong>) on the bytes read from a single server response — the HTTP/POST JSON body and the accumulated payload of one SSE event. Exceeding it aborts the read with a <code>ConfigurationError</code> (HTTP) / closes the stream (SSE) instead of growing memory without bound.</td>
+<td>Hard cap (default <strong>10 MiB</strong>) on the bytes read from a single server response — the HTTP/POST JSON body and the accumulated payload of one SSE event. Exceeding it aborts the read with a <code>ConfigurationError</code> (HTTP) / closes the stream (SSE) instead of growing memory without bound. Since 2.3.0 it also bounds one stdio message (see <em>Stdio Example</em>).</td>
 </tr>
 <tr>
 <td><code>sse_read_timeout</code></td>
-<td>Inactivity timeout (seconds) for an established SSE stream — the maximum gap between bytes before the reader gives up. <code>None</code> (default) falls back to <code>timeout</code>, but unlike <code>timeout</code> (which bounds the request/connect) this bounds <em>idleness</em>, so a server that connects then goes silent can't hang the reader forever.</td>
+<td>Only for the legacy transport, <code>sse()</code> or <code>http(sse_url=...)</code>; on Streamable HTTP, <code>timeout</code> bounds each reply, an event stream included. Inactivity timeout (seconds) for an established SSE stream — the maximum gap between bytes before the reader gives up. <code>None</code> (default) falls back to <code>timeout</code>, but unlike <code>timeout</code> (which bounds each request) this bounds <em>idleness</em>, so a server that connects then goes silent can't hang the reader forever. The official SDKs' legacy servers send a keep-alive every 15 seconds, so with a <code>timeout</code> under 15, set this above 15: a stream that times out ends the session.</td>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"internal"</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">url</span><span class="o">=</span><span class="s2">"https://mcp.internal.corp/v1"</span><span class="p">,</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">max_response_bytes</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>   <span class="c1"># tighten to 2 MiB</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">sse_read_timeout</span><span class="o">=</span><span class="mf">120.0</span><span class="p">,</span>               <span class="c1"># give up after 2 min of silence</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">MCPServerConfig</span><span class="o">.</span><span class="n">http</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"internal"</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">url</span><span class="o">=</span><span class="s2">"https://mcp.internal.corp/v1"</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">max_response_bytes</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>   <span class="c1"># tighten to 2 MiB</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">timeout</span><span class="o">=</span><span class="mf">120.0</span><span class="p">,</span>                        <span class="c1"># give up on a request after 2 min</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">)</span>
 </code></pre></div>
 <p>For loading a list of internal MCP servers from a YAML/JSON config
 at app startup, see
 <a href="../../examples/cookbook/mcp_server_catalog.py"><code>examples/cookbook/mcp_server_catalog.py</code></a>.</p>
+<h2 id="timeouts-parallel-calls-and-closing-230">Timeouts, parallel calls and closing (2.3.0)<a class="headerlink" href="#timeouts-parallel-calls-and-closing-230" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>timeout</code> bounds each request, wall-clock.</strong> It covers everything from
+  sending the request to its answer: the wait for a legacy SSE server's
+  message endpoint, the POST, and a slow or trickled answer. Over it, the
+  request raises <code>TimeoutError</code> naming the request and the server, and the
+  request's own HTTP read stops too. Every transport takes it, <code>stdio()</code>
+  included (default 30 seconds). Raise it for a tool that legitimately runs
+  longer.</li>
+<li>Before 2.3.0, <code>timeout</code> bounded each socket read and the wait for the
+    answer separately. A server's keep-alives could hang <code>connect()</code>
+    forever, and a trickled answer could run far past it.</li>
+<li><strong>Parallel calls.</strong> Concurrent calls on one HTTP session run in
+  parallel, each in a thread of its own, up to 16 at a time. The rest wait,
+  and that wait doesn't count against their <code>timeout</code>. Before, each POST held a
+  lock until its answer, so calls ran one at a time.</li>
+<li><strong>A dead SSE stream.</strong> On the legacy SSE transport, the answers come on
+  the event stream. When it ends, every pending call fails at once, with an
+  error that is both a <code>TimeoutError</code> and a <code>ConnectionResetError</code>. The
+  stream can end because the server closed it, an event went over
+  <code>max_response_bytes</code>, or it passed <code>sse_read_timeout</code>. A later call still
+  sends its POST: an unreachable server raises <code>ConfigurationError</code> as
+  before, and one that accepts the POST fails the same way at once. Close
+  the session and connect a new one (<a href="#starting-a-new-session">how</a>).</li>
+<li><strong>Closing.</strong> <code>aclose()</code> stops the SSE reader thread and its connection.
+  Before, a server's keep-alives held them open.</li>
+</ul>
 <h2 id="working-with-toolregistry">Working With ToolRegistry<a class="headerlink" href="#working-with-toolregistry" title="Permanent link">&para;</a></h2>
 <p><code>ToolRegistry.register_mcp_server(...)</code> returns a list of discovered
 <code>ToolDefinition</code> objects and registers callable proxies for each one.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">tools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">register_mcp_server</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"remote_"</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">print</span><span class="p">([</span><span class="n">tool</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">tools</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">tools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">register_mcp_server</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"remote_"</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">print</span><span class="p">([</span><span class="n">tool</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">tools</span><span class="p">])</span>
 </code></pre></div>
 <p>Use <code>prefix</code> when you want to namespace a server's tools locally and avoid
 name collisions with other MCP servers or local Python tools.</p>
 <p>When you are done, close the registry to clean up subprocesses and sessions:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">aclose</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">aclose</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="working-with-agentbuilder">Working With AgentBuilder<a class="headerlink" href="#working-with-agentbuilder" title="Permanent link">&para;</a></h2>
 <p>The easiest way to expose MCP tools to an agent is:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">agent</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">AgentBuilder</span><span class="p">()</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"MCP Assistant"</span><span class="p">)</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="o">.</span><span class="n">with_tool_registry</span><span class="p">(</span><span class="n">registry</span><span class="p">,</span> <span class="n">skill_name</span><span class="o">=</span><span class="s2">"mcp-tools"</span><span class="p">)</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="o">.</span><span class="n">use_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">agent</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">AgentBuilder</span><span class="p">()</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"MCP Assistant"</span><span class="p">)</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="o">.</span><span class="n">with_tool_registry</span><span class="p">(</span><span class="n">registry</span><span class="p">,</span> <span class="n">skill_name</span><span class="o">=</span><span class="s2">"mcp-tools"</span><span class="p">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="o">.</span><span class="n">use_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">)</span>
 </code></pre></div>
 <p><code>with_tool_registry(...)</code> does two things:</p>
 <ul>
@@ -1755,6 +2134,13 @@ name collisions with other MCP servers or local Python tools.</p>
 </ul>
 <p>That keeps MCP integration aligned with the existing skill/tool resolution
 pipeline.</p>
+<p><strong>Call order (2.3.0).</strong> Without the
+<a href="../api_stability/#the-future-defaults-switch">future-defaults switch</a>, call <code>with_tool_registry(...)</code>
+after <code>with_tools</code> / <code>add_tool</code>, which it replaces, and before <code>with_skills</code>,
+which drops its handlers and leaves tools that can't run. With
+<code>AgentBuilder().with_future_defaults()</code>, the order no longer matters: the
+registry's definitions and handlers stay together, your own tools and skills
+stay too, and several registries add up.</p>
 <h2 id="related-examples">Related Examples<a class="headerlink" href="#related-examples" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../examples/12_mcp_stdio_filesystem.py"><code>examples/12_mcp_stdio_filesystem.py</code></a></li>

@@ -11,8 +11,11 @@ Composes the four shipped production middlewares on one agent:
 **Use the Bridge pattern for this.** ``RetryMiddleware`` and
 ``RedactionMiddleware``'s tool-argument scrubbing ride the inner
 ``wrap_model_call`` / ``wrap_tool_call`` hooks, which only fire when Kneo
-owns the loop (Bridge) — under an Adapter / Native runtime they are
-silent no-ops. See ``docs/user/agent_middleware_guide.md``.
+owns the loop (Bridge). Under an Adapter / Native runtime those hooks don't
+run, and kneo warns ``MiddlewareHookWarning`` for each one it drops (on
+Native OpenAI and the OpenAI Adapter,
+``AgentBuilder.with_tool_middleware_on_native()`` brings ``wrap_tool_call``
+back). See ``docs/user/agent_middleware_guide.md``.
 
 This example uses a tiny in-process ``RuntimeImpl`` (no provider SDK or
 network) so it runs anywhere; swap it for a real Bridge impl in practice.

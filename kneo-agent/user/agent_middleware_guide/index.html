@@ -554,6 +554,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-policies-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool policies (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caller-context-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caller context (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#short-circuiting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1483,6 +1505,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-policies-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool policies (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caller-context-230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caller context (2.3.0)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#short-circuiting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1575,12 +1619,77 @@
 <ul>
 <li><code>wrap_run(context, handler)</code> for <code>Agent.run(...)</code></li>
 <li><code>wrap_stream(context, handler)</code> for <code>Agent.stream(...)</code></li>
-<li><code>wrap_model_call(context, handler)</code> for one Bridge executor model call</li>
-<li><code>wrap_tool_call(context, handler)</code> for one Bridge executor tool dispatch</li>
+<li><code>wrap_model_call(context, handler)</code> for one model call kneo makes</li>
+<li><code>wrap_tool_call(context, handler)</code> for one tool dispatch kneo makes</li>
 </ul>
 <p><code>wrap_run(...)</code> and <code>wrap_stream(...)</code> apply to every runtime style.</p>
-<p><code>wrap_model_call(...)</code> and <code>wrap_tool_call(...)</code> apply only to Bridge runtimes,
-because Kneo owns the inner loop there.</p>
+<p><code>wrap_model_call(...)</code> fires only on the Bridge, because only there does kneo
+make the model call. <code>wrap_tool_call(...)</code> fires on the Bridge, and on Native
+OpenAI and the OpenAI Adapter with <code>with_tool_middleware_on_native()</code>. Where a
+runtime won't call them, kneo warns <code>MiddlewareHookWarning</code> (2.3.0; see
+<em>Pattern matters</em> below).</p>
+<p><strong>Which hooks fire where:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th><code>wrap_run</code> / <code>wrap_stream</code></th>
+<th><code>wrap_model_call</code></th>
+<th><code>wrap_tool_call</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bridge ReAct / Plan-Act: <code>run()</code>, and a stream with tools</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Bridge stream without tools, and any <code>SimpleAgentExecutor</code> stream</td>
+<td>yes</td>
+<td>no: it forwards the model's tokens</td>
+<td>no tool runs</td>
+</tr>
+<tr>
+<td>Bridge <code>SimpleAgentExecutor</code> <code>run()</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>no tool runs (it has no tool loop)</td>
+</tr>
+<tr>
+<td>Native OpenAI, OpenAI Adapter</td>
+<td>yes</td>
+<td>no: the SDK makes the model calls</td>
+<td>only with <code>with_tool_middleware_on_native()</code></td>
+</tr>
+<tr>
+<td>Google ADK adapter, Native Google ADK, LangChain adapter</td>
+<td>yes</td>
+<td>no: the provider SDK runs its own loop</td>
+<td>no: the provider SDK runs the tools</td>
+</tr>
+<tr>
+<td>A workflow as the agent's runtime (<code>as_agent</code>, <code>use_runtime(workflow)</code>)</td>
+<td>the outer agent's, once</td>
+<td>passed down to each participant, so it fires where that participant's runtime fires it</td>
+<td>the same</td>
+</tr>
+</tbody>
+</table>
+<p>An agent nested in a workflow or used as a tool runs its own <code>wrap_run</code> /
+<code>wrap_stream</code> only with the <a href="../api_stability/#the-future-defaults-switch">future-defaults
+switch</a>; see <em>Nested agents</em> below.</p>
+<p><strong>Bridge streaming (2.3.0).</strong> With tools configured, a Bridge ReAct or Plan-Act
+<code>stream()</code> runs the same loop as <code>run()</code>, so both hooks fire there too, once per
+call, as on <code>run()</code>. The stream emits each model call's <code>tool_call</code> chunks, then
+its <code>tool_result</code> chunks, then the final answer as <strong>one</strong> <code>text</code> chunk (equal to
+<code>run()</code>'s <code>final_message</code>), then <code>done</code>. Interim text and Plan-Act's plan aren't
+streamed, and a streamed turn adds only the user message and that answer to the
+agent's history, no tool turns. Without tools, and on <code>SimpleAgentExecutor</code>, a
+Bridge stream forwards the model's tokens as before, and makes no
+<code>wrap_model_call</code>. Before 2.3.0, every Bridge stream was a token stream, so a
+ReAct / Plan-Act stream ran no tools.</p>
 <h2 id="static-vs-per-run-middleware">Static vs Per-Run Middleware<a class="headerlink" href="#static-vs-per-run-middleware" title="Permanent link">&para;</a></h2>
 <p>Attach middleware statically at build time:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentBuilder</span><span class="p">,</span> <span class="n">BaseAgentMiddleware</span>
@@ -1608,7 +1717,9 @@ because Kneo owns the inner loop there.</p>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
 </code></pre></div>
 <p>Per-run middleware is appended after statically configured middleware, so the
-per-run middleware executes deeper in the chain.</p>
+per-run middleware executes deeper in the chain. (To copy a <code>RunConfig</code>, use
+<code>dataclasses.replace</code>; see <a href="../api_stability/#copying-a-runconfig">Copying a
+<code>RunConfig</code></a>.)</p>
 <h2 id="shared-mutable-context">Shared Mutable Context<a class="headerlink" href="#shared-mutable-context" title="Permanent link">&para;</a></h2>
 <p>Each hook receives a context object with the current request state and a
 <code>handler</code> function that delegates to the next middleware or terminal runtime
@@ -1616,10 +1727,137 @@ operation.</p>
 <p>Middleware can:</p>
 <ul>
 <li>mutate <code>context.messages</code></li>
-<li>replace or augment <code>context.run_config</code></li>
+<li>replace or augment <code>context.run_config</code>. A field you change counts as set, so a
+  <code>temperature</code> is sent to the provider and an inner agent gets it too; the
+  others stay as they were, also on a <code>dataclasses.replace</code> copy</li>
 <li>add values to <code>context.metadata</code></li>
 <li>return early without calling <code>handler(...)</code></li>
 </ul>
+<h2 id="tool-policies-230">Tool policies (2.3.0)<a class="headerlink" href="#tool-policies-230" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Experimental</strong> — interface may change in any release.</p>
+</blockquote>
+<p>A tool policy is a check kneo runs before <strong>every</strong> tool dispatch it controls,
+including on Native OpenAI and the OpenAI Adapter, where <code>wrap_tool_call</code>
+middleware doesn't fire by default. kneo calls the policy; you write the rules:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentBuilder</span><span class="p">,</span> <span class="n">ToolDecision</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.patterns</span><span class="w"> </span><span class="kn">import</span> <span class="n">NativeRuntimeFactory</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">runtime</span> <span class="o">=</span> <span class="n">NativeRuntimeFactory</span><span class="o">.</span><span class="n">for_openai</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"gpt-4o"</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">class</span><span class="w"> </span><span class="nc">TenantPolicy</span><span class="p">:</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">call</span><span class="p">,</span> <span class="n">caller</span><span class="p">):</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="n">role</span> <span class="o">=</span> <span class="n">caller</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"role"</span><span class="p">)</span> <span class="k">if</span> <span class="n">caller</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">if</span> <span class="n">call</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"delete_record"</span> <span class="ow">and</span> <span class="n">role</span> <span class="o">!=</span> <span class="s2">"admin"</span><span class="p">:</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>            <span class="k">return</span> <span class="n">ToolDecision</span><span class="o">.</span><span class="n">deny</span><span class="p">(</span><span class="s2">"admins only"</span><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">return</span> <span class="n">ToolDecision</span><span class="o">.</span><span class="n">allow</span><span class="p">()</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">AgentBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">use_runtime</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span><span class="o">.</span><span class="n">with_tool_policy</span><span class="p">(</span><span class="n">TenantPolicy</span><span class="p">())</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>Decisions:</strong>
+- <strong>Deny.</strong> The tool doesn't run; the model gets
+  <code>{"error": "denied", "reason": ...}</code> as its result.
+- <strong>Deny with <code>end_run=True</code>.</strong> The run ends at once instead, and the model is
+  not told. <code>final_message</code> is <code>""</code> and <code>metadata["stopped_by_policy"]</code> names
+  the tool. The run's other tool calls still in flight are cancelled, and no
+  other tool starts.
+- <strong>Rewrite.</strong> <code>ToolDecision.rewrite(arguments)</code> replaces the arguments.
+- <strong>Errors.</strong> A policy that raises denies the call (fail closed). An action other
+  than <code>allow</code>, <code>deny</code> or <code>rewrite</code> raises when the <code>ToolDecision</code> is built, so a
+  verdict read from a config file can't let a call through by mistake.</p>
+<p><strong>How it relates to <code>wrap_tool_call</code> middleware:</strong>
+- <strong>It runs outermost, before the middleware chain.</strong> A denied call never
+  enters the chain, so no Retry, OpenTelemetry tool span or Redaction runs for
+  it.
+- <strong>The chain sees the rewritten arguments</strong>, so redaction and tracing record
+  what actually runs.
+- <strong>A retry inside the chain doesn't re-run the policy.</strong></p>
+<p><strong>Nesting.</strong> A policy also checks the tool calls of every agent nested inside
+its agent, through workflows, <code>as_agent</code> and <code>as_tool()</code> / <code>add_agent()</code>. The
+outermost policy checks first. Any deny wins, and rewrites apply in order, so
+an inner policy sees the outer one's arguments. An <code>end_run</code> from an outer
+policy ends the outer run at once: every run from the denied call up to the
+outer agent stops, their tool calls still in flight are cancelled, and the
+stop is never fed back to a model as a tool error. In a concurrent workflow or
+a graph superstep, the participants running beside the denied one are cancelled
+too. A synchronous function that is already running can't be interrupted.</p>
+<p><strong>In a workflow.</strong> When a participant's <em>own</em> policy ends its run, only that
+participant stops, and the workflow goes on to the next. If no participant
+answered, the workflow's <code>final_message</code> is <code>""</code>. The workflow's metadata doesn't
+carry <code>stopped_by_policy</code>, so put the policy on the workflow's agent to end the
+whole run and read the marker there.</p>
+<p><strong>Auditing tool calls.</strong> A policy sees every decision but runs before the
+tool, so it can't see how the call went. Pair it with a <code>wrap_tool_call</code>
+middleware for the duration and result, and join the two on the tool call id.
+<a href="../../examples/cookbook/audit_events.py"><code>examples/cookbook/audit_events.py</code></a>
+does this, and says where the middleware half fires.</p>
+<p><strong>Your own Bridge <code>RuntimeImpl</code>.</strong> The policy covers a Bridge agent built on
+your own impl (<code>BridgeAgentFactory.custom</code>, <code>ReActAgentExecutor(my_impl)</code>) too,
+nested agents included. In <code>execute_tool</code>, call handlers from
+<code>config.extra["tool_handlers"]</code>: kneo has bound the caller context and the
+enclosing policies into them.</p>
+<p><strong>Limits.</strong>
+- <strong>Pass-through adapters.</strong> The Google ADK and LangChain adapters hand their
+  tools to the provider SDK, which runs them, so kneo can't check those calls.
+  A run that a policy would reach raises <code>ConfigurationError</code> there instead of
+  skipping the check.
+- <strong>Your own <code>AgentRuntime</code>.</strong> A runtime of your own that runs its own loop
+  and tools is outside the policy: kneo dispatches nothing there.
+- <strong>Streams.</strong> On a stream, <code>end_run</code> ends the stream with a <code>done</code> chunk.</p>
+<h2 id="caller-context-230">Caller context (2.3.0)<a class="headerlink" href="#caller-context-230" title="Permanent link">&para;</a></h2>
+<p>Pass who a run is for, such as a user id, a tenant or a request id, as a
+<code>CallerContext</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">CallerContext</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">caller</span> <span class="o">=</span> <span class="n">CallerContext</span><span class="p">(</span><span class="n">principal</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="n">req_id</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>                       <span class="n">attributes</span><span class="o">=</span><span class="p">{</span><span class="s2">"tenant"</span><span class="p">:</span> <span class="s2">"acme"</span><span class="p">})</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">agent</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Summarise my open tickets"</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">caller</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Where it goes:</strong>
+- <strong>Middleware.</strong> Every middleware context carries it as <code>context.caller</code>:
+  <code>AgentRunContext</code>, <code>StreamContext</code>, <code>ModelCallContext</code> and
+  <code>ToolCallContext</code>.
+- <strong>Tools.</strong> Every tool kneo dispatches can receive it, on the Bridge
+  executors, Native OpenAI and the OpenAI Adapter. A handler gets it only if it
+  declares a parameter annotated <code>CallerContext</code>; one-argument handlers are
+  unchanged:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nd">@registry</span><span class="o">.</span><span class="n">tool</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"list_tickets"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="o">...</span><span class="p">})</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">list_tickets</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">caller</span><span class="p">:</span> <span class="n">CallerContext</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">return</span> <span class="n">tickets_for</span><span class="p">(</span><span class="n">caller</span><span class="o">.</span><span class="n">principal</span><span class="p">,</span> <span class="n">args</span><span class="p">[</span><span class="s2">"status"</span><span class="p">])</span>
+</code></pre></div>
+<p>A decorator around such a handler has to pass the caller on: take
+  <code>*args, **kwargs</code>, or the same parameter. One that takes <code>args</code> alone still
+  works, but the handler gets its default. An agent used as a tool needs nothing
+  from its decorator: it finds the caller and the enclosing tool policies itself.
+  One exception: a decorator that both changes the arguments into a new dict and
+  calls the agent on another thread has to run it in
+  <code>contextvars.copy_context()</code>, as <code>asyncio.to_thread</code> does. Otherwise the inner
+  run has no caller, and the enclosing tool policies don't see its tools.
+- <strong>Nested agents.</strong> It travels through nested agents and workflows on its own
+  channel: <code>as_agent</code>, <code>use_runtime(workflow)</code>, nested workflows, the
+  concurrent / handoff / group-chat orchestrations, and agents used as tools
+  (<code>as_tool()</code> / <code>add_agent()</code>). The innermost tool sees the same object.</p>
+<p><strong>What it is not:</strong>
+- <strong>It is not the model's.</strong> It is never put in a prompt or sent to a model
+  provider. Model output can't create or change it: the model's arguments only
+  fill a handler's first parameter.
+- <strong>It is not sent to MCP servers.</strong> On an MCP-backed tool it reaches only the
+  middleware contexts.
+- <strong>The bundled middleware doesn't record it.</strong> <code>RedactionMiddleware</code> and
+  <code>OpenTelemetryMiddleware</code> don't serialize it.</p>
+<p><strong>Limits:</strong>
+- <strong>Pass-through adapters.</strong> The Google ADK and LangChain adapters hand their
+  tools to the provider SDK, which runs them, so those tools can't receive it.
+- <strong>Nested agents' own run-level middleware.</strong> By default, a nested agent's
+  own <code>wrap_run</code> / <code>wrap_stream</code> doesn't fire, so it doesn't see the context
+  either; turn on the <a href="../api_stability/#the-future-defaults-switch">future-defaults switch</a> to run it. In a
+  workflow, a <code>final_message</code> that middleware sets is then the participant's
+  answer. Its model and tool middleware see the context either way, as does the
+  outer agent's middleware.</p>
+<p><strong>Immutability.</strong> <code>CallerContext</code> is frozen. <code>attributes</code> is snapshotted at
+construction, so changing the dict you passed changes nothing. The snapshot is
+shallow: <code>principal</code> and the attribute values are your objects, passed by
+reference, so keep them immutable.</p>
 <h2 id="short-circuiting">Short-Circuiting<a class="headerlink" href="#short-circuiting" title="Permanent link">&para;</a></h2>
 <p>Middleware may skip the rest of the pipeline entirely.</p>
 <p>That is useful for:</p>
@@ -1640,38 +1878,43 @@ through <code>AgentBuilder</code> or <code>RunConfig</code>.</p>
 <h2 id="opentelemetry">OpenTelemetry<a class="headerlink" href="#opentelemetry" title="Permanent link">&para;</a></h2>
 <p><code>kneo_agent.observability.OpenTelemetryMiddleware</code> is a built-in middleware that
 emits spans following the OpenTelemetry GenAI semantic conventions. Spans are
-named <code>chat &lt;agent&gt;</code> for runs, <code>chat iter=&lt;n&gt;</code> for Bridge model calls, and
-<code>execute_tool &lt;name&gt;</code> for tool executions, with attributes including
+named <code>chat &lt;agent&gt;</code> for runs, <code>chat-stream &lt;agent&gt;</code> for streams,
+<code>chat iter=&lt;n&gt;</code> for Bridge model calls, and <code>execute_tool &lt;name&gt;</code> for tool
+calls wherever <code>wrap_tool_call</code> fires, with attributes including
 <code>gen_ai.system</code>, <code>gen_ai.operation.name</code>, <code>gen_ai.agent.name</code>,
 <code>gen_ai.tool.name</code>, and <code>gen_ai.usage.{input,output}_tokens</code> when the runtime
 surfaces token counts via <code>RunResult.metadata["usage"]</code>.</p>
 <p>Install the optional extra:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"kneo-agent[telemetry]"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"kneo-agent[telemetry]"</span>
 </code></pre></div>
 <p>Wire it up like any other middleware:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentBuilder</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.observability</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenTelemetryMiddleware</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">agent</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">AgentBuilder</span><span class="p">()</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span><span class="n">OpenTelemetryMiddleware</span><span class="p">())</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="o">.</span><span class="n">use_bridge</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentBuilder</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.observability</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenTelemetryMiddleware</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">agent</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">AgentBuilder</span><span class="p">()</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span><span class="n">OpenTelemetryMiddleware</span><span class="p">())</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="o">.</span><span class="n">use_bridge</span><span class="p">(</span><span class="n">runtime</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">)</span>
 </code></pre></div>
 <p>Pass <code>record_arguments=False</code> to suppress tool-call argument capture when
-inputs may contain PII. Pass <code>record_results=True</code> to also attach tool results
-to spans.</p>
+inputs may contain PII. Pass <code>record_results=True</code> to also attach each tool's
+result to its <code>execute_tool</code> span (<code>gen_ai.tool.call.result</code>); it records
+nothing else. With the default <code>record_results=False</code> and the
+<a href="../api_stability/#the-future-defaults-switch">future-defaults switch</a> on, a
+failed tool call's span records the exception's type only, not its message or
+stacktrace (see <em>Production middleware bundle</em> below).</p>
 <h2 id="production-middleware-bundle-v120">Production middleware bundle (v1.2.0)<a class="headerlink" href="#production-middleware-bundle-v120" title="Permanent link">&para;</a></h2>
 <p><code>kneo_agent.middleware</code> ships four production-grade middleware classes
 built on the framework above. Use them as drop-ins:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.middleware</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">RetryMiddleware</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">RateLimitMiddleware</span><span class="p">,</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">TokenBudgetMiddleware</span><span class="p">,</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">RedactionMiddleware</span><span class="p">,</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">COMMON_PATTERNS</span><span class="p">,</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.middleware</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">RetryMiddleware</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">RateLimitMiddleware</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">TokenBudgetMiddleware</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">RedactionMiddleware</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">COMMON_PATTERNS</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1684,35 +1927,141 @@ built on the framework above. Use them as drop-ins:</p>
 <tbody>
 <tr>
 <td><code>RetryMiddleware</code></td>
-<td>Retries <code>wrap_model_call</code> and <code>wrap_tool_call</code> with exponential backoff + jitter. Configurable <code>retry_on</code>; never retries <code>asyncio.CancelledError</code>.</td>
-<td><strong>Bridge only.</strong> Uses the inner hooks, so under Adapter / Native it is a silent no-op — the provider SDK owns the loop and its own retries.</td>
+<td>Retries model calls (<code>retry_model_calls=True</code>, the default) and, with <code>retry_tool_calls=True</code>, tool calls, with exponential backoff + jitter. Configurable <code>retry_on</code>; never retries <code>asyncio.CancelledError</code>, nor (2.3.0) a human-in-the-loop pause (<code>HumanInterventionRequiredError</code>).</td>
+<td><strong>Bridge</strong>, where both inner hooks fire. Tool-call retries also on Native OpenAI / the OpenAI Adapter with <code>with_tool_middleware_on_native()</code>. Elsewhere it does nothing, and warns <code>MiddlewareHookWarning</code>: the provider SDK owns the loop and its own retries.</td>
 </tr>
 <tr>
 <td><code>RateLimitMiddleware</code></td>
 <td>Token-bucket throttle. <code>scope="run"</code> (default) limits whole runs; <code>scope="model_call"</code> limits Bridge model calls.</td>
-<td>All patterns with <code>scope="run"</code> (default); <code>scope="model_call"</code> is <strong>Bridge only</strong>.</td>
+<td>All patterns with <code>scope="run"</code> (default); <code>scope="model_call"</code> is <strong>Bridge only</strong>. <code>Agent.stream</code> is limited with the future-defaults switch on (2.3.0); see below.</td>
 </tr>
 <tr>
 <td><code>TokenBudgetMiddleware</code></td>
 <td>Enforces per-run and / or cumulative token caps from <code>RunResult.metadata["usage"]</code>. Raises <code>TokenBudgetExceeded</code>.</td>
-<td>All patterns — every built-in runtime populates <code>metadata["usage"]</code> when the provider reports it (OpenAI native + the three Bridge executors + all three Adapter paths).</td>
+<td>All patterns — every built-in runtime populates <code>metadata["usage"]</code> when the provider reports it (OpenAI native + the three Bridge executors + all three Adapter paths), summed over every model call of the run. As of 2.3.0 that includes the Native OpenAI Plan-Act plan call and each Google ADK call; before, those runs reported less. A workflow's <code>metadata["usage"]</code> is the sum of its participants' (2.3.0); see below. <code>Agent.stream</code> is budgeted with the future-defaults switch on (2.3.0); see below.</td>
 </tr>
 <tr>
 <td><code>RedactionMiddleware</code></td>
 <td>Regex scrubbing of secrets in inputs, tool args, tool results, the final result, and streamed chunks. Ships a <code>COMMON_PATTERNS</code> starter pack (Bearer / JWT / AWS / OpenAI / connection-string shapes).</td>
-<td>Input / final-result / streamed-chunk scrubbing: all patterns. <strong>Tool-argument scrubbing: Bridge only</strong> (it rides <code>wrap_tool_call</code>).</td>
+<td>Input / final-result / streamed-chunk scrubbing: all patterns. Tool results in <code>RunResult.tool_calls_performed</code> and in streamed <code>tool_result</code> chunks: all patterns (as of 2.3.0 every built-in runtime reports them as strings; the Google ADK runtimes and the legacy LangChain <code>AgentExecutor</code> path used to pass a dict through unscrubbed). <strong>Tool-argument scrubbing</strong> rides <code>wrap_tool_call</code>: the Bridge, and Native OpenAI / the OpenAI Adapter with <code>with_tool_middleware_on_native()</code>.</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Budgets and rate limits on streams (2.3.0).</strong> A stream's <code>done</code> chunk carries
+<code>usage</code> in <code>chunk.metadata</code>, when the runtime knows it. With the
+<a href="../api_stability/#the-future-defaults-switch">future-defaults switch</a> on:
+- <strong><code>TokenBudgetMiddleware</code></strong> debits that usage and raises
+  <code>TokenBudgetExceeded</code> before yielding <code>done</code>, so an over-budget stream, like an
+  over-budget <code>run()</code>, leaves the agent's history unchanged.
+  - <strong>Without usage.</strong> A Bridge stream without tools reads raw tokens and has
+    no usage, so <code>on_missing</code> applies there, as on a <code>run()</code> that reports none.
+  - <strong>A policy stop.</strong> A stream the agent's own tool policy ends finishes with a
+    <code>done</code> that names the tool (<code>stopped_by_policy</code>) and carries no usage. It
+    isn't charged, and <code>on_missing</code> doesn't apply, as on <code>run()</code>.
+- <strong><code>RateLimitMiddleware(scope="run")</code></strong> takes a token before a stream's first
+  chunk, as it does for a run. A caller cancelled while it waits gets its
+  reservation back, so later callers aren't delayed.
+- <strong>Without the switch,</strong> streams pass through both, as in 2.2.</p>
+<p><strong>Budgets on a workflow (2.3.0).</strong> A workflow's <code>metadata["usage"]</code> is the sum
+of its participants' usage, concurrent participants included, so a
+<code>TokenBudgetMiddleware</code> on a workflow-as-agent (<code>as_agent</code>,
+<code>use_runtime(workflow)</code>) counts the whole workflow's tokens. Its
+<code>stopped_by_max_iterations</code> is set when any participant stopped at its cap, or
+when a handoff or graph workflow reached its own. A <code>SequentialWorkflow</code>
+stream's <code>done</code> carries both, from its participants' <code>done</code> chunks. In 2.2, a
+workflow's metadata carried neither from its participants, so a budget on it
+never tripped. <code>RunConfig(workflow_result_metadata_passthrough=False)</code> (or
+<code>with_defaults(workflow_result_metadata_passthrough=False)</code>) restores 2.2's
+results. It's a compatibility opt-out, deprecated in 3.0.</p>
+<p><strong>What's never charged.</strong> A run or stream that raises carries no usage, so it
+isn't charged, and the cumulative total counts completed runs only.</p>
+<p><strong>When the provider reports no usage.</strong> The OpenAI runtimes leave <code>usage</code> out,
+so <code>on_missing</code> applies. A local server streaming without
+<code>stream_options.include_usage</code> is the common case. Before 2.3.0 they reported
+zeros.</p>
 <blockquote>
 <p><strong>Pattern matters.</strong> Because <code>wrap_model_call</code> / <code>wrap_tool_call</code> fire
-only under the Bridge pattern (see above), middleware that relies on them
-behaves differently across runtime styles. The clearest footgun:
-<code>RetryMiddleware</code> does <strong>nothing</strong> under an Adapter or Native runtime
-(e.g. any OpenAI agent, which is Native-only) — and does so silently.
-<code>OpenTelemetryMiddleware</code> is affected too: the outer <code>chat &lt;agent&gt;</code> run
-span is emitted everywhere, but the per-iteration <code>chat iter=&lt;n&gt;</code> and
-per-tool <code>execute_tool &lt;name&gt;</code> child spans appear only under Bridge.</p>
+only where kneo makes the model call or dispatches the tool (see <em>Which
+hooks fire where</em> above), middleware that relies on them behaves
+differently across runtime styles. The clearest footgun:
+<code>RetryMiddleware</code>'s model-call retries do <strong>nothing</strong> under an Adapter or
+Native runtime (for example Native OpenAI, which <code>build_agent("openai")</code>
+builds). Before 2.3.0 it did so silently; it now warns (below).
+<code>OpenTelemetryMiddleware</code> is affected too: the outer run span is emitted
+everywhere, but the per-iteration <code>chat iter=&lt;n&gt;</code> spans appear only under
+Bridge, and the per-tool <code>execute_tool &lt;name&gt;</code> spans only where
+<code>wrap_tool_call</code> fires.</p>
+</blockquote>
+<p><strong><code>MiddlewareHookWarning</code> (2.3.0).</strong> When a run's runtime won't call a
+middleware's <code>wrap_model_call</code> / <code>wrap_tool_call</code>, kneo warns
+<code>MiddlewareHookWarning</code> (a <code>KneoAgentWarning</code>). The warning names the
+middleware, the hook and the reason.</p>
+<ul>
+<li><strong>What counts.</strong> A <code>BaseAgentMiddleware</code> subclass that overrides the hook, or
+  any other middleware object that defines it.</li>
+<li><strong>What doesn't.</strong> A bundled middleware's hook that its options turn off:
+  <code>RateLimitMiddleware</code> with <code>scope="run"</code>, <code>RetryMiddleware</code>'s model or tool
+  hook with that flag off, and <code>RedactionMiddleware</code> with both <code>redact_tool_args</code>
+  and <code>redact_tool_results</code> off. Overriding the hook in a subclass makes it count.</li>
+<li><strong>Where it warns:</strong></li>
+<li>Native OpenAI and the OpenAI Adapter: <code>wrap_model_call</code> always, and
+    <code>wrap_tool_call</code> when the run has tools, unless
+    <code>with_tool_middleware_on_native()</code> is on. (A Native OpenAI run with the
+    <code>simple</code> strategy sends no tools, so it doesn't warn for <code>wrap_tool_call</code>.)</li>
+<li>The Google ADK and LangChain adapters: both hooks.</li>
+<li>A Bridge stream without tools, and any <code>SimpleAgentExecutor</code> stream:
+    <code>wrap_model_call</code>, since they forward raw tokens.</li>
+<li><strong>Where it's checked.</strong> At each run, not at <code>build()</code>. That covers an agent
+  nested in a workflow or used as a tool, whose runtime may drop an outer
+  agent's middleware.</li>
+<li><strong>Where it doesn't warn.</strong> A workflow runtime passes the hooks down to its
+  participants. An <code>AgentRuntime</code> of your own isn't checked, because kneo can't
+  know what it calls.</li>
+<li><strong>How often.</strong> It warns once per process for each (middleware class, runtime
+  class) pair, naming the hooks that run drops. A later run isn't reported
+  again, even if it drops another hook (a Native run with tools after one
+  without) or its instance has other options.</li>
+<li><strong>Making it an error.</strong> For middleware that must run, such as a guard or
+  secret scrubbing, turn the warning into an error at startup, before the first
+  run: a pair that has already warned isn't checked again. Every such run then
+  raises. For an agent used as a tool, that ends the tool call only: an outer
+  Bridge agent, or a Native one with <code>with_tool_middleware_on_native()</code>, gets it
+  as a tool error and carries on:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">kneo_agent.middleware</span><span class="w"> </span><span class="kn">import</span> <span class="n">MiddlewareHookWarning</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span> <span class="n">MiddlewareHookWarning</span><span class="p">)</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Tool middleware on Native OpenAI / the OpenAI Adapter (2.3.0).</strong> Call
+<code>AgentBuilder.with_tool_middleware_on_native()</code> (or pass
+<code>RunConfig(tool_middleware_on_native=True)</code>) to make tool dispatch there
+behave like the Bridge:
+- kneo-bound tool handlers run through the <code>wrap_tool_call</code> chain, so tool
+  retries, Redaction's argument scrubbing, OpenTelemetry tool spans and your
+  own guards fire;
+- a handler that raises, an MCP <code>isError</code> included, is fed back to the model
+  as <code>{"error": "..."}</code> instead of aborting the run with <code>agents.UserError</code>.</p>
+<p>It is off by default, and the default is intended to flip in 3.0.
+<code>wrap_model_call</code> stays Bridge-only, because the SDK owns the model call.
+On Native the tool context's <code>iteration</code> is <code>0</code> and its <code>messages</code> are the
+run's input.</p>
+<p><strong>Nested agents.</strong> An <code>Agent</code> running inside a workflow (any workflow or
+orchestration, <code>as_agent</code>, <code>use_runtime(workflow)</code>) or as a tool (<code>as_tool()</code>,
+<code>ToolRegistry.add_agent()</code>) does <strong>not</strong> run its own <code>wrap_run</code> /
+<code>wrap_stream</code> middleware in 2.x by default. That includes its
+<code>RedactionMiddleware</code> input and output scrubbing, its token budget, its rate
+limit and its OpenTelemetry run span. Its model and tool hooks do fire.</p>
+<p>Turn on the <a href="../api_stability/#the-future-defaults-switch">future-defaults switch</a>
+to run them: <code>AgentBuilder.with_future_defaults()</code> on the outer agent, or on
+the inner one. For an agent used as a tool, set it on that agent:
+<code>as_tool()</code> is a config boundary, so the outer agent's switch doesn't reach
+it. This becomes the default in 3.0. Either way, the outer agent's own
+run-level middleware fires once per outer run. Inside a workflow, the outer
+agent's <code>wrap_model_call</code> / <code>wrap_tool_call</code> also reach the nested agent's
+loop. An agent used as a tool runs with its own middleware only; the outer
+agent's <code>wrap_tool_call</code> wraps the tool call as a whole.</p>
 </blockquote>
 <p>Recommended ordering when combined with observability:</p>
 <ol>
@@ -1721,19 +2070,78 @@ per-tool <code>execute_tool &lt;name&gt;</code> child spans appear only under Br
 <li><code>OpenTelemetryMiddleware(record_arguments=True, record_results=False)</code>
    — inner. <code>record_results=False</code> keeps un-redacted output out of spans.</li>
 </ol>
+<p><strong>Streaming and split secrets (2.3.0).</strong> A model streams text in small deltas,
+so a secret can arrive split across two or more of them. <code>RedactionMiddleware</code>
+holds back the last <em>W</em> characters of streamed text, so a split secret is
+scrubbed whole before any of it reaches you:</p>
+<ul>
+<li><em>W</em> is the longest match any of your patterns can make, capped at 256
+  characters. A pattern with no upper bound, like most of <code>COMMON_PATTERNS</code>,
+  counts as 256, and so does one with a look-ahead. With only bounded patterns
+  (for example an AWS key id, 20 characters), <em>W</em> is smaller.</li>
+<li>Streamed text runs up to <em>W</em> characters behind the provider. A match longer
+  than <em>W</em>, such as a long <code>Authorization:</code> line, is held until it ends, with up
+  to <em>W</em> characters before it, so the stream pauses until then.</li>
+<li>Held text is released, scrubbed, before a tool call or tool result chunk,
+  at <code>done</code>, when the stream ends, and before a provider error is re-raised.
+  If you stop reading early, held text is dropped.</li>
+<li>A pattern's look-behind and <code>\b</code> see up to 256 characters of the text you
+  already have, back to the last tool call or tool result.</li>
+<li><strong>A secret longer than <em>W</em> is not promised</strong> to be scrubbed when it is split
+  across deltas. It gets through if a pattern needs more than <em>W</em> characters
+  before it matches at all. A JWT is the common case: it matches only once its
+  last part starts, and a payload over about 200 characters puts that past 256.
+  Keep such values out of model output, or scrub them on your side.</li>
+<li>Before 2.3.0 each delta was scrubbed on its own, so a split secret got
+  through. 2.3.0 also fixed <code>COMMON_PATTERNS</code> shapes that leaked even unsplit:
+  <code>sk-</code> keys containing <code>_</code> (such as <code>sk-proj-…</code> and <code>sk-ant-api03-…</code>), Bearer
+  tokens containing <code>+</code>, <code>/</code> or <code>=</code> padding, and a JWT whose signature ends
+  in <code>-</code>.</li>
+</ul>
+<p><strong>With the future-defaults switch on (2.3.0; the 3.0 default).</strong> Turn it on
+with <code>AgentBuilder().with_future_defaults()</code> (see <a href="../api_stability/#the-future-defaults-switch">the future-defaults
+switch</a> for everything it turns
+on). <code>RedactionMiddleware</code> then also
+covers three places 2.x leaves unscrubbed:</p>
+<ul>
+<li><strong>Result metadata.</strong> Strings in <code>RunResult.metadata</code> (such as Plan-Act's
+  <code>plan</code>) are scrubbed with <code>redact_output</code>, and in a stream's <code>done</code> metadata
+  always (see <em>What a stream scrubs</em> below).</li>
+<li><strong>A tool's exception.</strong> With <code>redact_tool_results</code>, a tool's exception is
+  scrubbed in place as it passes: its message, its string attributes and the
+  exceptions chained to it. Its type doesn't change, so a <code>RetryMiddleware</code>
+  outside still matches it. The error the model gets back and the log line
+  carry the scrubbed text. Text an exception keeps elsewhere (a custom
+  <code>__str__</code>, <code>OSError</code>'s <code>strerror</code>) isn't reached.</li>
+<li><strong>Stream history.</strong> <code>Agent.stream</code> stores the text you saw, after every
+  stream middleware, not the provider's raw text, as <code>run()</code> stores the
+  scrubbed result.</li>
+</ul>
+<p><strong>What a stream scrubs.</strong> <code>RedactionMiddleware</code>'s stream hook scrubs
+everything that streams through it, whatever <code>redact_output</code>,
+<code>redact_tool_args</code> and <code>redact_tool_results</code> say: the text, each <code>tool_call</code>'s
+arguments, each string <code>tool_result</code> and, with the switch on, the <code>done</code>
+chunk's metadata. Only the input toggles govern it, and only for the input
+messages: <code>redact_input</code> decides whether they are scrubbed, and
+<code>redact_tool_args</code> whether the tool-call arguments they carry are. <code>run()</code>
+follows each toggle. So turning <code>redact_output</code> off keeps
+<code>run()</code>'s result unscrubbed but not a stream's.</p>
+<p>In the ordering above, a tool's exception reaches the OpenTelemetry span
+before it is scrubbed. With the switch on, <code>record_results=False</code> therefore
+records only the exception's type there, not its message or stacktrace.</p>
 <p>The framework types (<code>AgentMiddleware</code>, <code>BaseAgentMiddleware</code>, the four
 context dataclasses) are re-exported from <code>kneo_agent.middleware</code>, so a
 single import line gives you both the framework and the bundle.</p>
 <p>For credential plumbing through tool handlers and MCP transports without
 leaking values into prompts or trace spans, pair <code>RedactionMiddleware</code>
 with the <code>SecretProvider</code> Protocol in <code>kneo_agent.utils</code> (see
-<a href="../api_stability/"><code>api_stability.md</code></a> and
 <a href="../upgrading_to_1.2/"><code>upgrading_to_1.2.md</code></a>).</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../examples/16_agent_middleware_logging.py"><code>examples/16_agent_middleware_logging.py</code></a></li>
 <li><a href="../../examples/17_agent_middleware_short_circuit.py"><code>examples/17_agent_middleware_short_circuit.py</code></a></li>
 <li><a href="../../examples/18_opentelemetry_middleware.py"><code>examples/18_opentelemetry_middleware.py</code></a></li>
+<li><a href="../../examples/cookbook/audit_events.py"><code>examples/cookbook/audit_events.py</code></a></li>
 </ul>
 
 
